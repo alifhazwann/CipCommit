@@ -191,6 +191,11 @@ button.tile{cursor:pointer}.tile.w2{grid-column:span 2}.tile.h2{grid-row:span 2;
 .hbar b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);animation:hmk 1s cubic-bezier(.2,.8,.2,1) .2s both}@keyframes hmk{from{left:0}}
 .hf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hf div{font-size:12px;color:#a1a1a6}.hf strong{display:block;font-size:15px;color:#fff;margin-top:1px;white-space:nowrap}
 button.tile.w2.dkt,.lgbtn{cursor:pointer}.lgbtn{border:0;background:none;padding:2px 0;margin:0;font:inherit;color:inherit;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;border-radius:8px}
+.mtile{background:linear-gradient(180deg,light-dark(#e8f3ff,#0d2440) 0%,var(--card) 72%)}
+.mtn{display:block;width:100%;max-width:150px;height:auto;margin:8px auto 2px;overflow:visible}.mtn .mfill{fill:light-dark(#cfe5ff,#1f3f66)}
+.mtn .mink{stroke:var(--ink)}.mtn .mprog{stroke:var(--grn)}.mtn .mhead{fill:var(--card);stroke:var(--ink)}
+.mtn .climber{transform-box:fill-box;transform-origin:50% 100%;animation:climb .9s ease-in-out infinite}.mtn .cheer{transform-box:fill-box;transform-origin:50% 100%;animation:cheer .6s ease-in-out infinite}
+@keyframes climb{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(1.5px,-2.5px) rotate(-4deg)}}@keyframes cheer{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .splash{display:grid;place-items:center;min-height:100dvh;color:var(--mute);font-weight:600}
 @media(max-width:380px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:11px}.bars .br{grid-template-columns:minmax(0,6em) minmax(0,1fr) auto}}
 </style>
@@ -350,6 +355,34 @@ function jarStats(st,today){const by={};for(const x of live(st.jtx||{})){by[x.ji
   return live(st.jars||{}).sort((a,b)=>(a.created||'')<(b.created||'')?-1:1).map(j=>{const saved=by[j.id]||0,t=Number(j.target)||0,left=t?Math.max(0,r2(t-saved)):0,pct=t?Math.min(100,Math.round(saved/t*100)):null;
     let per=null;if(t&&left>0&&validDate(j.date)){const m=Math.max(1,mIdx(perOf(j.date))-cur+1);per=r2(left/m)}
     return {...j,saved,t,left,pct,per,done:t>0&&left<=0}})}
+const MT_PTS=[[6,98],[18,94],[30,86],[40,76],[48,67],[56,63],[66,63],[76,58],[84,50],[90,40],[96,29],[101,20],[104,14]];
+const MT_LEN=(()=>{const L=[0];for(let i=1;i<MT_PTS.length;i++){const [a,b]=MT_PTS[i-1],[c,d]=MT_PTS[i];L.push(L[i-1]+Math.hypot(c-a,d-b))}return L})();
+function mtAt(f){const tot=MT_LEN[MT_LEN.length-1],t=Math.max(0,Math.min(1,f))*tot;for(let i=1;i<MT_PTS.length;i++){if(t<=MT_LEN[i]){const k=(t-MT_LEN[i-1])/((MT_LEN[i]-MT_LEN[i-1])||1),[a,b]=MT_PTS[i-1],[c,d]=MT_PTS[i];return [a+(c-a)*k,b+(d-b)*k]}}return MT_PTS[MT_PTS.length-1]}
+const MT_D='M'+MT_PTS.map(p=>p.join(' ')).join(' L');
+function Mountain({pct}){
+  const [go,setGo]=useState(false);useEffect(()=>{const t=setTimeout(()=>setGo(true),120);return()=>clearTimeout(t)},[]);
+  const f=go?Math.max(0,Math.min(100,pct))/100:0,top=pct>=100,[x,y]=mtAt(top&&go?0.93:f);
+  return html`<svg className="mtn" viewBox="0 0 147 104" role="img" aria-label=${pct+'% komitmen bulan ini dibayar'}>
+   <path d="M0 104 L46 46 L66 66 L104 14 L147 104 Z" className="mfill"/>
+   <path d="M92 30 L104 14 L116 30 L110 27 L104 32 L98 27 Z" fill="#fff"/>
+   <path d=${MT_D} fill="none" stroke="#007aff" strokeWidth="2.6" strokeDasharray="2 6" strokeLinecap="round" strokeLinejoin="round" opacity=".7"/>
+   <path d=${MT_D} fill="none" className="mprog" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" pathLength="100" strokeDasharray=${(f*100)+' 100'} style=${{transition:'stroke-dasharray 1.4s cubic-bezier(.3,.8,.3,1)'}}/>
+   <line x1="104" y1="14" x2="104" y2="0" className="mink" strokeWidth="2"/><path d="M104 0 L117 4 L104 8 Z" fill="#ff3b30" className=${top?'flagw':''}/>
+   <g style=${{transform:'translate('+(x-50)+'px,'+(y-64)+'px)',transition:'transform 1.4s cubic-bezier(.3,.8,.3,1)'}}>
+    <ellipse cx="50" cy="66" rx="7" ry="2" fill="rgba(0,0,0,.14)"/>
+    <g className=${top?'cheer':'climber'}>
+     <rect x="44.5" y="46" width="6" height="8" rx="2" fill="#ff9500" transform="rotate(-18 47 50)"/>
+     <circle cx="53.5" cy="41" r="4.2" className="mhead" strokeWidth="2.2"/>
+     <path d="M52.5 45.2 L50.5 55" className="mink" strokeWidth="2.4" strokeLinecap="round" fill="none"/>
+     <path d=${top?'M52 48 L56 43 L57 37':'M52 48 L58 45.5 L60.5 41'} className="mink" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+     <path d=${top?'M51.6 48.5 L48 43 L48 37':'M51.6 48.5 L46.5 52.5'} className="mink" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+     <path d="M50.5 55 L55.5 58.5 L56.5 62.5" className="mink" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+     <path d="M50.5 55 L47.5 60 L44.5 64" className="mink" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+     ${top?null:html`<path d="M58.6 36.5 q1.6 2.4 0 3.4 q-1.6 -1 0 -3.4z" fill="#64d2ff"/>`}
+    </g>
+   </g>
+  </svg>`;
+}
 const Pill=({s})=>html`<span className=${'pill s-'+s}>${STL[s]}</span>`;
 const Dot=({cat})=>html`<span className="dot" style=${{background:CATC[cat]||'#8e8e93'}} aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d=${IP[cat]||IP.lain}/></svg></span>`;
 function MonthNav({cur,setCur}){
@@ -397,13 +430,12 @@ function Dashboard({st,today,ix,openPay,go,addNew,openJar,goK}){
    ${cs.length===0?html`<div className="card empty"><p style=${{margin:'0 0 12px'}}>Belum ada komitmen. Tambah pinjaman, kad kredit atau bil pertama anda untuk mula menjejak.</p><button className="btn pri" onClick=${addNew}>Tambah komitmen</button></div>`:null}
    ${needBk?html`<button className="card li" style=${{padding:'12px 16px',cursor:'pointer',marginBottom:12}} onClick=${()=>go('tetapan')}><span className="sq" style=${{background:'#ff9500'}}>${G.clock}</span><span className="lab" style=${{fontSize:15}}>${lbk?'Sudah lebih 30 hari sejak backup terakhir':'Data belum pernah dibackup'}</span><span style=${{color:'var(--teal)',fontSize:15,whiteSpace:'nowrap'}}>Backup ›</span></button>`:null}
    <div className="bento">
-    <button className="tile h2" onClick=${()=>goK({f:'semua'})}>
+    <button className="tile h2 mtile" onClick=${()=>goK({f:'semua'})}>
      <div className="th"><${Ic} c="var(--grn)" p="check"/>Dibayar · ${CC.MS[t0.getMonth()]}</div>
-     <div style=${{position:'relative',width:128,height:128,alignSelf:'center',margin:'10px 0 8px'}}>
-      <svg className="ring" style=${{width:128,height:128}} viewBox="0 0 120 120" role="img" aria-label=${T.pct+'% komitmen bulan ini dibayar'}><circle className="rbg" cx="60" cy="60" r="49"/><circle className="rfg" cx="60" cy="60" r="49" pathLength="100" strokeDasharray=${(T.pct>0?Math.max(T.pct,1):0)+' 100'} transform="rotate(-90 60 60)" style=${{opacity:T.pct>0?1:0}}/></svg>
-      <div style=${{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}><div style=${{fontSize:28,fontWeight:700,lineHeight:1,letterSpacing:'-.02em'}}>${T.pct}%</div><div className="mute" style=${{fontSize:12,marginTop:3}}>${T.done} / ${T.n} bayaran</div></div>
-     </div>
-     <div style=${{marginTop:'auto'}}><div className="tv" style=${{marginTop:0,fontSize:20}}>${RM(T.paid)}</div><div className="small mute">daripada ${RM(T.due)}</div></div>
+     <${Mountain} pct=${T.pct}/>
+     <div style=${{textAlign:'center',fontSize:13,fontWeight:700,color:'var(--grn)'}}>${T.pct>=100?'Sampai puncak!':T.pct<=0?'Jom mula mendaki!':T.pct+'% ke puncak!'}</div>
+     <div className="mute" style=${{textAlign:'center',fontSize:12}}>${T.done+' / '+T.n+' bayaran'}</div>
+     <div style=${{marginTop:'auto'}}><div className="tv" style=${{marginTop:6,fontSize:20}}>${RM(T.paid)}</div><div className="small mute">daripada ${RM(T.due)}</div></div>
     </button>
     ${nx?html`<button className="tile" onClick=${()=>goK({f:'semua',hl:nx.key,per:nx.per})}>
      <div className="top"><${Ic} c=${CATC[nx.cat]||'#8e8e93'} p=${nx.cat}/><span className="tag" style=${{color:nl.c,background:nl.b}}>${nl.t}</span></div>
@@ -913,7 +945,7 @@ const EN={
 'Data anda kekal dalam akaun. Log masuk semula untuk melihatnya.':'Your data stays in your account. Sign in again to see it.','Zon bahaya':'Danger zone','Padam semua data':'Delete all data','Padam semua data?':'Delete all data?','Padam semua':'Delete all',
 'Semua komitmen, rekod bayaran dan tabung dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.':'All commitments, payment records and savings goals in this account will be deleted. Make a backup first if needed. This cannot be undone.',
 'CipCommit · tiada sambungan bank · semua rekod dimasukkan oleh anda':'CipCommit · no bank connection · every record is entered by you','Pulihkan backup?':'Restore backup?','Pulihkan':'Restore',
-'Paparan':'Display','Kesihatan kewangan':'Financial health','Sangat baik':'Excellent','Baik':'Good','Sederhana':'Fair','Perlu perhatian':'Needs attention','Nisbah komitmen':'Commitment ratio','Dana simpanan':'Savings buffer','Anggaran berdasarkan data anda':'An estimate based on your data','Isi pendapatan untuk skor lebih tepat':'Add your income for a more accurate score','Jom kawal duit anda!':'Let\'s take charge of your money!','Log masuk dan teruskan misi bebas hutang.':'Sign in and keep going on your debt-free mission.','Mula perjalanan bebas hutang':'Start your debt-free journey','Cipta akaun percuma untuk mula menjejak.':'Create a free account to start tracking.','Terlupa? Tak apa!':'Forgot? No worries!','Kami hantar pautan untuk tetapkan kata laluan baharu.':'We\'ll send you a link to set a new password.','Hampir siap!':'Almost there!','Tetapkan kata laluan baharu anda.':'Set your new password.','Jejak bayaran':'Track payments','Bahasa':'Language','Tema':'Theme','Auto':'Auto','Cerah':'Light','Gelap':'Dark','Auto ikut tetapan iPhone anda.':'Auto follows your iPhone setting.',
+'Paparan':'Display','Sampai puncak!':'Reached the top!','Jom mula mendaki!':'Let\'s start climbing!','Kesihatan kewangan':'Financial health','Sangat baik':'Excellent','Baik':'Good','Sederhana':'Fair','Perlu perhatian':'Needs attention','Nisbah komitmen':'Commitment ratio','Dana simpanan':'Savings buffer','Anggaran berdasarkan data anda':'An estimate based on your data','Isi pendapatan untuk skor lebih tepat':'Add your income for a more accurate score','Jom kawal duit anda!':'Let\'s take charge of your money!','Log masuk dan teruskan misi bebas hutang.':'Sign in and keep going on your debt-free mission.','Mula perjalanan bebas hutang':'Start your debt-free journey','Cipta akaun percuma untuk mula menjejak.':'Create a free account to start tracking.','Terlupa? Tak apa!':'Forgot? No worries!','Kami hantar pautan untuk tetapkan kata laluan baharu.':'We\'ll send you a link to set a new password.','Hampir siap!':'Almost there!','Tetapkan kata laluan baharu anda.':'Set your new password.','Jejak bayaran':'Track payments','Bahasa':'Language','Tema':'Theme','Auto':'Auto','Cerah':'Light','Gelap':'Dark','Auto ikut tetapan iPhone anda.':'Auto follows your iPhone setting.',
 'Muat turun tidak tersedia di sini. Salin kandungan di bawah dan simpan sebagai fail':'Download is not available here. Copy the contents below and save them as the file','Salin':'Copy',
 'Log masuk':'Sign in','Daftar':'Sign up','Log masuk untuk teruskan':'Sign in to continue','Cipta akaun untuk menyimpan komitmen anda':'Create an account to keep your commitments','Tetapkan semula kata laluan':'Reset password','Email':'Email','Kata laluan':'Password','Ulang kata laluan':'Repeat password',
 'Lupa kata laluan?':'Forgot password?','Kembali ke log masuk':'Back to sign in','Daftar akaun':'Create account','Hantar pautan':'Send link','Sila tunggu…':'Please wait…','Tetapkan kata laluan baharu':'Set a new password','Kata laluan baharu':'New password','Simpan kata laluan':'Save password',
@@ -946,7 +978,7 @@ const PAT=[
 [/^(RM.+) pada (.+) akan dibuang daripada sejarah\.$/,'$1 on $2 will be removed from the history.'],[/^(RM.+) pada (.+) akan dibuang\.$/,'$1 on $2 will be removed.'],
 [/^Semua data semasa akan digantikan dengan backup ini \((\d+) komitmen, (\d+) rekod bayaran\)\.$/,'All current data will be replaced with this backup ($1 commitments, $2 payment records).'],
 [/^Akaun dicipta\. Kami telah menghantar email pengesahan ke (.+)\. Tekan pautan dalam email itu, kemudian log masuk di sini\.$/,'Account created. We sent a confirmation email to $1. Tap the link in that email, then sign in here.'],
-[/^Ralat: (.*)$/,'Error: $1'],[/^([\d.]+) bln$/,'$1 mo'],[/^Buang penapis (.+)$/,'Remove filter $1'],[/^Warna (.+)$/,'Colour $1'],
+[/^Ralat: (.*)$/,'Error: $1'],[/^(\d+)% ke puncak!$/,'$1% to the top!'],[/^(\d+) \/ (\d+) bayaran$/,'$1 / $2 payments'],[/^([\d.]+) bln$/,'$1 mo'],[/^Buang penapis (.+)$/,'Remove filter $1'],[/^Warna (.+)$/,'Colour $1'],
 [/^(\d+)% komitmen bulan ini dibayar$/,'$1% of this month\'s commitments paid']
 ];
 function tr(t){const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(t);const c=m[2];if(!c)return t;let o=Object.prototype.hasOwnProperty.call(EN,c)?EN[c]:null;

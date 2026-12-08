@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CipCommit</title>
+<meta name="description" content="Penjejak komitmen bulanan peribadi.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CipCommit">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, native, trustworthy — feels like an app that shipped with the iPhone
+   IDEA: the Apple Health / Fitness summary: large title, a ring, inset grouped lists
+   PICTURE: an activity ring closing as the month's commitments get paid
+   COLOUR and TYPE: system grey grounds, white cards, system blue accent, green for paid, red for overdue; SF Pro (system) with Inter fallback
+   LAYOUT: large title, ring card, grouped rows, widgets, translucent tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--mute:light-dark(#6e6e73,#98989f);--line:light-dark(#e5e5ea,#38383a);--teal:light-dark(#007aff,#0a84ff);--grn:light-dark(#28a745,#30d158);--gsoft:light-dark(#e3f6e8,#14301c);--tealbg:var(--card);--tsoft:light-dark(#e5f0ff,#0d2440);--red:light-dark(#ff3b30,#ff453a);--rsoft:light-dark(#ffe9e7,#3a1614);--amb:light-dark(#c46a00,#ff9f0a);--asoft:light-dark(#fff1de,#3a2a10);--fig:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fig{font-family:var(--fig);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.mute{color:var(--mute)}.small{font-size:13px}.nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:760px;margin:0 auto;min-height:100dvh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.hero{background:var(--tealbg);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 26px max(18px,env(safe-area-inset-left));border-radius:0 0 26px 26px}
+.hero h1{font:700 15px/1.2 Inter,sans-serif;margin:0;opacity:.85;letter-spacing:.01em}
+.hero .big{font-size:clamp(34px,10vw,48px);line-height:1.05;margin:10px 0 2px}
+.hero .sub{opacity:.8;font-size:14px}
+.meter{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+.meter i{display:block;height:100%;background:#d8f5ec;border-radius:99px;transition:width .6s}
+.hrow{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.9;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wrap{padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 0}
+.lt{padding:6px 4px 14px}.ltsub{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.lt h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.addb{width:36px;height:36px;border-radius:50%;border:0;background:var(--tsoft);color:var(--teal);font-size:24px;line-height:1;font-weight:500;cursor:pointer;flex:none;display:grid;place-items:center}
+.sh{font-size:13px;color:var(--mute);margin:20px 16px 7px;font-weight:500}.sh.red{color:var(--red)}
+.list{padding:0 16px!important}
+.ringcard{display:flex;align-items:center;gap:20px;padding:20px!important}
+.ring{width:132px;height:132px;flex:none}.ring circle{fill:none;stroke-width:15}
+.ring .rbg{stroke:color-mix(in srgb,var(--grn) 18%,transparent)}.ring .rfg{stroke:var(--grn);stroke-linecap:round;transition:stroke-dasharray .8s ease}
+.big2{font-size:clamp(26px,7.5vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:2px 0}
+.rpct{margin-top:8px;font-weight:600;color:var(--grn)}.rpct span{color:var(--mute);font-weight:500;font-size:14px}
+.li{display:flex;align-items:center;gap:12px;min-height:50px;border-top:.5px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;padding:8px 0;text-align:left;color:inherit}
+.li:first-child{border-top:0}.li .lab{flex:1}.li .val{font-weight:600;white-space:nowrap}
+.sq{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}.sq svg{width:18px;height:18px}
+.tiles .stat{text-align:left}.tiles .stat b{font-size:28px}
+@media(max-width:360px){.ringcard{flex-direction:column;text-align:center}}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 12px;line-height:1.3}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:var(--fig);font-size:clamp(18px,5.2vw,22px);font-weight:700;letter-spacing:-.01em;white-space:nowrap;margin-top:2px}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.neg b,.neg{color:var(--red)!important}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.s-paid{background:var(--gsoft);color:var(--grn)}.s-unpaid{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
+.s-overdue,.s-partlate{background:var(--rsoft);color:var(--red)}.s-partial{background:var(--asoft);color:var(--amb)}
+.row{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:.5px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
+.row:first-of-type{border-top:0}
+.dot{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.grow{flex:1}.rt{text-align:right}
+.name{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:0;background:var(--card);color:var(--teal);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--teal);color:#fff}
+.btn.dan{color:var(--red)}
+.btn.full{width:100%}.btn:disabled{opacity:.45}
+.btn:focus-visible,.row:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav button:focus-visible,.chip:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 55%,transparent);outline-offset:2px}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.mnav strong{font-size:18px}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--teal);display:grid;place-items:center;cursor:pointer;flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:7px 14px;border-radius:99px;border:0;background:var(--card);font-size:14px;font-weight:500;cursor:pointer}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:light-dark(#e4e4e9,#1c1c1e);border-radius:10px;padding:2px;margin-bottom:14px}
+.seg button{min-height:34px;border:0;border-radius:8px;font-size:14px;background:none;font-weight:600;cursor:pointer}
+.seg button.on{background:light-dark(#fff,#636366);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.ccard{display:block;width:100%;text-align:left;cursor:pointer}
+.empty{text-align:center;padding:26px 10px;color:var(--mute)}
+.fab{position:fixed;right:max(18px,calc(50vw - 362px));bottom:calc(92px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;border:0;background:var(--teal);color:light-dark(#fff,#04201f);font-size:30px;box-shadow:0 8px 22px rgba(11,93,99,.35);cursor:pointer;z-index:20}
+</style>
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:light-dark(rgba(249,249,249,.82),rgba(22,22,24,.82));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+.nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:light-dark(#8e8e93,#8e8e93);min-height:52px;justify-content:center;cursor:pointer;border-radius:12px}
+.nav button.on{color:var(--teal)}
+.nav svg{width:24px;height:24px}
+.ov{position:fixed;inset:0;background:rgba(5,12,14,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease-out;overscroll-behavior:contain}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.sheet h3{font-size:20px;margin:0 0 14px}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fade{from{opacity:0}}
+.dlg{background:var(--card);border-radius:22px;padding:20px;max-width:380px;width:calc(100% - 32px);margin:auto;align-self:center}
+.f{display:block;margin-bottom:13px}
+.f>span{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:0 4px 5px}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:0;background:var(--card);font-size:16px}
+.f textarea{min-height:80px;resize:vertical}
+.f em{display:block;font-style:normal;font-size:13px;color:var(--red);margin-top:4px}
+.f small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-bottom:12px;font-weight:600}
+.tog input{width:24px;height:24px;accent-color:var(--teal)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;z-index:60;font-weight:600;font-size:14px;max-width:90vw}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .h{font-size:12px;color:var(--mute);font-weight:600;padding:4px 0}
+.cal button{min-height:48px;border-radius:12px;border:1px solid transparent;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px 0 4px;gap:3px;cursor:pointer;font-weight:500}
+.cal button.tod{color:var(--red);font-weight:700}
+.cal button>span:first-child{width:30px;height:30px;display:grid;place-items:center;border-radius:50%}.cal button.sel>span:first-child{background:var(--teal);color:#fff}.cal button.tod.sel>span:first-child{background:var(--red)}
+.cal button.out{opacity:.3}
+.cal .ds{display:flex;gap:2px;height:6px}.cal .ds i{width:6px;height:6px;border-radius:50%}
+.bars .br{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{height:10px;border-radius:9px;background:color-mix(in srgb,var(--mute) 14%,transparent);overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;background:var(--grn)}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:170px;margin-top:8px}
+.cols .c{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px;font-size:12px;color:var(--mute)}
+.cols .pair{display:flex;gap:3px;align-items:flex-end;height:130px;width:100%;justify-content:center}
+.cols .pair i{width:min(16px,40%);border-radius:6px 6px 2px 2px;display:block;min-height:2px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.week button{border:0;background:var(--bg);border-radius:12px;padding:7px 0;display:flex;flex-direction:column;align-items:center;font-size:12px;cursor:pointer;min-height:60px}
+.week button b{font-size:16px}.week button.sel{background:var(--teal);color:#fff}
+.week button.has::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);margin-top:3px}
+.week button.late::after{background:var(--red)}
+.note{background:var(--card);color:var(--mute);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.warn{background:var(--rsoft)}
+.grid3 .stat b{font-size:clamp(15px,4.3vw,20px)}.grid3.tiles .stat b{font-size:28px}
+.splash{display:grid;place-items:center;min-height:100dvh;color:var(--mute);font-weight:600}
+@media(max-width:380px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:11px}.bars .br{grid-template-columns:minmax(0,6em) minmax(0,1fr) auto}}
+</style>
+<div id="root"><div class="splash">Memuatkan CipCommit…</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script id="logic">
+/* ---------- Pure logic (dates, schedule, totals) ---------- */
+var CC = (function(){
+const CATS=[['kereta','Kereta'],['motosikal','Motosikal'],['peribadi','Pinjaman Peribadi'],['kad','Kad Kredit'],['bnpl','BNPL'],['utiliti','Utiliti'],['insurans','Insurans'],['lain','Lain-lain']];
+const CATL=Object.fromEntries(CATS);
+const CATC={kereta:'#007aff',motosikal:'#30b0c7',peribadi:'#5856d6',kad:'#ff3b30',bnpl:'#ff9500',utiliti:'#34c759',insurans:'#af52de',lain:'#8e8e93'};
+const FREQ=[['bulanan','Bulanan'],['mingguan','Mingguan'],['tahunan','Tahunan'],['custom','Setiap N bulan']];
+const FREQL=Object.fromEntries(FREQ);
+const METH=['Perbankan Dalam Talian','DuitNow','Tunai','Auto Debit','Lain-lain'];
+const MON=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const MS=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const STL={paid:'Dibayar',unpaid:'Belum bayar',overdue:'Tertunggak',partial:'Separa',partlate:'Separa · lewat'};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&ymd(parse(s))===s;
+const dmy=s=>{if(!s)return '—';const a=s.split('-');return a[2]+'/'+a[1]+'/'+a[0]};
+const per=(y,m)=>y+'-'+pad(m+1);
+const perOf=s=>s.slice(0,7);
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const mIdx=s=>{const a=s.split('-').map(Number);return a[0]*12+a[1]-1};
+const fromIdx=i=>({y:Math.floor(i/12),m:((i%12)+12)%12});
+const r2=n=>Math.round(n*100)/100;
+const RM=n=>'RM '+r2(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const money=(v,allowZero)=>{const s=String(v==null?'':v).trim().replace(/,/g,'');if(s==='')return null;if(!/^\d{1,9}(\.\d{1,2})?$/.test(s))return null;const n=Number(s);if(!allowZero&&n<=0)return null;return n<=100000000?n:null};
+const live=m=>Object.values(m||{}).filter(x=>!x.del);
+const step=c=>c.freq==='tahunan'?12:c.freq==='custom'?Math.max(1,Math.min(60,Number(c.every)||1)):1;
+
+/* All due dates of commitment c inside month (y, m 0-based) */
+function occ(c,y,m){
+  if(!c||!validDate(c.start))return [];
+  const st=parse(c.start),out=[],end=validDate(c.end)?parse(c.end):null,inst=Number(c.inst)||0;
+  const ok=(d,idx)=>!(d<st)&&!(end&&d>end)&&!(inst&&idx>=inst);
+  if(c.freq==='mingguan'){
+    const last=dim(y,m);
+    for(let day=1;day<=last;day++){const d=new Date(y,m,day);if(d.getDay()!==st.getDay()||d<st)continue;const idx=Math.floor(Math.round((d-st)/864e5)/7);if(ok(d,idx))out.push(ymd(d));}
+    return out;
+  }
+  const want=Math.max(1,Math.min(31,Number(c.day)||st.getDate()));
+  const sy=st.getFullYear(),sm=st.getMonth();
+  const firstIdx=sy*12+sm+(new Date(sy,sm,Math.min(want,dim(sy,sm)))<st?1:0);
+  const diff=y*12+m-firstIdx,s=step(c);
+  if(diff<0||diff%s!==0)return [];
+  const d=new Date(y,m,Math.min(want,dim(y,m)));
+  return ok(d,diff/s)?[ymd(d)]:[];
+}
+function txIndex(st){const ix={};for(const t of live(st.txns)){(ix[t.key]=ix[t.key]||[]).push(t)}for(const k in ix)ix[k].sort((a,b)=>a.date<b.date?-1:1);return ix}
+const sum=a=>r2(a.reduce((s,t)=>s+Number(t.amt||0),0));
+function status(amt,paid,date,today){if(paid>=amt-0.004)return 'paid';if(paid>0)return date<today?'partlate':'partial';return date<today?'overdue':'unpaid'}
+
+/* Create stored monthly dues for active commitments, from their tracking month up to `upto` (YYYY-MM). Idempotent. */
+function genDues(st,upto,now){
+  let ch=0;const U=mIdx(upto);
+  for(const c of live(st.commitments)){
+    if(!c.active||!validDate(c.start))continue;
+    const from=Math.max(mIdx(c.start),mIdx(c.gen||c.start),U-60);
+    for(let i=from;i<=U;i++){const {y,m}=fromIdx(i);
+      for(const ds of occ(c,y,m)){const key=c.id+'_'+ds,ex=st.dues[key];if(ex&&!ex.del)continue;
+        st.dues[key]={key,cid:c.id,date:ds,per:perOf(ds),amt:c.amount,name:c.name,cat:c.cat,u:now};ch++;}
+    }
+  }
+  return ch;
+}
+/* Rows for a month: stored dues, plus projected ones for months after the current one */
+function monthRows(st,y,m,today,ix){
+  const p=per(y,m),cur=perOf(today),rows=[],seen=new Set();
+  ix=ix||txIndex(st);
+  for(const d of live(st.dues)){if(d.per!==p)continue;seen.add(d.key);rows.push(Object.assign({},d))}
+  if(p>cur)for(const c of live(st.commitments)){if(!c.active)continue;for(const ds of occ(c,y,m)){const key=c.id+'_'+ds;if(seen.has(key))continue;rows.push({key,cid:c.id,date:ds,per:p,amt:c.amount,name:c.name,cat:c.cat,proj:true})}}
+  for(const r of rows){r.tx=ix[r.key]||[];r.paid=sum(r.tx);r.st=status(r.amt,r.paid,r.date,today);r.left=Math.max(0,r2(r.amt-r.paid))}
+  rows.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.name.localeCompare(b.name));
+  return rows;
+}
+function totals(rows){
+  const t={due:0,paid:0,unpaid:0,done:0,pend:0,late:0,n:rows.length};
+  for(const r of rows){t.due+=r.amt;t.paid+=Math.min(r.paid,r.amt);t.unpaid+=r.left;if(r.st==='paid')t.done++;else t.pend++;if(r.st==='overdue'||r.st==='partlate')t.late++}
+  t.due=r2(t.due);t.paid=r2(t.paid);t.unpaid=r2(t.unpaid);t.pct=t.due>0?Math.round(t.paid/t.due*100):0;
+  return t;
+}
+function paidForCommit(st,cid){return sum(live(st.txns).filter(t=>t.cid===cid))}
+function balanceOf(st,c){const b=Number(c.bal)||0;if(!b)return null;return Math.max(0,r2(b-paidForCommit(st,c.id)))}
+function nextDue(c,today){const t=parse(today);for(let i=0;i<=24;i++){const {y,m}=fromIdx(t.getFullYear()*12+t.getMonth()+i);for(const ds of occ(c,y,m))if(ds>=today)return ds}return null}
+/* Debt countdown: payments and months left, plus projected finish */
+function countdown(st,c,today){
+  const cur=mIdx(perOf(today));
+  if(validDate(c.end)||Number(c.inst)>0){
+    let n=0,last=null;const ix=txIndex(st);
+    for(let i=cur;i<=cur+600;i++){const {y,m}=fromIdx(i);for(const ds of occ(c,y,m)){const k=c.id+'_'+ds,d=st.dues[k];const amt=d&&!d.del?d.amt:c.amount;if(sum(ix[k]||[])>=amt-0.004)continue;n++;last=ds}
+      if(validDate(c.end)&&i>mIdx(c.end))break;}
+    if(n===0)return {n:0,months:0,end:null,done:true};
+    return {n,months:mIdx(perOf(last))-cur+1,end:perOf(last)};
+  }
+  const bal=balanceOf(st,c);
+  if(bal==null)return null;
+  if(bal<=0)return {n:0,months:0,end:null,done:true};
+  if(!(c.amount>0))return null;
+  const n=Math.ceil(bal/c.amount-1e-9);
+  const months=c.freq==='mingguan'?Math.ceil(n*7/30.44):n*step(c);
+  const t=parse(today),ix=txIndex(st),now=occ(c,t.getFullYear(),t.getMonth());
+  const off=now.length&&now.every(ds=>{const k=c.id+'_'+ds,d=st.dues[k];return d&&!d.del&&sum(ix[k]||[])>=d.amt-0.004})?1:0;
+  const e=fromIdx(cur+off+months-1);
+  return {n,months,end:per(e.y,e.m),est:true};
+}
+function perLabel(p,short){const a=p.split('-').map(Number);return (short?MS:MON)[a[1]-1]+' '+a[0]}
+function csvCell(v){v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(rows){return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
+function emptyState(){return {app:'CipCommit',v:1,settings:{id:'settings',name:'',income:'',u:0},commitments:{},dues:{},txns:{}}}
+function validBackup(o){return o&&o.app==='CipCommit'&&typeof o.commitments==='object'&&typeof o.dues==='object'&&typeof o.txns==='object'}
+return {CATS,CATL,CATC,FREQ,FREQL,METH,MON,MS,STL,pad,ymd,parse,validDate,dmy,per,perOf,dim,mIdx,fromIdx,r2,RM,uid,money,live,occ,txIndex,sum,status,genDues,monthRows,totals,paidForCommit,balanceOf,nextDue,countdown,perLabel,csv,emptyState,validBackup};
+})();
+if(typeof module!=='undefined')module.exports=CC;
+</script>
+<script id="ui">
+{
+if(typeof React==='undefined'||typeof htm==='undefined'){document.getElementById('root').innerHTML='<div class="splash">Gagal memuatkan. Semak sambungan internet dan muat semula.</div>';}
+else{
+const {useState,useEffect,useMemo,useRef}=React;
+const html=htm.bind(React.createElement);
+const {CATS,CATL,CATC,FREQ,FREQL,METH,MON,STL,ymd,parse,validDate,dmy,per,perOf,mIdx,fromIdx,r2,RM,uid,money,live,occ,txIndex,sum,genDues,monthRows,totals,balanceOf,nextDue,countdown,perLabel,csv,emptyState,validBackup,dim}=CC;
+/* ---------- small UI pieces ---------- */
+const I={
+ home:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>`,
+ list:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>`,
+ cal:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
+ chart:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+ gear:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,
+ l:html`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M15 5l-7 7 7 7"/></svg>`,
+ r:html`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M9 5l7 7-7 7"/></svg>`
+};
+const LT=({title,sub,onAdd})=>html`<div className="lt">${sub?html`<div className="ltsub">${sub}</div>`:null}<div className="top"><h1>${title}</h1>${onAdd?html`<button className="addb" aria-label="Tambah komitmen" onClick=${onAdd}>+</button>`:null}</div></div>`;
+const G={
+ sum:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>`,
+ ok:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+ clock:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg>`,
+ wal:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 9h18"/></svg>`};
+const Pill=({s})=>html`<span className=${'pill s-'+s}>${STL[s]}</span>`;
+const Dot=({cat})=>html`<span className="dot" style=${{background:CATC[cat]||'#7c868c'}} aria-hidden="true">${(CATL[cat]||'?').slice(0,2)}</span>`;
+function MonthNav({cur,setCur}){
+  const mv=d=>{const i=cur.y*12+cur.m+d;setCur(fromIdx(i))};
+  return html`<div className="mnav"><button className="ib" aria-label="Bulan sebelum" onClick=${()=>mv(-1)}>${I.l}</button><strong>${MON[cur.m]} ${cur.y}</strong><button className="ib" aria-label="Bulan seterusnya" onClick=${()=>mv(1)}>${I.r}</button></div>`;
+}
+function PayRow({r,onOpen}){
+  return html`<button className="row" onClick=${()=>onOpen(r)}><${Dot} cat=${r.cat}/><div className="grow"><div className="name">${r.name}</div><div className="small mute">${dmy(r.date)} · ${CATL[r.cat]||''}${r.proj?' · unjuran':''}</div></div><div className="rt"><div className="fig">${RM(r.amt)}</div>${r.paid>0&&r.st!=='paid'?html`<div className="small mute nowrap">Baki ${RM(r.left)}</div>`:null}<${Pill} s=${r.st}/></div></button>`;
+}
+
+{
+/* ---------- Dashboard ---------- */
+function Dashboard({st,today,ix,openPay,go,addNew}){
+  let lbk='';try{lbk=localStorage.getItem('cipcommit.lastBackup')||''}catch(e){}
+  const needBk=live(st.commitments).length>0&&(!lbk||(parse(today)-parse(lbk))/864e5>30);
+  const t0=parse(today),rows=monthRows(st,t0.getFullYear(),t0.getMonth(),today,ix),T=totals(rows);
+  const inc=money(st.settings.income,true);
+  const late=[],next=[];const lim=ymd(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+14));
+  const pm=fromIdx(t0.getFullYear()*12+t0.getMonth()-1),nm=fromIdx(t0.getFullYear()*12+t0.getMonth()+1);
+  for(const r of [...monthRows(st,pm.y,pm.m,today,ix),...rows,...monthRows(st,nm.y,nm.m,today,ix)]){if(r.st==='paid')continue;if(r.date<today)late.push(r);else if(r.date<=lim)next.push(r)}
+  const cs=live(st.commitments);
+  let debt0=0,debtNow=0;for(const c of cs){const b=balanceOf(st,c);if(b!=null){debt0+=Number(c.bal);debtNow+=b}}
+  const dp=debt0>0?Math.round((debt0-debtNow)/debt0*100):0;
+  const DAYS=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+  const bal=inc!=null&&inc>0?r2(inc-T.due):null;
+  const Li=(ic,col,lab,val,cls)=>html`<div className="li"><span className="sq" style=${{background:col}}>${ic}</span><span className="lab">${lab}</span><span className=${'val fig '+(cls||'')}>${val}</span></div>`;
+  return html`<div className="wrap">
+   <${LT} sub=${DAYS[t0.getDay()]+', '+t0.getDate()+' '+MON[t0.getMonth()]} title=${st.settings.name?'Hai, '+st.settings.name:'Ringkasan'} onAdd=${addNew}/>
+   ${cs.length===0?html`<div className="card empty"><p style=${{margin:'0 0 12px'}}>Belum ada komitmen. Tambah pinjaman, kad kredit atau bil pertama anda untuk mula menjejak.</p><button className="btn pri" onClick=${addNew}>Tambah komitmen</button></div>`:null}
+   ${needBk?html`<button className="card li" style=${{padding:'12px 16px',cursor:'pointer',marginBottom:12}} onClick=${()=>go('tetapan')}><span className="sq" style=${{background:'#ff9500'}}>${G.clock}</span><span className="lab" style=${{fontSize:15}}>${lbk?'Sudah lebih 30 hari sejak backup terakhir':'Data belum pernah dibackup'}</span><span style=${{color:'var(--teal)',fontSize:15,whiteSpace:'nowrap'}}>Backup ›</span></button>`:null}
+   <div className="card ringcard">
+    <svg className="ring" viewBox="0 0 120 120" role="img" aria-label=${T.pct+'% komitmen bulan ini dibayar'}><circle className="rbg" cx="60" cy="60" r="50"/><circle className="rfg" cx="60" cy="60" r="50" pathLength="100" strokeDasharray=${(T.pct>0?Math.max(T.pct,1):0)+' 100'} transform="rotate(-90 60 60)" style=${{opacity:T.pct>0?1:0}}/><text x="60" y="66" textAnchor="middle" style=${{font:'700 22px -apple-system,Inter,sans-serif',fill:'var(--ink)'}}>${T.pct}%</text></svg>
+    <div><div className="small mute" style=${{fontWeight:600}}>Dibayar · ${MON[t0.getMonth()]}</div><div className="fig big2">${RM(T.paid)}</div><div className="mute" style=${{fontSize:15}}>daripada <span className="fig">${RM(T.due)}</span></div><div className="rpct">${T.done}/${T.n}<span> bayaran selesai</span></div></div>
+   </div>
+   <div className="sh">Bulan ini</div>
+   <div className="card list">
+    ${Li(G.sum,'#007aff','Jumlah komitmen',RM(T.due))}
+    ${Li(G.ok,'#34c759','Sudah dibayar',RM(T.paid))}
+    ${Li(G.clock,'#ff9500','Belum dibayar',RM(T.unpaid))}
+    ${bal!=null?Li(G.wal,'#5856d6','Baki selepas komitmen',RM(bal),bal<0?'neg':''):html`<button className="li" style=${{cursor:'pointer'}} onClick=${()=>go('tetapan')}><span className="sq" style=${{background:'#5856d6'}}>${G.wal}</span><span className="lab">Baki selepas komitmen</span><span style=${{color:'var(--teal)',fontSize:15,whiteSpace:'nowrap'}}>Isi ›</span></button>`}
+   </div>
+   <div className="grid3 tiles" style=${{marginTop:12,marginBottom:4}}>
+    <div className="stat"><span>Selesai</span><b style=${{color:'var(--grn)'}}>${T.done}</b></div><div className="stat"><span>Belum selesai</span><b style=${{color:'var(--amb)'}}>${T.pend}</b></div><div className="stat"><span>Tertunggak</span><b style=${{color:late.length?'var(--red)':'var(--ink)'}}>${late.length}</b></div>
+   </div>
+   ${late.length?html`<div><div className="sh red">Tertunggak</div><div className="card list">${late.map(r=>html`<${PayRow} key=${r.key} r=${r} onOpen=${openPay}/>`)}</div></div>`:null}
+   <div className="sh">Akan datang · 14 hari</div>
+   <div className="card list">${next.length?next.map(r=>html`<${PayRow} key=${r.key} r=${r} onOpen=${openPay}/>`):html`<div className="empty small">Tiada bayaran dalam 14 hari akan datang.</div>`}</div>
+   ${debt0>0?html`<div><div className="sh">Bebas hutang</div><div className="card"><div className="top"><span className="fig" style=${{fontSize:22,fontWeight:700}}>${dp}%</span><span className="mute small">Baki <span className="fig">${RM(debtNow)}</span></span></div><div className="track" style=${{margin:'10px 0 8px',height:8}}><i style=${{width:dp+'%'}}></i></div><div className="small mute">${RM(r2(debt0-debtNow))} daripada ${RM(debt0)} telah dibayar</div></div></div>`:null}
+  </div>`;
+}
+
+/* ---------- Komitmen tab ---------- */
+function Komitmen({st,today,ix,cur,setCur,openPay,openEdit,genNext,addNew}){
+  const [seg,setSeg]=useState('bayaran');const [f,setF]=useState('semua');
+  const rows=monthRows(st,cur.y,cur.m,today,ix),T=totals(rows);
+  const F={semua:()=>true,belum:r=>r.st==='unpaid',tertunggak:r=>r.st==='overdue'||r.st==='partlate',separa:r=>r.st==='partial'||r.st==='partlate',dibayar:r=>r.st==='paid'};
+  const shown=rows.filter(F[f]);
+  const cs=live(st.commitments).sort((a,b)=>(b.active-a.active)||a.name.localeCompare(b.name));
+  const nextP=perOf(ymd(new Date(parse(today).getFullYear(),parse(today).getMonth()+1,1)));
+  const nextStored=live(st.dues).some(d=>d.per===nextP);
+  return html`<div className="wrap"><${LT} title="Komitmen" onAdd=${addNew}/>
+   <div className="seg" role="tablist"><button className=${seg==='bayaran'?'on':''} onClick=${()=>setSeg('bayaran')}>Bayaran bulanan</button><button className=${seg==='senarai'?'on':''} onClick=${()=>setSeg('senarai')}>Senarai komitmen</button></div>
+   ${seg==='bayaran'?html`<div>
+    <${MonthNav} cur=${cur} setCur=${setCur}/>
+    <div className="grid3" style=${{marginBottom:12}}><div className="stat"><span>Jumlah</span><b>${RM(T.due)}</b></div><div className="stat"><span>Dibayar</span><b>${RM(T.paid)}</b></div><div className="stat"><span>Baki</span><b>${RM(T.unpaid)}</b></div></div>
+    <div className="chips">${[['semua','Semua'],['belum','Belum bayar'],['tertunggak','Tertunggak'],['separa','Separa'],['dibayar','Dibayar']].map(([k,l])=>html`<button key=${k} className=${'chip'+(f===k?' on':'')} onClick=${()=>setF(k)}>${l}</button>`)}</div>
+    <div className="card">${shown.length?shown.map(r=>html`<${PayRow} key=${r.key} r=${r} onOpen=${openPay}/>`):html`<div className="empty">${rows.length?'Tiada bayaran dalam penapis ini.':'Tiada bayaran untuk bulan ini.'}</div>`}</div>
+    ${per(cur.y,cur.m)>perOf(today)&&rows.some(r=>r.proj)?html`<p className="small mute">Senarai bulan hadapan ialah unjuran. Ia disimpan secara automatik apabila bulan bermula, atau apabila anda merekod bayaran awal.</p>`:null}
+    ${!nextStored&&cs.some(c=>c.active)?html`<button className="btn full" style=${{marginBottom:14}} onClick=${genNext}>Jana senarai ${perLabel(nextP)} sekarang</button>`:null}
+   </div>`:html`<div>
+    ${cs.length?cs.map(c=>{const cd=countdown(st,c,today),nd=nextDue(c,today),b=balanceOf(st,c);
+      return html`<button key=${c.id} className="card ccard" style=${{opacity:c.active?1:.6}} onClick=${()=>openEdit(c)}>
+       <div className="top" style=${{alignItems:'flex-start'}}><div style=${{display:'flex',gap:12,alignItems:'center'}}><${Dot} cat=${c.cat}/><div><div className="name">${c.name}</div><div className="small mute">${CATL[c.cat]} · ${c.freq==='custom'?'Setiap '+c.every+' bulan':FREQL[c.freq]}${c.active?'':' · Tidak aktif'}</div></div></div><div className="fig">${RM(c.amount)}</div></div>
+       <div className="small mute" style=${{marginTop:10}}>${nd&&c.active?'Bayaran seterusnya '+dmy(nd):c.active?'Tiada bayaran dijadualkan':'Dijeda'}</div>
+       ${cd?html`<div className="small" style=${{marginTop:4,fontWeight:600,color:'var(--teal)'}}>${cd.done?'Selesai dibayar':(cd.est?'Anggaran ':'')+cd.months+' bulan lagi · '+cd.n+' bayaran · tamat '+perLabel(cd.end,true)}</div>`:null}
+       ${b!=null?html`<div><div className="track" style=${{margin:'10px 0 4px'}}><i style=${{width:Math.round((Number(c.bal)-b)/Number(c.bal)*100)+'%'}}></i></div><div className="small mute">Baki hutang ${RM(b)} daripada ${RM(Number(c.bal))}</div></div>`:null}
+      </button>`}):html`<div className="card empty">Belum ada komitmen. Tekan + untuk menambah.</div>`}
+   </div>`}
+  </div>`;
+}
+
+/* ---------- Kalendar ---------- */
+function Kalendar({st,today,ix,cur,setCur,openPay}){
+  const [sel,setSel]=useState(today);
+  useEffect(()=>{if(perOf(sel)!==per(cur.y,cur.m)){setSel(per(cur.y,cur.m)===perOf(today)?today:per(cur.y,cur.m)+'-01')}},[cur.y,cur.m]);
+  const rows=monthRows(st,cur.y,cur.m,today,ix),T=totals(rows);
+  const byDay={};for(const r of rows)(byDay[r.date]=byDay[r.date]||[]).push(r);
+  const first=new Date(cur.y,cur.m,1),lead=(first.getDay()+6)%7,days=dim(cur.y,cur.m);
+  const cells=[];for(let i=0;i<lead;i++)cells.push(null);for(let d=1;d<=days;d++)cells.push(ymd(new Date(cur.y,cur.m,d)));
+  const col=s=>s==='paid'?'var(--teal)':s==='overdue'||s==='partlate'?'var(--red)':s==='partial'?'var(--amb)':'var(--mute)';
+  const sd=parse(sel),mon=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate()-((sd.getDay()+6)%7));
+  const week=[...Array(7)].map((_,i)=>ymd(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i)));
+  const wkRows={};const months=new Set(week.map(perOf));for(const p of months){const {y,m}=fromIdx(mIdx(p));for(const r of monthRows(st,y,m,today,ix))if(week.includes(r.date))(wkRows[r.date]=wkRows[r.date]||[]).push(r)}
+  const weekAll=week.flatMap(d=>wkRows[d]||[]),wt=totals(weekAll);
+  const pick=d=>{setSel(d);if(perOf(d)!==per(cur.y,cur.m))setCur(fromIdx(mIdx(perOf(d))))};
+  const DN=['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'];
+  const dayRows=(perOf(sel)===per(cur.y,cur.m)?byDay[sel]:wkRows[sel])||[];
+  return html`<div className="wrap"><${LT} title="Kalendar"/>
+   <${MonthNav} cur=${cur} setCur=${setCur}/>
+   <div className="card"><div className="cal">${DN.map(d=>html`<div key=${d} className="h">${d}</div>`)}${cells.map((d,i)=>d?html`<button key=${d} aria-label=${dmy(d)} className=${(d===today?'tod ':'')+(d===sel?'sel':'')} onClick=${()=>pick(d)}><span>${Number(d.slice(8))}</span><span className="ds">${(byDay[d]||[]).slice(0,3).map(r=>html`<i key=${r.key} style=${{background:col(r.st)}}></i>`)}</span></button>`:html`<span key=${'e'+i}></span>`)}</div>
+    <div className="legend" style=${{marginTop:10}}><span><i style=${{background:'var(--teal)'}}></i>Dibayar</span><span><i style=${{background:'var(--mute)'}}></i>Belum</span><span><i style=${{background:'var(--amb)'}}></i>Separa</span><span><i style=${{background:'var(--red)'}}></i>Tertunggak</span></div></div>
+   <div className="grid2" style=${{marginBottom:14}}><div className="stat"><span>Jumlah ${MON[cur.m]}</span><b>${RM(T.due)}</b></div><div className="stat"><span>Dibayar</span><b>${RM(T.paid)}</b></div><div className="stat"><span>Belum dibayar</span><b>${RM(T.unpaid)}</b></div><div className=${'stat'+(T.late?' neg':'')}><span>Tertunggak</span><b>${T.late}</b></div></div>
+   <div className="card"><h2>Minggu ${dmy(week[0])} – ${dmy(week[6])}</h2>
+    <div className="week">${week.map((d,i)=>{const rs=wkRows[d]||[];return html`<button key=${d} className=${(d===sel?'sel ':'')+(rs.length?'has ':'')+(rs.some(r=>r.st==='overdue'||r.st==='partlate')?'late':'')} onClick=${()=>pick(d)}><span>${DN[i]}</span><b>${Number(d.slice(8))}</b></button>`})}</div>
+    <div className="small mute" style=${{marginBottom:6}}>Minggu ini: ${RM(wt.due)} · belum dibayar ${RM(wt.unpaid)}</div>
+    <h2 style=${{marginTop:12,fontSize:15}}>${dmy(sel)}</h2>
+    ${dayRows.length?dayRows.map(r=>html`<${PayRow} key=${r.key} r=${r} onOpen=${openPay}/>`):html`<div className="empty small">Tiada bayaran pada tarikh ini.</div>`}
+   </div></div>`;
+}
+
+/* ---------- Laporan ---------- */
+function Laporan({st,today,ix,cur,setCur}){
+  const rows=monthRows(st,cur.y,cur.m,today,ix),T=totals(rows);
+  const cat={};for(const r of rows){cat[r.cat]=(cat[r.cat]||0)+r.amt}
+  const cats=Object.entries(cat).sort((a,b)=>b[1]-a[1]),cmax=Math.max(1,...cats.map(c=>c[1]));
+  const ci=cur.y*12+cur.m;const six=[...Array(6)].map((_,i)=>{const {y,m}=fromIdx(ci-5+i);const t=totals(monthRows(st,y,m,today,ix));return {y,m,t}});
+  const smax=Math.max(1,...six.map(s=>s.t.due));
+  const p=per(cur.y,cur.m);const tx=live(st.txns).filter(t=>t.per===p).sort((a,b)=>a.date<b.date?1:-1);
+  const debts=live(st.commitments).filter(c=>Number(c.bal)>0);
+  const pd=T.due>0?Math.round(T.paid/T.due*100):0;
+  return html`<div className="wrap"><${LT} title="Laporan"/>
+   <${MonthNav} cur=${cur} setCur=${setCur}/>
+   <div className="card"><h2>Ringkasan ${MON[cur.m]} ${cur.y}</h2>
+    <div className="grid2"><div><div className="small mute">Jumlah komitmen</div><div className="fig" style=${{fontSize:22}}>${RM(T.due)}</div></div><div><div className="small mute">Bilangan bayaran</div><div className="fig" style=${{fontSize:22}}>${T.n}</div></div></div>
+    <div style=${{display:'flex',height:16,borderRadius:9,overflow:'hidden',margin:'14px 0 8px',background:'color-mix(in srgb,var(--mute) 14%,transparent)'}}><i style=${{width:pd+'%',background:'var(--teal)'}}></i><i style=${{width:(100-pd)+'%',background:'color-mix(in srgb,var(--red) 55%,transparent)',display:T.unpaid>0?'block':'none'}}></i></div>
+    <div className="legend"><span><i style=${{background:'var(--teal)'}}></i>Dibayar ${RM(T.paid)} (${pd}%)</span><span><i style=${{background:'color-mix(in srgb,var(--red) 55%,transparent)'}}></i>Belum ${RM(T.unpaid)}</span></div>
+    <div className="small mute" style=${{marginTop:8}}>${T.done} selesai · ${T.pend} belum · ${T.late} tertunggak</div></div>
+   <div className="card"><h2>Mengikut kategori</h2><div className="bars">${cats.length?cats.map(([k,v])=>html`<div key=${k} className="br"><span>${CATL[k]||k}</span><div className="track"><i style=${{width:Math.round(v/cmax*100)+'%',background:CATC[k]}}></i></div><span className="fig small">${RM(v)}</span></div>`):html`<div className="empty small">Tiada data bulan ini.</div>`}</div></div>
+   <div className="card"><h2>Perbandingan 6 bulan</h2><div className="legend"><span><i style=${{background:'color-mix(in srgb,var(--mute) 35%,transparent)'}}></i>Komitmen</span><span><i style=${{background:'var(--teal)'}}></i>Dibayar</span></div>
+    <div className="cols">${six.map(s=>html`<div key=${s.y+'-'+s.m} className="c" title=${MON[s.m]+': '+RM(s.t.due)+' / '+RM(s.t.paid)}><div className="pair"><i style=${{height:(s.t.due/smax*100)+'%',background:'color-mix(in srgb,var(--mute) 35%,transparent)'}}></i><i style=${{height:(s.t.paid/smax*100)+'%',background:'var(--teal)'}}></i></div><span>${CC.MS[s.m]}</span></div>`)}</div>
+    <div className="scroll" style=${{marginTop:10}}><table><thead><tr><th>Bulan</th><th className="n">Komitmen</th><th className="n">Dibayar</th><th className="n">%</th></tr></thead><tbody>${six.map(s=>html`<tr key=${s.y+'-'+s.m}><td>${CC.MS[s.m]} ${s.y}</td><td className="n fig">${RM(s.t.due)}</td><td className="n fig">${RM(s.t.paid)}</td><td className="n">${s.t.pct}%</td></tr>`)}</tbody></table></div></div>
+   <div className="card"><h2>Penjejakan baki hutang</h2>${debts.length?debts.map(c=>{const b=balanceOf(st,c),pc=Math.round((Number(c.bal)-b)/Number(c.bal)*100),cd=countdown(st,c,today);return html`<div key=${c.id} style=${{margin:'12px 0'}}><div className="top"><span className="name">${c.name}</span><span className="fig small">${RM(b)}</span></div><div className="track" style=${{margin:'6px 0'}}><i style=${{width:pc+'%',background:CATC[c.cat]}}></i></div><div className="small mute">${pc}% dibayar${cd&&!cd.done?' · '+cd.months+' bulan lagi':cd&&cd.done?' · selesai':''}</div></div>`}):html`<div className="empty small">Masukkan "Baki hutang" pada komitmen untuk menjejak hutang.</div>`}</div>
+   <div className="card"><h2>Sejarah bayaran ${MON[cur.m]}</h2>${tx.length?html`<div className="scroll"><table className="stack"><thead><tr><th>Tarikh</th><th>Komitmen</th><th>Kaedah</th><th className="n">Jumlah</th></tr></thead><tbody>${tx.map(t=>{const d=st.dues[t.key];return html`<tr key=${t.id}><td className="nowrap">${dmy(t.date)}</td><td>${d?d.name:'—'}${t.note?html`<div className="small mute">${t.note}</div>`:null}</td><td>${t.meth}</td><td className="n fig">${RM(t.amt)}</td></tr>`})}</tbody></table></div>`:html`<div className="empty small">Tiada rekod bayaran untuk bulan ini.</div>`}</div>
+  </div>`;
+}
+window.CCViews={Dashboard,Komitmen,Kalendar,Laporan};
+}
+
+{
+const {useState}=React;const html=htm.bind(React.createElement);
+const {CATS,CATL,FREQ,METH,dmy,validDate,r2,RM,money,live,sum}=CC;
+
+/* ---------- Commitment form ---------- */
+function CommitForm({c,st,today,onSave,onDelete,onClose,Sheet}){
+  const init=c||{name:'',cat:'kereta',amount:'',freq:'bulanan',every:'3',day:'',start:today,end:'',inst:'',bal:'',notes:'',active:true};
+  const [f,setF]=useState({...init,amount:init.amount===''?'':String(init.amount),bal:init.bal?String(init.bal):'',inst:init.inst?String(init.inst):'',day:init.day?String(init.day):'',every:String(init.every||'3')});
+  const [err,setErr]=useState({});
+  const set=k=>e=>setF({...f,[k]:e.target.type==='checkbox'?e.target.checked:e.target.value});
+  const hist=c?live(st.txns).filter(t=>t.cid===c.id).sort((a,b)=>a.date<b.date?1:-1):[];
+  const save=e=>{e.preventDefault();const E={};
+    const name=f.name.trim();if(!name)E.name='Masukkan nama komitmen.';else if(name.length>60)E.name='Maksimum 60 aksara.';
+    const amt=money(f.amount);if(amt==null)E.amount='Masukkan jumlah yang sah, cth. 450.00';
+    if(!validDate(f.start))E.start='Pilih tarikh mula.';
+    let day=null;if(f.freq!=='mingguan'){day=f.day===''?Number(f.start.slice(8)):Number(f.day);if(!Number.isInteger(day)||day<1||day>31)E.day='Hari 1 hingga 31.'}
+    let every=1;if(f.freq==='custom'){every=Number(f.every);if(!Number.isInteger(every)||every<1||every>60)E.every='1 hingga 60 bulan.'}
+    if(f.end&&!validDate(f.end))E.end='Tarikh tidak sah.';else if(f.end&&f.end<f.start)E.end='Mesti selepas tarikh mula.';
+    let inst=0;if(f.inst!==''){inst=Number(f.inst);if(!Number.isInteger(inst)||inst<1||inst>1200)E.inst='Nombor bulat 1 hingga 1200.'}
+    let bal=0;if(f.bal!==''){bal=money(f.bal,true);if(bal==null)E.bal='Masukkan jumlah yang sah.'}
+    setErr(E);if(Object.keys(E).length)return;
+    onSave({...(c||{}),name,cat:f.cat,amount:amt,freq:f.freq,every,day,start:f.start,end:f.end||'',inst:inst||'',bal:bal||'',notes:f.notes.trim().slice(0,500),active:!!f.active});
+  };
+  return html`<${Sheet} title=${c?'Ubah komitmen':'Komitmen baharu'} onClose=${onClose}>
+   <form onSubmit=${save} noValidate>
+    <label className="f"><span>Nama komitmen</span><input value=${f.name} onChange=${set('name')} placeholder="cth. Pinjaman kereta Myvi" maxLength="60"/>${err.name&&html`<em>${err.name}</em>`}</label>
+    <div className="two"><label className="f"><span>Kategori</span><select value=${f.cat} onChange=${set('cat')}>${CATS.map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`)}</select></label>
+     <label className="f"><span>Bayaran (RM)</span><input inputMode="decimal" value=${f.amount} onChange=${set('amount')} placeholder="0.00"/>${err.amount&&html`<em>${err.amount}</em>`}</label></div>
+    <div className="two"><label className="f"><span>Kekerapan</span><select value=${f.freq} onChange=${set('freq')}>${FREQ.map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`)}</select></label>
+     ${f.freq==='custom'?html`<label className="f"><span>Setiap (bulan)</span><input inputMode="numeric" value=${f.every} onChange=${set('every')}/>${err.every&&html`<em>${err.every}</em>`}</label>`:f.freq!=='mingguan'?html`<label className="f"><span>Hari bayaran (1–31)</span><input inputMode="numeric" value=${f.day} onChange=${set('day')} placeholder=${String(Number((f.start||'0000-00-01').slice(8))||1)}/>${err.day&&html`<em>${err.day}</em>`}</label>`:html`<div className="f"><span>Hari bayaran</span><small>Setiap minggu pada hari yang sama dengan tarikh mula.</small></div>`}</div>
+    <div className="two"><label className="f"><span>Tarikh mula</span><input type="date" value=${f.start} onChange=${set('start')}/>${err.start&&html`<em>${err.start}</em>`}</label>
+     <label className="f"><span>Tarikh tamat (pilihan)</span><input type="date" value=${f.end} onChange=${set('end')}/>${err.end&&html`<em>${err.end}</em>`}</label></div>
+    <div className="two"><label className="f"><span>Baki ansuran (pilihan)</span><input inputMode="numeric" value=${f.inst} onChange=${set('inst')} placeholder="cth. 36"/>${err.inst&&html`<em>${err.inst}</em>`}</label>
+     <label className="f"><span>Baki hutang RM (pilihan)</span><input inputMode="decimal" value=${f.bal} onChange=${set('bal')} placeholder="0.00"/>${err.bal&&html`<em>${err.bal}</em>`}</label></div>
+    <p className="small mute" style=${{marginTop:-4}}>Baki ansuran dikira dari tarikh mula. Baki hutang ialah jumlah tertunggak sekarang; setiap bayaran yang direkod akan menolaknya.</p>
+    <label className="f"><span>Nota</span><textarea value=${f.notes} onChange=${set('notes')} maxLength="500"></textarea></label>
+    <label className="tog"><span>Aktif${f.active?'':' (tiada bayaran baharu dijana)'}</span><input type="checkbox" checked=${f.active} onChange=${set('active')}/></label>
+    <button className="btn pri full" type="submit">${c?'Simpan perubahan':'Tambah komitmen'}</button>
+    ${c?html`<p className="small mute">Perubahan hanya dikenakan pada bayaran bulan ini dan seterusnya yang belum dibayar. Rekod bulan lepas kekal.</p>`:null}
+   </form>
+   ${c?html`<div><div className="card" style=${{marginTop:14}}><h2>Sejarah bayaran</h2>${hist.length?html`<div><table><tbody>${hist.map(t=>html`<tr key=${t.id}><td className="nowrap">${dmy(t.date)}<div className="small mute">${CC.perLabel(t.per,true)} · ${t.meth}</div></td><td className="n fig">${RM(t.amt)}</td></tr>`)}</tbody></table><div className="small mute" style=${{marginTop:8}}>Jumlah dibayar ${RM(sum(hist))}</div></div>`:html`<div className="empty small">Belum ada bayaran direkod.</div>`}</div>
+   <button className="btn dan full" onClick=${()=>onDelete(c)}>Padam komitmen</button></div>`:null}
+  <//>`;
+}
+
+/* ---------- Payment sheet ---------- */
+function PaySheet({r,onPay,onDelTx,onClose,Sheet,today}){
+  const [f,setF]=useState({amt:r.left>0?r.left.toFixed(2):'',date:today,meth:METH[0],note:''});
+  const [err,setErr]=useState({});const [busy,setBusy]=useState(false);
+  const set=k=>e=>setF({...f,[k]:e.target.value});
+  const submit=full=>e=>{if(e)e.preventDefault();if(busy)return;const E={};
+    const amt=full?r.left:money(f.amt);
+    if(amt==null)E.amt='Masukkan jumlah yang sah.';else if(amt>r.left+0.004)E.amt='Melebihi baki bulan ini ('+RM(r.left)+').';
+    if(!validDate(f.date))E.date='Pilih tarikh bayaran.';else if(f.date>today)E.date='Tarikh bayaran tidak boleh pada masa hadapan.';
+    setErr(E);if(Object.keys(E).length)return;setBusy(true);
+    onPay(r,{amt:r2(amt),date:f.date,meth:f.meth,note:f.note.trim().slice(0,300)});
+  };
+  return html`<${Sheet} title=${r.name} onClose=${onClose}>
+   <div className="card"><div className="top"><span className="mute">Tarikh akhir</span><b>${dmy(r.date)}</b></div>
+    <div className="top" style=${{marginTop:6}}><span className="mute">Perlu dibayar</span><b className="fig">${RM(r.amt)}</b></div>
+    <div className="top" style=${{marginTop:6}}><span className="mute">Sudah dibayar</span><b className="fig">${RM(r.paid)}</b></div>
+    <div className="top" style=${{marginTop:6}}><span className="mute">Status</span><span className=${'pill s-'+r.st}>${CC.STL[r.st]}</span></div></div>
+   ${r.left>0?html`<form onSubmit=${submit(false)} noValidate>
+    <div className="two"><label className="f"><span>Jumlah dibayar (RM)</span><input inputMode="decimal" value=${f.amt} onChange=${set('amt')}/>${err.amt&&html`<em>${err.amt}</em>`}</label>
+     <label className="f"><span>Tarikh bayaran</span><input type="date" value=${f.date} max=${today} onChange=${set('date')}/>${err.date&&html`<em>${err.date}</em>`}</label></div>
+    <label className="f"><span>Kaedah bayaran</span><select value=${f.meth} onChange=${set('meth')}>${METH.map(m=>html`<option key=${m}>${m}</option>`)}</select></label>
+    <label className="f"><span>Nota (pilihan)</span><input value=${f.note} onChange=${set('note')} placeholder="cth. No. rujukan" maxLength="300"/></label>
+    <div className="two"><button type="button" className="btn pri" disabled=${busy} onClick=${submit(true)}>Tandakan DIBAYAR</button><button type="submit" className="btn" disabled=${busy}>Rekod jumlah ini</button></div>
+    <p className="small mute">"Tandakan DIBAYAR" merekod baki penuh ${RM(r.left)}. Gunakan "Rekod jumlah ini" untuk bayaran separa.</p>
+   </form>`:html`<div className="note">Bayaran ini telah dijelaskan sepenuhnya.</div>`}
+   <div className="card"><h2>Rekod bayaran</h2>${r.tx.length?r.tx.map(t=>html`<div key=${t.id} className="row" style=${{cursor:'default'}}><div className="grow"><div className="fig">${RM(t.amt)}</div><div className="small mute">${dmy(t.date)} · ${t.meth}${t.note?' · '+t.note:''}</div></div><button className="btn dan" onClick=${()=>onDelTx(t)}>Padam</button></div>`):html`<div className="empty small">Belum ada bayaran untuk bulan ini.</div>`}</div>
+  <//>`;
+}
+window.CCForms={CommitForm,PaySheet};
+}
+
+{
+const {useState,useEffect,useMemo,useRef}=React;const html=htm.bind(React.createElement);
+const {ymd,parse,perOf,mIdx,fromIdx,r2,RM,uid,money,live,txIndex,sum,genDues,monthRows,csv,emptyState,validBackup,dmy,CATL,FREQL,STL,validDate}=CC;
+const {Dashboard,Komitmen,Kalendar,Laporan}=window.CCViews;const {CommitForm,PaySheet}=window.CCForms;
+const LS='cipcommit.v1';const todayStr=()=>ymd(new Date());
+
+function loadLocal(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);if(validBackup(o))return Object.assign(emptyState(),o)}}catch(e){}return emptyState()}
+function saveLocal(st){try{localStorage.setItem(LS,JSON.stringify(st));return true}catch(e){return false}}
+function clone(s){return {...s,settings:{...s.settings},commitments:{...s.commitments},dues:{...s.dues},txns:{...s.txns}}}
+async function startStorage(setSync){
+  let ok=false;try{if(navigator.storage&&navigator.storage.persist)ok=await navigator.storage.persist()}catch(e){}
+  setSync(window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone?'app':'web');
+}
+const LB='cipcommit.lastBackup';
+const lastBackup=()=>{try{return localStorage.getItem(LB)||''}catch(e){return ''}};
+async function offerFile(name,data,setText,toast,onDone){
+  const type=name.endsWith('.json')?'application/json':'text/csv';
+  try{const file=new File([data],name,{type});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});onDone&&onDone();return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  try{const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Fail '+name+' dimuat turun');onDone&&onDone();return}catch(e){}
+  setText({name,data});
+}
+
+function Sheet({title,onClose,children}){
+  useEffect(()=>{const k=e=>{if(e.key==='Escape')onClose()};addEventListener('keydown',k);document.body.style.overflow='hidden';return()=>{removeEventListener('keydown',k);document.body.style.overflow=''}},[]);
+  return html`<div className="ov" onClick=${e=>{if(e.target===e.currentTarget)onClose()}}><div className="sheet" role="dialog" aria-modal="true" aria-label=${title}><div className="grab"></div><div className="top"><h3>${title}</h3><button className="btn" onClick=${onClose}>Tutup</button></div>${children}</div></div>`;
+}
+function Confirm({c,close}){return html`<div className="ov" style=${{alignItems:'center'}} onClick=${e=>{if(e.target===e.currentTarget)close()}}><div className="dlg" role="alertdialog" aria-modal="true"><h3 style=${{margin:'0 0 8px',fontSize:19}}>${c.title}</h3><p className="mute" style=${{margin:'0 0 18px'}}>${c.msg}</p><div className="two"><button className="btn" onClick=${close}>Batal</button><button className="btn pri" style=${c.danger?{background:'var(--red)',borderColor:'var(--red)'}:null} onClick=${()=>{close();c.ok()}}>${c.label||'Ya'}</button></div></div></div>`}
+
+function Tetapan({st,update,sync,toast,ask,setText}){
+  const [inc,setInc]=useState(st.settings.income||'');const [nm,setNm]=useState(st.settings.name||'');const [e,setE]=useState('');const [paste,setPaste]=useState('');
+  useEffect(()=>{setInc(st.settings.income||'');setNm(st.settings.name||'')},[st.settings.u]);
+  const saveP=ev=>{ev.preventDefault();if(inc!==''&&money(inc,true)==null){setE('Masukkan jumlah yang sah, cth. 5200.00');return}setE('');
+    update(s=>{s.settings={...s.settings,income:inc===''?'':String(money(inc,true)),name:nm.trim().slice(0,40),u:Date.now()}});toast('Profil disimpan')};
+  const stamp=ymd(new Date());
+  const xC=()=>offerFile('cipcommit-komitmen-'+stamp+'.csv',csv([['Nama','Kategori','Bayaran (RM)','Kekerapan','Hari','Tarikh mula','Tarikh tamat','Baki ansuran','Baki hutang (RM)','Status','Nota'],...live(st.commitments).map(c=>[c.name,CATL[c.cat],c.amount.toFixed(2),c.freq==='custom'?'Setiap '+c.every+' bulan':FREQL[c.freq],c.day||'',dmy(c.start),c.end?dmy(c.end):'',c.inst||'',c.bal?Number(c.bal).toFixed(2):'',c.active?'Aktif':'Tidak aktif',c.notes||''])]),setText,toast);
+  const xD=()=>{const ix=txIndex(st),td=todayStr();const rows=live(st.dues).sort((a,b)=>a.date<b.date?-1:1).map(d=>{const p=sum(ix[d.key]||[]);return [d.per,dmy(d.date),d.name,CATL[d.cat],d.amt.toFixed(2),p.toFixed(2),Math.max(0,r2(d.amt-p)).toFixed(2),STL[CC.status(d.amt,p,d.date,td)]]});
+    offerFile('cipcommit-jadual-bayaran-'+stamp+'.csv',csv([['Bulan','Tarikh akhir','Komitmen','Kategori','Perlu dibayar (RM)','Dibayar (RM)','Baki (RM)','Status'],...rows]),setText,toast)};
+  const xT=()=>offerFile('cipcommit-rekod-bayaran-'+stamp+'.csv',csv([['Tarikh bayaran','Bulan','Komitmen','Jumlah (RM)','Kaedah','Nota'],...live(st.txns).sort((a,b)=>a.date<b.date?-1:1).map(t=>[dmy(t.date),t.per,(st.dues[t.key]||{}).name||'',Number(t.amt).toFixed(2),t.meth,t.note||''])]),setText,toast);
+  const [lb,setLb]=useState(lastBackup());
+  const xJ=()=>offerFile('cipcommit-backup-'+stamp+'.json',JSON.stringify({...st,exported:new Date().toISOString()},null,1),setText,toast,()=>{const d=todayStr();try{localStorage.setItem(LB,d)}catch(e){}setLb(d)});
+  const restore=txt=>{let o;try{o=JSON.parse(txt)}catch(er){toast('Fail backup tidak sah');return}if(!validBackup(o)){toast('Ini bukan fail backup CipCommit');return}
+    const n=live(o.commitments).length,t=live(o.txns).length;
+    ask({title:'Pulihkan backup?',msg:'Semua data semasa akan digantikan dengan backup ini ('+n+' komitmen, '+t+' rekod bayaran).',label:'Pulihkan',danger:true,ok:()=>{update(s=>{const now=Date.now();
+      for(const f of ['commitments','dues','txns']){for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now};for(const it of Object.values(o[f]||{})){const id=f==='dues'?it.key:it.id;if(id)s[f][id]={...it,u:now+1}}}
+      s.settings={...emptyState().settings,...(o.settings||{}),id:'settings',u:now}});setPaste('');toast('Backup dipulihkan')}})};
+  const onFile=ev=>{const file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;if(file.size>20e6){toast('Fail terlalu besar');return}const rd=new FileReader();rd.onload=()=>restore(String(rd.result));rd.readAsText(file)};
+  const wipe=()=>ask({title:'Padam semua data?',msg:'Semua komitmen dan rekod bayaran akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.',label:'Padam semua',danger:true,ok:()=>{update(s=>{const now=Date.now();for(const f of ['commitments','dues','txns'])for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now}});toast('Semua data dipadam')}});
+  const SY={app:'Data disimpan dalam iPhone ini sahaja. Muat turun backup JSON sekurang-kurangnya sebulan sekali dan simpan dalam Files atau iCloud Drive.',web:'Data disimpan dalam pelayar ini. Untuk storan paling selamat di iPhone, tambah CipCommit ke Skrin Utama (Kongsi → Tambah ke Skrin Utama) dan buka dari ikon itu.',menyemak:'Menyemak storan…'};
+  return html`<div className="wrap"><${LT} title="Tetapan"/>
+   <div className="card"><h2>Profil & pendapatan</h2><form onSubmit=${saveP} noValidate>
+    <label className="f"><span>Nama panggilan</span><input value=${nm} onChange=${ev=>setNm(ev.target.value)} maxLength="40"/></label>
+    <label className="f"><span>Pendapatan bulanan bersih (RM, pilihan)</span><input inputMode="decimal" value=${inc} onChange=${ev=>setInc(ev.target.value)} placeholder="0.00"/>${e&&html`<em>${e}</em>`}<small>Baki = Pendapatan − Jumlah komitmen bulanan</small></label>
+    <button className="btn pri full">Simpan</button></form></div>
+   <div className=${'note'+(sync==='web'?' warn':'')}>${SY[sync]||SY.menyemak}<div style=${{marginTop:6,fontWeight:600}}>Backup terakhir: ${lb?dmy(lb):'belum pernah'}</div></div>
+   <div className="card"><h2>Eksport CSV</h2><div style=${{display:'grid',gap:8}}><button className="btn" onClick=${xC}>Senarai komitmen</button><button className="btn" onClick=${xD}>Jadual bayaran bulanan & status</button><button className="btn" onClick=${xT}>Rekod bayaran</button></div></div>
+   <div className="card"><h2>Backup & pulih</h2><p className="small mute" style=${{marginTop:0}}>Simpan fail backup JSON supaya data boleh dipulihkan jika tukar telefon.</p>
+    <button className="btn pri full" onClick=${xJ}>Muat turun backup JSON</button>
+    <label className="btn full" style=${{display:'grid',placeItems:'center',marginTop:8}}>Pulihkan dari fail…<input type="file" accept=".json,application/json" onChange=${onFile} style=${{display:'none'}}/></label>
+    <label className="f" style=${{marginTop:12}}><span>Atau tampal kandungan backup</span><textarea value=${paste} onChange=${ev=>setPaste(ev.target.value)} placeholder='{"app":"CipCommit",...}'></textarea></label>
+    <button className="btn full" disabled=${!paste.trim()} onClick=${()=>restore(paste)}>Pulihkan dari teks</button></div>
+   <div className="card"><h2>Zon bahaya</h2><button className="btn dan full" onClick=${wipe}>Padam semua data</button></div>
+   <p className="small mute" style=${{textAlign:'center'}}>CipCommit · tiada sambungan bank · semua rekod dimasukkan oleh anda</p>
+  </div>`;
+}
+
+function App(){
+  const [st,setSt]=useState(()=>{const s=loadLocal();genDues(s,perOf(todayStr()),Date.now());return s});
+  const [today,setToday]=useState(todayStr());
+  const [tab,setTab]=useState(()=>{const h=location.hash.slice(1);return ['dashboard','komitmen','kalendar','laporan','tetapan'].includes(h)?h:'dashboard'});
+  const t0=parse(today);const [cur,setCur]=useState({y:t0.getFullYear(),m:t0.getMonth()});
+  const [pay,setPay]=useState(null);const [edit,setEdit]=useState(null);const [conf,setConf]=useState(null);const [msg,setMsg]=useState('');const [text,setText]=useState(null);const [sync,setSync]=useState('menyemak');
+  const tmr=useRef();const toast=m=>{setMsg(m);clearTimeout(tmr.current);tmr.current=setTimeout(()=>setMsg(''),2400)};
+  const update=fn=>setSt(prev=>{const n=clone(prev);fn(n);genDues(n,perOf(todayStr()),Date.now());return n});
+  useEffect(()=>{if(!saveLocal(st))toast('Gagal menyimpan dalam peranti — buat backup sekarang')},[st]);
+  useEffect(()=>{startStorage(setSync);if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})},[]);
+  useEffect(()=>{const tick=()=>{const t=todayStr();setToday(p=>{if(p!==t){setSt(s=>{const n=clone(s);genDues(n,perOf(t),Date.now());return n})}return t})};const iv=setInterval(tick,60000);document.addEventListener('visibilitychange',tick);return()=>{clearInterval(iv);document.removeEventListener('visibilitychange',tick)}},[]);
+  useEffect(()=>{try{history.replaceState(null,'','#'+tab)}catch(e){}scrollTo(0,0)},[tab]);
+  const ix=useMemo(()=>txIndex(st),[st]);
+
+  const saveCommit=c=>{const isNew=!c.id;update(s=>{const now=Date.now(),cp=perOf(todayStr());
+    if(isNew){c={...c,id:uid(),gen:cp,created:todayStr(),u:now};s.commitments[c.id]=c;return}
+    s.commitments[c.id]={...c,u:now};const ixx=txIndex(s);let maxP=cp;
+    for(const d of Object.values(s.dues)){if(d.del||d.cid!==c.id||d.per<cp)continue;if(sum(ixx[d.key]||[])>0){s.dues[d.key]={...d,name:c.name,cat:c.cat,u:now};continue}if(d.per>maxP)maxP=d.per;s.dues[d.key]={...d,del:true,u:now}}
+    if(maxP>cp)genDues(s,maxP,now+1)});setEdit(null);toast(isNew?'Komitmen ditambah':'Perubahan disimpan')};
+  const delCommit=c=>setConf({title:'Padam "'+c.name+'"?',msg:'Bayaran yang belum dibayar akan dibuang. Rekod bayaran yang telah dibuat akan kekal dalam sejarah.',label:'Padam',danger:true,ok:()=>{update(s=>{const now=Date.now(),ixx=txIndex(s);s.commitments[c.id]={...s.commitments[c.id],del:true,u:now};for(const d of Object.values(s.dues))if(!d.del&&d.cid===c.id&&!(ixx[d.key]||[]).length)s.dues[d.key]={...d,del:true,u:now}});setEdit(null);toast('Komitmen dipadam')}});
+  const doPay=(r,p)=>{update(s=>{const now=Date.now();let d=s.dues[r.key];
+    if(!d||d.del){d={key:r.key,cid:r.cid,date:r.date,per:r.per,amt:r.amt,name:r.name,cat:r.cat,u:now};s.dues[r.key]=d}
+    const paid=sum(live(s.txns).filter(t=>t.key===r.key));if(paid+p.amt>d.amt+0.004)return;
+    const id=uid();s.txns[id]={id,key:r.key,cid:r.cid,per:r.per,amt:p.amt,date:p.date,meth:p.meth,note:p.note,at:new Date().toISOString(),u:now}});
+    setPay(null);toast(p.amt>=r.left-0.004?'Ditanda sebagai DIBAYAR':'Bayaran separa direkod')};
+  const delTx=t=>setConf({title:'Padam rekod bayaran?',msg:RM(t.amt)+' pada '+dmy(t.date)+' akan dibuang daripada sejarah.',label:'Padam',danger:true,ok:()=>{update(s=>{s.txns[t.id]={...s.txns[t.id],del:true,u:Date.now()}});setPay(null);toast('Rekod dipadam')}});
+  const genNext=()=>{const t=parse(todayStr());const np=perOf(ymd(new Date(t.getFullYear(),t.getMonth()+1,1)));update(s=>{genDues(s,np,Date.now())});setCur(fromIdx(mIdx(np)));toast('Senarai '+CC.perLabel(np)+' dijana')};
+  const payRow=pay?(()=>{const {y,m}=fromIdx(mIdx(pay.per));return monthRows(st,y,m,today,ix).find(r=>r.key===pay.key)})():null;
+  const tabs=[['dashboard','Dashboard',I.home],['komitmen','Komitmen',I.list],['kalendar','Kalendar',I.cal],['laporan','Laporan',I.chart],['tetapan','Tetapan',I.gear]];
+  const P={st,today,ix,cur,setCur,openPay:r=>setPay({key:r.key,per:r.per})};
+  return html`<div className="app">
+   ${tab==='dashboard'?html`<${Dashboard} ...${P} go=${setTab} addNew=${()=>setEdit({})}/>`:tab==='komitmen'?html`<${Komitmen} ...${P} addNew=${()=>setEdit({})} openEdit=${c=>setEdit(c)} genNext=${genNext}/>`:tab==='kalendar'?html`<${Kalendar} ...${P}/>`:tab==='laporan'?html`<${Laporan} ...${P}/>`:html`<${Tetapan} st=${st} update=${update} sync=${sync} toast=${toast} ask=${setConf} setText=${setText}/>`}
+   <nav className="nav"><div>${tabs.map(([k,l,ic])=>html`<button key=${k} className=${tab===k?'on':''} aria-current=${tab===k?'page':null} onClick=${()=>setTab(k)}>${ic}<span>${l}</span></button>`)}</div></nav>
+   ${edit?html`<${CommitForm} c=${edit.id?edit:null} st=${st} today=${today} onSave=${saveCommit} onDelete=${delCommit} onClose=${()=>setEdit(null)} Sheet=${Sheet}/>`:null}
+   ${payRow?html`<${PaySheet} key=${payRow.key+payRow.tx.length} r=${payRow} today=${today} onPay=${doPay} onDelTx=${delTx} onClose=${()=>setPay(null)} Sheet=${Sheet}/>`:null}
+   ${text?html`<${Sheet} title=${text.name} onClose=${()=>setText(null)}><p className="small mute" style=${{marginTop:0}}>Muat turun tidak tersedia di sini. Salin kandungan di bawah dan simpan sebagai fail ${text.name}.</p><textarea readOnly value=${text.data} style=${{width:'100%',minHeight:220,borderRadius:13,border:'1px solid var(--line)',padding:10,fontSize:13,background:'var(--card)'}}></textarea><button className="btn pri full" style=${{marginTop:10}} onClick=${async()=>{try{await navigator.clipboard.writeText(text.data);toast('Disalin')}catch(e){toast('Tidak dapat menyalin — pilih teks dan salin manual')}}}>Salin</button><//>`:null}
+   ${conf?html`<${Confirm} c=${conf} close=${()=>setConf(null)}/>`:null}
+   ${msg?html`<div className="toast" role="status">${msg}</div>`:null}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+}
+}
+}
+</script>
+</body>
+</html>

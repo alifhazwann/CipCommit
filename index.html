@@ -95,7 +95,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <style>
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:light-dark(rgba(249,249,249,.82),rgba(22,22,24,.82));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
-.nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:light-dark(#8e8e93,#8e8e93);min-height:52px;justify-content:center;cursor:pointer;border-radius:12px}
 .nav button.on{color:var(--teal)}
 .nav svg{width:24px;height:24px}
@@ -141,6 +141,51 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;b
 .note{background:var(--card);color:var(--mute);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
 .warn{background:var(--rsoft)}
 .grid3 .stat b{font-size:clamp(15px,4.3vw,20px)}.grid3.tiles .stat b{font-size:28px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:4px}
+.tile{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);text-align:left;border:0;color:inherit;font:inherit;display:block;width:100%;margin:0}
+button.tile{cursor:pointer}.tile.w2{grid-column:span 2}.tile.h2{grid-row:span 2;display:flex;flex-direction:column}
+.th{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:7px}
+.ic{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;flex:none}.ic svg{width:13px;height:13px}
+.ic.s{width:18px;height:18px;border-radius:5px}.ic.s svg{width:11px;height:11px}.ic.l{width:40px;height:40px;border-radius:11px}.ic.l svg{width:22px;height:22px}
+.tv{font-size:21px;font-weight:700;letter-spacing:-.01em;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.segbar{display:flex;height:14px;gap:3px;margin:10px 0 12px}.segbar i{display:block;border-radius:3px;min-width:4px}
+.legend2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:13px}.legend2>div{display:flex;justify-content:space-between;align-items:center;gap:6px}.legend2 span{display:flex;align-items:center;gap:7px;min-width:0}
+.dkt{background:light-dark(#1c1c1e,#2c2c2e);color:#fff}.dkt .th{color:#a1a1a6}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.minibars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:48px}.minibars i{display:block;border-radius:4px;background:#3a3a3c;min-height:3px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer}.sw button.on{border-color:var(--ink)}
+.view{animation:vin .34s cubic-bezier(.2,.8,.2,1) both}.view.l{animation-name:vinl}
+@keyframes vin{from{opacity:0;transform:translateX(26px)}}@keyframes vinl{from{opacity:0;transform:translateX(-26px)}}
+.view .bento>*,.view .lt,.view>.wrap>.tile,.view>.wrap>.card{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.view .bento>*:nth-child(2){animation-delay:.04s}.view .bento>*:nth-child(3){animation-delay:.08s}.view .bento>*:nth-child(4){animation-delay:.12s}.view .bento>*:nth-child(5){animation-delay:.16s}.view .bento>*:nth-child(6){animation-delay:.2s}.view .bento>*:nth-child(7){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ring .rfg{animation:ringin 1s cubic-bezier(.2,.8,.2,1) .15s both}@keyframes ringin{from{stroke-dasharray:0 100}}
+.track i{animation:grow .8s cubic-bezier(.2,.8,.2,1) .2s both;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}
+.nav button svg{transition:transform .25s}.nav button.on svg{animation:pop .42s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.nav button::before{content:"";position:absolute;width:44px;height:30px;border-radius:15px;background:var(--tsoft);opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1);z-index:-1;top:9px}
+.nav button{position:relative;isolation:isolate}.nav button.on::before{opacity:1;transform:scale(1)}
+.tile,.btn,.row,.chip,.addb,.ib,.ccard,.av{transition:transform .15s ease,opacity .15s}
+.tile:active,.btn:active,.row:active,.chip:active,.addb:active,.ib:active,.ccard:active,.av:active,.nav button:active{transform:scale(.96)}
+.sheet{animation:up .34s cubic-bezier(.2,.9,.25,1)}
+.av{width:36px;height:36px;border-radius:50%;border:0;padding:0;overflow:hidden;background:linear-gradient(135deg,#5ac8fa,#007aff);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;cursor:pointer;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;display:block}.av.xl{width:96px;height:96px;font-size:36px;cursor:default}
+.auth{min-height:100dvh;position:relative;overflow:hidden;background:linear-gradient(155deg,#0a84ff 0%,#5e5ce6 50%,#ff375f 100%);color:#fff;padding:calc(30px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.auth .blob{position:absolute;border-radius:50%;filter:blur(44px);opacity:.6;animation:blob 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes blob{to{transform:translate(50px,40px) scale(1.2)}}
+.fl{position:absolute;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;animation:fl 6s ease-in-out infinite;box-shadow:0 8px 24px rgba(0,0,0,.12);pointer-events:none}
+.fl svg{width:24px;height:24px}@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) * -1))}}
+.ainner{position:relative;max-width:440px;margin:0 auto}
+.logo{display:block;width:84px;height:84px;margin:0 auto;animation:bin .8s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 10px 20px rgba(0,0,0,.2))}
+@keyframes bin{from{transform:scale(.3) rotate(-25deg);opacity:0}}.logo .lr{animation:fillr 1.6s cubic-bezier(.2,.8,.2,1) .35s both}@keyframes fillr{from{stroke-dasharray:0 100}}
+.ahead{text-align:center;margin:14px 0 16px}.ahead h1{font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}.ahead p{margin:0;opacity:.92;font-size:16px}
+.fchips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}.fchips span{background:rgba(255,255,255,.2);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}.fchips svg{width:14px;height:14px}
+.acard{background:var(--card);color:var(--ink);border-radius:28px;padding:18px;box-shadow:0 20px 50px rgba(20,10,80,.3);animation:rise .6s cubic-bezier(.2,.8,.2,1) .15s both}
+.acard .f input{background:var(--bg)}
+.cta{width:100%;min-height:52px;border:0;border-radius:16px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff9f0a,#ff375f);position:relative;overflow:hidden;cursor:pointer;box-shadow:0 8px 20px rgba(255,55,95,.35);transition:transform .15s}
+.cta:active{transform:scale(.97)}.cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out 1s infinite}
+@keyframes shine{0%{left:-60%}40%,100%{left:130%}}.cta:disabled{opacity:.6}
+.alang{display:flex;justify-content:center;gap:8px;margin-top:20px}.alang button{border:0;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer}.alang button.on{background:#fff;color:#5e5ce6}
+.alink{display:block;margin:10px auto 0;background:none;border:0;color:var(--teal);font-weight:600;font-size:15px;min-height:44px;cursor:pointer}
 .splash{display:grid;place-items:center;min-height:100dvh;color:var(--mute);font-weight:600}
 @media(max-width:380px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:11px}.bars .br{grid-template-columns:minmax(0,6em) minmax(0,1fr) auto}}
 </style>
@@ -258,7 +303,7 @@ function countdown(st,c,today){
 function perLabel(p,short){const a=p.split('-').map(Number);return (short?MS:MON)[a[1]-1]+' '+a[0]}
 function csvCell(v){v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function csv(rows){return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
-function emptyState(){return {app:'CipCommit',v:1,settings:{id:'settings',name:'',income:'',u:0},commitments:{},dues:{},txns:{}}}
+function emptyState(){return {app:'CipCommit',v:1,settings:{id:'settings',name:'',income:'',u:0},commitments:{},dues:{},txns:{},jars:{},jtx:{}}}
 function validBackup(o){return o&&o.app==='CipCommit'&&typeof o.commitments==='object'&&typeof o.dues==='object'&&typeof o.txns==='object'}
 return {CATS,CATL,CATC,FREQ,FREQL,METH,MON,MS,STL,pad,ymd,parse,validDate,dmy,per,perOf,dim,mIdx,fromIdx,r2,RM,uid,money,live,occ,txIndex,sum,status,genDues,monthRows,totals,paidForCommit,balanceOf,nextDue,countdown,perLabel,csv,emptyState,validBackup};
 })();
@@ -281,14 +326,27 @@ const I={
  l:html`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M15 5l-7 7 7 7"/></svg>`,
  r:html`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M9 5l7 7-7 7"/></svg>`
 };
-const LT=({title,sub,onAdd})=>html`<div className="lt">${sub?html`<div className="ltsub">${sub}</div>`:null}<div className="top"><h1>${title}</h1>${onAdd?html`<button className="addb" aria-label="Tambah komitmen" onClick=${onAdd}>+</button>`:null}</div></div>`;
+const LT=({title,sub,onAdd,right})=>html`<div className="lt">${sub?html`<div className="ltsub">${sub}</div>`:null}<div className="top"><h1>${title}</h1><div style=${{display:'flex',gap:10,alignItems:'center'}}>${onAdd?html`<button className="addb" aria-label="Tambah" onClick=${onAdd}>+</button>`:null}${right||null}</div></div></div>`;
+const Avatar=({st,onClick,xl})=>{const a=st.settings.avatar,n=(st.settings.name||'').trim();const ini=n?n[0].toUpperCase():null;
+  const inner=a&&/^data:image\/(jpeg|png|webp);base64,/.test(a)?html`<img src=${a} alt="Gambar profil"/>`:ini||html`<svg width=${xl?44:18} height=${xl?44:18} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
+  return onClick?html`<button className=${'av'+(xl?' xl':'')} aria-label="Profil" onClick=${onClick}>${inner}</button>`:html`<div className=${'av'+(xl?' xl':'')}>${inner}</div>`};
 const G={
  sum:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>`,
  ok:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
  clock:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg>`,
  wal:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 9h18"/></svg>`};
+const IP={check:'M5 12.5l4.5 4.5L19 7.5',wallet:'M3 6h18v13H3zM16 12.5h2M3 10h18',clock:'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 8v4.5l3 2',alert:'M12 4l9 16H3zM12 10v4M12 17h.01',pie:'M12 3v9h9M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0',trend:'M3 7l6 6 4-4 8 8M21 11v6h-6',jar:'M7 4h10M8 4v3c-2 1-3 3-3 5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6c0-2-1-4-3-5V4M10 14h4',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',
+ kereta:'M3 17v-4l2.5-6h13l2.5 6v4zM3 13h18M7 15.5h.01M17 15.5h.01',motosikal:'M2 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 16l4-7h5l5 7M13 9l1-3h3',peribadi:'M2 6h20v12H2zM9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',kad:'M2 5h20v14H2zM2 10h20M6 15h4',bnpl:'M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0',utiliti:'M13 2L4 14h7l-1 8 9-12h-7z',insurans:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',lain:'M5 12h.01M12 12h.01M19 12h.01'};
+const Ic=({c,p,z})=>html`<span className=${'ic'+(z?' '+z:'')} style=${{background:c}}><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${IP[p]||p}/></svg></span>`;
+const JARC=['#34c759','#007aff','#ff9500','#af52de','#ff2d55','#30b0c7'];
+I.jar=html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4h10M8 4v3c-2 1-3 3-3 5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6c0-2-1-4-3-5V4M10 14h4"/></svg>`;
+function jarStats(st,today){const by={};for(const x of live(st.jtx||{})){by[x.jid]=r2((by[x.jid]||0)+Number(x.amt||0))}
+  const cur=mIdx(perOf(today));
+  return live(st.jars||{}).sort((a,b)=>(a.created||'')<(b.created||'')?-1:1).map(j=>{const saved=by[j.id]||0,t=Number(j.target)||0,left=t?Math.max(0,r2(t-saved)):0,pct=t?Math.min(100,Math.round(saved/t*100)):null;
+    let per=null;if(t&&left>0&&validDate(j.date)){const m=Math.max(1,mIdx(perOf(j.date))-cur+1);per=r2(left/m)}
+    return {...j,saved,t,left,pct,per,done:t>0&&left<=0}})}
 const Pill=({s})=>html`<span className=${'pill s-'+s}>${STL[s]}</span>`;
-const Dot=({cat})=>html`<span className="dot" style=${{background:CATC[cat]||'#7c868c'}} aria-hidden="true">${(CATL[cat]||'?').slice(0,2)}</span>`;
+const Dot=({cat})=>html`<span className="dot" style=${{background:CATC[cat]||'#8e8e93'}} aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d=${IP[cat]||IP.lain}/></svg></span>`;
 function MonthNav({cur,setCur}){
   const mv=d=>{const i=cur.y*12+cur.m+d;setCur(fromIdx(i))};
   return html`<div className="mnav"><button className="ib" aria-label="Bulan sebelum" onClick=${()=>mv(-1)}>${I.l}</button><strong>${MON[cur.m]} ${cur.y}</strong><button className="ib" aria-label="Bulan seterusnya" onClick=${()=>mv(1)}>${I.r}</button></div>`;
@@ -299,7 +357,7 @@ function PayRow({r,onOpen}){
 
 {
 /* ---------- Dashboard ---------- */
-function Dashboard({st,today,ix,openPay,go,addNew}){
+function Dashboard({st,today,ix,openPay,go,addNew,openJar}){
   let lbk='';try{lbk=localStorage.getItem('cipcommit.lastBackup')||''}catch(e){}
   const needBk=live(st.commitments).length>0&&(!lbk||(parse(today)-parse(lbk))/864e5>30);
   const t0=parse(today),rows=monthRows(st,t0.getFullYear(),t0.getMonth(),today,ix),T=totals(rows);
@@ -307,37 +365,82 @@ function Dashboard({st,today,ix,openPay,go,addNew}){
   const late=[],next=[];const lim=ymd(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+14));
   const pm=fromIdx(t0.getFullYear()*12+t0.getMonth()-1),nm=fromIdx(t0.getFullYear()*12+t0.getMonth()+1);
   for(const r of [...monthRows(st,pm.y,pm.m,today,ix),...rows,...monthRows(st,nm.y,nm.m,today,ix)]){if(r.st==='paid')continue;if(r.date<today)late.push(r);else if(r.date<=lim)next.push(r)}
+  let upcoming=null;if(!late.length){outer:for(let i=0;i<=3;i++){const {y,m}=fromIdx(t0.getFullYear()*12+t0.getMonth()+i);for(const r of monthRows(st,y,m,today,ix))if(r.st!=='paid'&&r.date>=today){upcoming=r;break outer}}}
+  const nx=late[0]||upcoming;
   const cs=live(st.commitments);
-  let debt0=0,debtNow=0;for(const c of cs){const b=balanceOf(st,c);if(b!=null){debt0+=Number(c.bal);debtNow+=b}}
+  const debts=cs.filter(c=>Number(c.bal)>0);
+  let debt0=0,debtNow=0;for(const c of debts){debt0+=Number(c.bal);debtNow+=balanceOf(st,c)}
   const dp=debt0>0?Math.round((debt0-debtNow)/debt0*100):0;
+  const hist=[...Array(6)].map((_,i)=>{const {y,m}=fromIdx(t0.getFullYear()*12+t0.getMonth()-5+i);const end=ymd(new Date(y,m+1,0));let b=0;
+    for(const c of debts){const paid=sum(live(st.txns).filter(t=>t.cid===c.id&&t.date<=end));b+=Math.max(0,Number(c.bal)-paid)}return {m,b}});
+  const hmax=Math.max(1,...hist.map(h=>h.b));
+  const cat={};for(const r of rows)cat[r.cat]=(cat[r.cat]||0)+r.amt;const cats=Object.entries(cat).sort((a,b)=>b[1]-a[1]);
+  const jars=jarStats(st,today),jt=r2(jars.reduce((a,j)=>a+j.saved,0)),topJar=jars.filter(j=>j.t&&!j.done).sort((a,b)=>b.pct-a.pct)[0]||jars[0];
   const DAYS=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
-  const bal=inc!=null&&inc>0?r2(inc-T.due):null;
-  const Li=(ic,col,lab,val,cls)=>html`<div className="li"><span className="sq" style=${{background:col}}>${ic}</span><span className="lab">${lab}</span><span className=${'val fig '+(cls||'')}>${val}</span></div>`;
+  const bal=inc!=null&&inc>0?r2(inc-T.due):null,use=inc>0?Math.min(100,Math.round(T.due/inc*100)):0;
+  const dleft=r=>{const d=Math.round((parse(r.date)-t0)/864e5);return d<0?{t:'Lewat '+(-d)+' hari',c:'var(--red)',b:'var(--rsoft)'}:d===0?{t:'Hari ini',c:'var(--amb)',b:'var(--asoft)'}:d===1?{t:'Esok',c:'var(--amb)',b:'var(--asoft)'}:{t:d+' hari',c:'var(--amb)',b:'var(--asoft)'}};
+  const nl=nx?dleft(nx):null;
   return html`<div className="wrap">
-   <${LT} sub=${DAYS[t0.getDay()]+', '+t0.getDate()+' '+MON[t0.getMonth()]} title=${st.settings.name?'Hai, '+st.settings.name:'Ringkasan'} onAdd=${addNew}/>
+   <${LT} sub=${DAYS[t0.getDay()]+', '+t0.getDate()+' '+MON[t0.getMonth()]} title=${st.settings.name?'Hai, '+st.settings.name:'Ringkasan'} onAdd=${addNew} right=${html`<${Avatar} st=${st} onClick=${()=>go('tetapan')}/>`}/>
    ${cs.length===0?html`<div className="card empty"><p style=${{margin:'0 0 12px'}}>Belum ada komitmen. Tambah pinjaman, kad kredit atau bil pertama anda untuk mula menjejak.</p><button className="btn pri" onClick=${addNew}>Tambah komitmen</button></div>`:null}
    ${needBk?html`<button className="card li" style=${{padding:'12px 16px',cursor:'pointer',marginBottom:12}} onClick=${()=>go('tetapan')}><span className="sq" style=${{background:'#ff9500'}}>${G.clock}</span><span className="lab" style=${{fontSize:15}}>${lbk?'Sudah lebih 30 hari sejak backup terakhir':'Data belum pernah dibackup'}</span><span style=${{color:'var(--teal)',fontSize:15,whiteSpace:'nowrap'}}>Backup ›</span></button>`:null}
-   <div className="card ringcard">
-    <svg className="ring" viewBox="0 0 120 120" role="img" aria-label=${T.pct+'% komitmen bulan ini dibayar'}><circle className="rbg" cx="60" cy="60" r="50"/><circle className="rfg" cx="60" cy="60" r="50" pathLength="100" strokeDasharray=${(T.pct>0?Math.max(T.pct,1):0)+' 100'} transform="rotate(-90 60 60)" style=${{opacity:T.pct>0?1:0}}/><text x="60" y="66" textAnchor="middle" style=${{font:'700 22px -apple-system,Inter,sans-serif',fill:'var(--ink)'}}>${T.pct}%</text></svg>
-    <div><div className="small mute" style=${{fontWeight:600}}>Dibayar · ${MON[t0.getMonth()]}</div><div className="fig big2">${RM(T.paid)}</div><div className="mute" style=${{fontSize:15}}>daripada <span className="fig">${RM(T.due)}</span></div><div className="rpct">${T.done}/${T.n}<span> bayaran selesai</span></div></div>
-   </div>
-   <div className="sh">Bulan ini</div>
-   <div className="card list">
-    ${Li(G.sum,'#007aff','Jumlah komitmen',RM(T.due))}
-    ${Li(G.ok,'#34c759','Sudah dibayar',RM(T.paid))}
-    ${Li(G.clock,'#ff9500','Belum dibayar',RM(T.unpaid))}
-    ${bal!=null?Li(G.wal,'#5856d6','Baki selepas komitmen',RM(bal),bal<0?'neg':''):html`<button className="li" style=${{cursor:'pointer'}} onClick=${()=>go('tetapan')}><span className="sq" style=${{background:'#5856d6'}}>${G.wal}</span><span className="lab">Baki selepas komitmen</span><span style=${{color:'var(--teal)',fontSize:15,whiteSpace:'nowrap'}}>Isi ›</span></button>`}
-   </div>
-   <div className="grid3 tiles" style=${{marginTop:12,marginBottom:4}}>
-    <div className="stat"><span>Selesai</span><b style=${{color:'var(--grn)'}}>${T.done}</b></div><div className="stat"><span>Belum selesai</span><b style=${{color:'var(--amb)'}}>${T.pend}</b></div><div className="stat"><span>Tertunggak</span><b style=${{color:late.length?'var(--red)':'var(--ink)'}}>${late.length}</b></div>
+   <div className="bento">
+    <div className="tile h2">
+     <div className="th"><${Ic} c="var(--grn)" p="check"/>Dibayar · ${CC.MS[t0.getMonth()]}</div>
+     <div style=${{position:'relative',width:128,height:128,alignSelf:'center',margin:'10px 0 8px'}}>
+      <svg className="ring" style=${{width:128,height:128}} viewBox="0 0 120 120" role="img" aria-label=${T.pct+'% komitmen bulan ini dibayar'}><circle className="rbg" cx="60" cy="60" r="49"/><circle className="rfg" cx="60" cy="60" r="49" pathLength="100" strokeDasharray=${(T.pct>0?Math.max(T.pct,1):0)+' 100'} transform="rotate(-90 60 60)" style=${{opacity:T.pct>0?1:0}}/></svg>
+      <div style=${{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}><div style=${{fontSize:28,fontWeight:700,lineHeight:1,letterSpacing:'-.02em'}}>${T.pct}%</div><div className="mute" style=${{fontSize:12,marginTop:3}}>${T.done} / ${T.n} bayaran</div></div>
+     </div>
+     <div style=${{marginTop:'auto'}}><div className="tv" style=${{marginTop:0,fontSize:20}}>${RM(T.paid)}</div><div className="small mute">daripada ${RM(T.due)}</div></div>
+    </div>
+    ${nx?html`<button className="tile" onClick=${()=>openPay(nx)}>
+     <div className="top"><${Ic} c=${CATC[nx.cat]||'#8e8e93'} p=${nx.cat}/><span className="tag" style=${{color:nl.c,background:nl.b}}>${nl.t}</span></div>
+     <div className="th" style=${{marginTop:10}}>${late.length?'Tertunggak':'Seterusnya'}</div>
+     <div style=${{fontSize:16,fontWeight:700,lineHeight:1.25,overflowWrap:'anywhere'}}>${nx.name}</div>
+     <div className="fig" style=${{fontSize:16,marginTop:2}}>${RM(nx.left||nx.amt)}</div></button>`:html`<div className="tile"><div className="th"><${Ic} c="var(--grn)" p="check"/>Seterusnya</div><div style=${{fontSize:15,fontWeight:600,marginTop:10}}>Tiada bayaran tertunda</div><div className="small mute">Semua beres buat masa ini.</div></div>`}
+    ${bal!=null?html`<div className="tile"><div className="th"><${Ic} c="#007aff" p="wallet"/>Baki bulanan</div><div className=${'tv'+(bal<0?' neg':'')} style=${{marginTop:8}}>${RM(bal).replace('.00','')}</div><div style=${{height:6,borderRadius:4,background:'var(--tsoft)',margin:'10px 0 6px',overflow:'hidden'}}><div style=${{width:use+'%',height:'100%',background:use>70?'var(--red)':'#007aff',borderRadius:4}}></div></div><div className="mute" style=${{fontSize:12}}>${use}% pendapatan untuk komitmen</div></div>`:html`<button className="tile" onClick=${()=>go('tetapan')}><div className="th"><${Ic} c="#007aff" p="wallet"/>Baki bulanan</div><div style=${{fontSize:15,fontWeight:600,marginTop:10,color:'var(--teal)'}}>Isi pendapatan ›</div><div className="mute" style=${{fontSize:12,marginTop:2}}>Untuk kira baki selepas komitmen</div></button>`}
+    <div className="tile w2" style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',textAlign:'center',padding:'12px 6px'}}>
+     <div><div style=${{display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><${Ic} c="var(--grn)" p="check" z="s"/><span style=${{fontSize:22,fontWeight:700,color:'var(--grn)'}}>${T.done}</span></div><div className="mute" style=${{fontSize:12}}>Selesai</div></div>
+     <div style=${{borderLeft:'.5px solid var(--line)',borderRight:'.5px solid var(--line)'}}><div style=${{display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><${Ic} c="#ff9500" p="clock" z="s"/><span style=${{fontSize:22,fontWeight:700,color:'var(--amb)'}}>${T.pend}</span></div><div className="mute" style=${{fontSize:12}}>Belum selesai</div></div>
+     <div><div style=${{display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><${Ic} c=${late.length?'var(--red)':'#8e8e93'} p="alert" z="s"/><span style=${{fontSize:22,fontWeight:700,color:late.length?'var(--red)':'var(--ink)'}}>${late.length}</span></div><div className="mute" style=${{fontSize:12}}>Tertunggak</div></div>
+    </div>
+    ${cats.length?html`<div className="tile w2"><div className="top"><span className="th"><${Ic} c="#5856d6" p="pie"/>Mengikut kategori</span><span className="fig small">${RM(T.due).replace('.00','')}</span></div>
+     <div className="segbar">${cats.map(([k,v])=>html`<i key=${k} style=${{width:(v/T.due*100)+'%',background:CATC[k]}}></i>`)}</div>
+     <div className="legend2">${cats.map(([k,v])=>html`<div key=${k}><span><${Ic} c=${CATC[k]} p=${k} z="s"/><span style=${{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',display:'block'}}>${CATL[k]}</span></span><b className="fig" style=${{fontWeight:500}}>${RM(v).replace('.00','')}</b></div>`)}</div></div>`:null}
+    <button className="tile w2" onClick=${()=>go('tabung')}>
+     <div className="top"><span className="th"><${Ic} c="#ff9500" p="jar"/>Tabung</span><span className="small mute">${jars.length+' tabung ›'}</span></div>
+     ${jars.length?html`<div><div className="tv">${RM(jt)}</div>${topJar&&topJar.t?html`<div style=${{marginTop:8}}><div className="top small"><span style=${{fontWeight:600}}>${topJar.name}</span><span className="mute">${topJar.pct}%</span></div><div className="track" style=${{marginTop:5,height:8}}><i style=${{width:topJar.pct+'%',background:topJar.color||'#34c759'}}></i></div></div>`:null}</div>`:html`<div style=${{fontSize:15,marginTop:8}} className="mute">Mula simpan untuk matlamat anda, contohnya dana kecemasan atau percutian.</div>`}
+    </button>
+    ${debt0>0?html`<div className="tile w2 dkt" style=${{display:'flex',gap:14,alignItems:'flex-end'}}>
+     <div style=${{flex:'none'}}><div className="th"><${Ic} c="#30d158" p="trend"/>Bebas hutang</div><div style=${{fontSize:30,fontWeight:700,letterSpacing:'-.02em',lineHeight:1.1,color:'#30d158',marginTop:4}}>${dp}%</div><div style=${{fontSize:12,color:'#a1a1a6',marginTop:2}}>Baki ${RM(debtNow).replace('.00','')}</div></div>
+     <div style=${{flex:1}}><div className="minibars">${hist.map((h,i)=>html`<i key=${i} style=${{height:Math.max(4,h.b/hmax*100)+'%',background:i===5?'#30d158':'#3a3a3c'}}></i>`)}</div><div style=${{display:'flex',justifyContent:'space-between',fontSize:11,color:'#a1a1a6',marginTop:5}}><span>${CC.MS[hist[0].m]}</span><span>${CC.MS[hist[5].m]}</span></div></div>
+    </div>`:null}
    </div>
    ${late.length?html`<div><div className="sh red">Tertunggak</div><div className="card list">${late.map(r=>html`<${PayRow} key=${r.key} r=${r} onOpen=${openPay}/>`)}</div></div>`:null}
    <div className="sh">Akan datang · 14 hari</div>
    <div className="card list">${next.length?next.map(r=>html`<${PayRow} key=${r.key} r=${r} onOpen=${openPay}/>`):html`<div className="empty small">Tiada bayaran dalam 14 hari akan datang.</div>`}</div>
-   ${debt0>0?html`<div><div className="sh">Bebas hutang</div><div className="card"><div className="top"><span className="fig" style=${{fontSize:22,fontWeight:700}}>${dp}%</span><span className="mute small">Baki <span className="fig">${RM(debtNow)}</span></span></div><div className="track" style=${{margin:'10px 0 8px',height:8}}><i style=${{width:dp+'%'}}></i></div><div className="small mute">${RM(r2(debt0-debtNow))} daripada ${RM(debt0)} telah dibayar</div></div></div>`:null}
   </div>`;
 }
 
+/* ---------- Tabung tab ---------- */
+function Tabung({st,today,openJar,addJar}){
+  const jars=jarStats(st,today),tot=r2(jars.reduce((a,j)=>a+j.saved,0)),tt=r2(jars.reduce((a,j)=>a+j.t,0));
+  const tp=tt>0?Math.min(100,Math.round(jars.reduce((a,j)=>a+Math.min(j.saved,j.t||0),0)/tt*100)):null;
+  const mo=r2(jars.reduce((a,j)=>a+(j.per||0),0));
+  return html`<div className="wrap"><${LT} title="Tabung" onAdd=${addJar}/>
+   <div className="tile" style=${{marginBottom:12,padding:18}}>
+    <div className="th"><${Ic} c="#ff9500" p="jar"/>Jumlah simpanan</div>
+    <div style=${{fontSize:34,fontWeight:700,letterSpacing:'-.02em',margin:'8px 0 2px'}} className="fig">${RM(tot)}</div>
+    <div className="small mute">${jars.length+' tabung'}${tt>0?' · sasaran '+RM(tt).replace('.00',''):''}</div>
+    ${tp!=null?html`<div><div className="track" style=${{height:8,margin:'12px 0 6px'}}><i style=${{width:tp+'%',background:'#ff9500'}}></i></div><div className="small mute">${tp}% daripada semua sasaran${mo>0?' · perlu '+RM(mo)+' sebulan':''}</div></div>`:null}
+   </div>
+   ${jars.length?jars.map(j=>html`<button key=${j.id} className="tile" style=${{marginBottom:10}} onClick=${()=>openJar(j.id)}>
+     <div style=${{display:'flex',gap:12,alignItems:'center'}}><${Ic} c=${j.color||'#34c759'} p="jar" z="l"/><div className="grow"><div className="name">${j.name}</div><div className="small mute">${j.t?RM(j.saved)+' daripada '+RM(j.t):'Tiada sasaran'}</div></div><div className="rt"><div className="fig" style=${{fontSize:17}}>${j.t?j.pct+'%':RM(j.saved)}</div></div></div>
+     ${j.t?html`<div className="track" style=${{height:8,margin:'12px 0 6px'}}><i style=${{width:j.pct+'%',background:j.color||'#34c759'}}></i></div>`:null}
+     <div className="small" style=${{color:j.done?'var(--grn)':'var(--mute)',fontWeight:j.done?600:400,marginTop:j.t?0:8}}>${j.done?'Sasaran tercapai':j.per?'Simpan '+RM(j.per)+' sebulan untuk capai sasaran pada '+dmy(j.date):validDate(j.date)&&j.t?'Tarikh sasaran '+dmy(j.date):j.t?'Baki '+RM(j.left)+' lagi':'Tekan untuk simpan atau keluarkan wang'}</div>
+    </button>`):html`<div className="card empty"><p style=${{margin:'0 0 12px'}}>Belum ada tabung. Buat tabung untuk setiap matlamat — dana kecemasan, percutian, raya atau duit pendahuluan rumah.</p><button className="btn pri" onClick=${addJar}>Buat tabung</button></div>`}
+  </div>`;
+}
 /* ---------- Komitmen tab ---------- */
 function Komitmen({st,today,ix,cur,setCur,openPay,openEdit,genNext,addNew}){
   const [seg,setSeg]=useState('bayaran');const [f,setF]=useState('semua');
@@ -422,7 +525,7 @@ function Laporan({st,today,ix,cur,setCur}){
    <div className="card"><h2>Sejarah bayaran ${MON[cur.m]}</h2>${tx.length?html`<div className="scroll"><table className="stack"><thead><tr><th>Tarikh</th><th>Komitmen</th><th>Kaedah</th><th className="n">Jumlah</th></tr></thead><tbody>${tx.map(t=>{const d=st.dues[t.key];return html`<tr key=${t.id}><td className="nowrap">${dmy(t.date)}</td><td>${d?d.name:'—'}${t.note?html`<div className="small mute">${t.note}</div>`:null}</td><td>${t.meth}</td><td className="n fig">${RM(t.amt)}</td></tr>`})}</tbody></table></div>`:html`<div className="empty small">Tiada rekod bayaran untuk bulan ini.</div>`}</div>
   </div>`;
 }
-window.CCViews={Dashboard,Komitmen,Kalendar,Laporan};
+window.CCViews={Dashboard,Komitmen,Kalendar,Laporan,Tabung};
 }
 
 {
@@ -490,7 +593,7 @@ function PaySheet({r,onPay,onDelTx,onClose,Sheet,today}){
    ${r.left>0?html`<form onSubmit=${submit(false)} noValidate>
     <div className="two"><label className="f"><span>Jumlah dibayar (RM)</span><input inputMode="decimal" value=${f.amt} onChange=${set('amt')}/>${err.amt&&html`<em>${err.amt}</em>`}</label>
      <label className="f"><span>Tarikh bayaran</span><input type="date" value=${f.date} max=${today} onChange=${set('date')}/>${err.date&&html`<em>${err.date}</em>`}</label></div>
-    <label className="f"><span>Kaedah bayaran</span><select value=${f.meth} onChange=${set('meth')}>${METH.map(m=>html`<option key=${m}>${m}</option>`)}</select></label>
+    <label className="f"><span>Kaedah bayaran</span><select value=${f.meth} onChange=${set('meth')}>${METH.map(m=>html`<option key=${m} value=${m}>${m}</option>`)}</select></label>
     <label className="f"><span>Nota (pilihan)</span><input value=${f.note} onChange=${set('note')} placeholder="cth. No. rujukan" maxLength="300"/></label>
     <div className="two"><button type="button" className="btn pri" disabled=${busy} onClick=${submit(true)}>Tandakan DIBAYAR</button><button type="submit" className="btn" disabled=${busy}>Rekod jumlah ini</button></div>
     <p className="small mute">"Tandakan DIBAYAR" merekod baki penuh ${RM(r.left)}. Gunakan "Rekod jumlah ini" untuk bayaran separa.</p>
@@ -498,13 +601,57 @@ function PaySheet({r,onPay,onDelTx,onClose,Sheet,today}){
    <div className="card"><h2>Rekod bayaran</h2>${r.tx.length?r.tx.map(t=>html`<div key=${t.id} className="row" style=${{cursor:'default'}}><div className="grow"><div className="fig">${RM(t.amt)}</div><div className="small mute">${dmy(t.date)} · ${t.meth}${t.note?' · '+t.note:''}</div></div><button className="btn dan" onClick=${()=>onDelTx(t)}>Padam</button></div>`):html`<div className="empty small">Belum ada bayaran untuk bulan ini.</div>`}</div>
   <//>`;
 }
-window.CCForms={CommitForm,PaySheet};
+
+/* ---------- Tabung: form & sheet ---------- */
+function JarForm({j,onSave,onCancel}){
+  const [f,setF]=useState({name:j?j.name:'',target:j&&j.target?String(j.target):'',date:j&&j.date?j.date:'',color:j&&j.color?j.color:JARC[0]});
+  const [err,setErr]=useState({});const set=k=>e=>setF({...f,[k]:e.target.value});
+  const save=e=>{e.preventDefault();const E={};const name=f.name.trim();if(!name)E.name='Masukkan nama tabung.';
+    let target='';if(f.target.trim()!==''){target=money(f.target);if(target==null)E.target='Masukkan jumlah yang sah, cth. 5000'}
+    if(f.date&&!validDate(f.date))E.date='Tarikh tidak sah.';
+    setErr(E);if(Object.keys(E).length)return;onSave({name:name.slice(0,40),target,date:f.date||'',color:f.color})};
+  return html`<form onSubmit=${save} noValidate>
+   <label className="f"><span>Nama tabung</span><input value=${f.name} onChange=${set('name')} placeholder="cth. Dana kecemasan" maxLength="40"/>${err.name&&html`<em>${err.name}</em>`}</label>
+   <div className="two"><label className="f"><span>Sasaran RM (pilihan)</span><input inputMode="decimal" value=${f.target} onChange=${set('target')} placeholder="0.00"/>${err.target&&html`<em>${err.target}</em>`}</label>
+    <label className="f"><span>Tarikh sasaran (pilihan)</span><input type="date" value=${f.date} onChange=${set('date')}/>${err.date&&html`<em>${err.date}</em>`}</label></div>
+   <div className="f"><span>Warna</span><div className="sw">${JARC.map(c=>html`<button type="button" key=${c} aria-label=${'Warna '+c} className=${f.color===c?'on':''} style=${{background:c}} onClick=${()=>setF({...f,color:c})}></button>`)}</div></div>
+   <button className="btn pri full" type="submit">${j?'Simpan perubahan':'Buat tabung'}</button>
+   ${onCancel?html`<button type="button" className="btn full" style=${{marginTop:8}} onClick=${onCancel}>Batal</button>`:null}
+  </form>`;
+}
+function JarSheet({j,st,today,onMove,onDelX,onEdit,onDelete,onClose,Sheet}){
+  const [mode,setMode]=useState('masuk');const [edit,setEdit]=useState(false);
+  const [f,setF]=useState({amt:'',date:today,note:''});const [err,setErr]=useState({});const [busy,setBusy]=useState(false);
+  const xs=live(st.jtx||{}).filter(x=>x.jid===j.id).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.u||0)-(a.u||0));
+  const set=k=>e=>setF({...f,[k]:e.target.value});
+  const go=e=>{e.preventDefault();if(busy)return;const E={};const a=money(f.amt);
+    if(a==null)E.amt='Masukkan jumlah yang sah.';else if(mode==='keluar'&&a>j.saved+0.004)E.amt='Melebihi simpanan ('+RM(j.saved)+').';
+    if(!validDate(f.date))E.date='Pilih tarikh.';else if(f.date>today)E.date='Tarikh tidak boleh pada masa hadapan.';
+    setErr(E);if(Object.keys(E).length)return;setBusy(true);onMove(j,{amt:mode==='keluar'?-a:a,date:f.date,note:f.note.trim().slice(0,200)})};
+  if(edit)return html`<${Sheet} title="Ubah tabung" onClose=${onClose}><${JarForm} j=${j} onSave=${v=>{onEdit(j,v);setEdit(false)}} onCancel=${()=>setEdit(false)}/><//>`;
+  return html`<${Sheet} title=${j.name} onClose=${onClose}>
+   <div className="tile" style=${{marginBottom:12}}>
+    <div style=${{display:'flex',gap:12,alignItems:'center'}}><${Ic} c=${j.color||'#34c759'} p="jar" z="l"/><div className="grow"><div className="small mute">Simpanan</div><div className="fig" style=${{fontSize:26,fontWeight:700}}>${RM(j.saved)}</div></div>${j.t?html`<div className="rt"><div className="small mute">Sasaran</div><div className="fig">${RM(j.t)}</div></div>`:null}</div>
+    ${j.t?html`<div><div className="track" style=${{height:8,margin:'12px 0 6px'}}><i style=${{width:j.pct+'%',background:j.color||'#34c759'}}></i></div><div className="small mute">${j.done?'Sasaran tercapai':j.pct+'% · baki '+RM(j.left)+(j.per?' · '+RM(j.per)+' sebulan':'')}</div></div>`:null}
+   </div>
+   <div className="seg" role="tablist"><button type="button" className=${mode==='masuk'?'on':''} onClick=${()=>setMode('masuk')}>Simpan</button><button type="button" className=${mode==='keluar'?'on':''} onClick=${()=>setMode('keluar')}>Keluarkan</button></div>
+   <form onSubmit=${go} noValidate>
+    <div className="two"><label className="f"><span>Jumlah (RM)</span><input inputMode="decimal" value=${f.amt} onChange=${set('amt')} placeholder="0.00"/>${err.amt&&html`<em>${err.amt}</em>`}</label>
+     <label className="f"><span>Tarikh</span><input type="date" value=${f.date} max=${today} onChange=${set('date')}/>${err.date&&html`<em>${err.date}</em>`}</label></div>
+    <label className="f"><span>Nota (pilihan)</span><input value=${f.note} onChange=${set('note')} maxLength="200" placeholder=${mode==='masuk'?'cth. Gaji Disember':'cth. Baiki kereta'}/></label>
+    <button className="btn pri full" disabled=${busy} style=${mode==='keluar'?{background:'var(--amb)'}:null}>${mode==='masuk'?'Simpan ke tabung':'Keluarkan dari tabung'}</button>
+   </form>
+   <div className="card" style=${{marginTop:14}}><h2>Sejarah</h2>${xs.length?xs.map(x=>html`<div key=${x.id} className="row" style=${{cursor:'default'}}><${Ic} c=${x.amt<0?'#ff9500':'var(--grn)'} p=${x.amt<0?'down':'up'} z="s"/><div className="grow"><div className="fig" style=${{color:x.amt<0?'var(--amb)':'var(--grn)'}}>${(x.amt<0?'− ':'+ ')+RM(Math.abs(x.amt))}</div><div className="small mute">${dmy(x.date)}${x.note?' · '+x.note:''}</div></div><button className="btn dan" onClick=${()=>onDelX(x)}>Padam</button></div>`):html`<div className="empty small">Belum ada rekod.</div>`}</div>
+   <div className="two"><button className="btn" onClick=${()=>setEdit(true)}>Ubah tabung</button><button className="btn dan" onClick=${()=>onDelete(j)}>Padam tabung</button></div>
+  <//>`;
+}
+window.CCForms={CommitForm,PaySheet,JarForm,JarSheet};
 }
 
 {
 const {useState,useEffect,useMemo,useRef}=React;const html=htm.bind(React.createElement);
 const {ymd,parse,perOf,mIdx,fromIdx,r2,RM,uid,money,live,txIndex,sum,genDues,monthRows,csv,emptyState,validBackup,dmy,CATL,FREQL,STL,validDate}=CC;
-const {Dashboard,Komitmen,Kalendar,Laporan}=window.CCViews;const {CommitForm,PaySheet}=window.CCForms;
+const {Dashboard,Komitmen,Kalendar,Laporan,Tabung}=window.CCViews;const {CommitForm,PaySheet,JarForm,JarSheet}=window.CCForms;
 const LS='cipcommit.v1';const todayStr=()=>ymd(new Date());
 
 const CFG=window.CIPCOMMIT_CONFIG||{};
@@ -515,12 +662,12 @@ function loadLocal(uidv){try{const s=localStorage.getItem(key(uidv));if(s){const
 function saveLocal(uidv,st){try{localStorage.setItem(key(uidv),JSON.stringify(st));return true}catch(e){return false}}
 function legacyLocal(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);if(validBackup(o))return o}}catch(e){}return null}
 function docsOf(st){const out=[];const add=(id,d)=>out.push([id.replace(/[^A-Za-z0-9_-]/g,'-'),d]);
-  for(const c of Object.values(st.commitments))add('c_'+c.id,{k:'c',...c});for(const d of Object.values(st.dues))add('d_'+d.key,{k:'d',...d});for(const t of Object.values(st.txns))add('t_'+t.id,{k:'t',...t});add('s_settings',{k:'s',...st.settings});return out}
-function clone(s){return {...s,settings:{...s.settings},commitments:{...s.commitments},dues:{...s.dues},txns:{...s.txns}}}
+  for(const c of Object.values(st.commitments))add('c_'+c.id,{k:'c',...c});for(const d of Object.values(st.dues))add('d_'+d.key,{k:'d',...d});for(const t of Object.values(st.txns))add('t_'+t.id,{k:'t',...t});for(const j of Object.values(st.jars||{}))add('j_'+j.id,{k:'j',...j});for(const x of Object.values(st.jtx||{}))add('x_'+x.id,{k:'x',...x});add('s_settings',{k:'s',...st.settings});return out}
+function clone(s){return {...s,settings:{...s.settings},commitments:{...s.commitments},dues:{...s.dues},txns:{...s.txns},jars:{...(s.jars||{})},jtx:{...(s.jtx||{})}}}
 function mergeRemote(st,docs){const n=clone(st);
   for(const raw of docs){const d={...raw},k=d.k;delete d.k;
     if(k==='s'){if((d.u||0)>(n.settings.u||0))n.settings=d;continue}
-    const f=k==='c'?'commitments':k==='d'?'dues':k==='t'?'txns':null;if(!f)continue;const id=k==='d'?d.key:d.id;if(!id)continue;
+    const f=k==='c'?'commitments':k==='d'?'dues':k==='t'?'txns':k==='j'?'jars':k==='x'?'jtx':null;if(!f)continue;const id=k==='d'?d.key:d.id;if(!id)continue;
     const loc=n[f][id];if(!loc||(d.u||0)>(loc.u||0))n[f][id]=d}
   return n}
 /* Cloud: one row per item in table cc_items, protected so each account sees only its own rows */
@@ -572,9 +719,20 @@ function Sheet({title,onClose,children}){
 }
 function Confirm({c,close}){return html`<div className="ov" style=${{alignItems:'center'}} onClick=${e=>{if(e.target===e.currentTarget)close()}}><div className="dlg" role="alertdialog" aria-modal="true"><h3 style=${{margin:'0 0 8px',fontSize:19}}>${c.title}</h3><p className="mute" style=${{margin:'0 0 18px'}}>${c.msg}</p><div className="two"><button className="btn" onClick=${close}>Batal</button><button className="btn pri" style=${c.danger?{background:'var(--red)',borderColor:'var(--red)'}:null} onClick=${()=>{close();c.ok()}}>${c.label||'Ya'}</button></div></div></div>`}
 
-function Tetapan({st,update,sync,toast,ask,setText,email,logout,retry}){
+function Tetapan({st,update,sync,toast,ask,setText,email,logout,retry,lang}){
+  const theme=st.settings.theme||PREF.get('theme','auto');
+  const setPref=(k,v)=>update(s=>{s.settings={...s.settings,[k]:v,u:Date.now()}});
   const [inc,setInc]=useState(st.settings.income||'');const [nm,setNm]=useState(st.settings.name||'');const [e,setE]=useState('');const [paste,setPaste]=useState('');
   useEffect(()=>{setInc(st.settings.income||'');setNm(st.settings.name||'')},[st.settings.u]);
+  const [busyPic,setBusyPic]=useState(false);
+  const onPic=ev=>{const file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;
+    if(!/^image\//.test(file.type||'image/')){toast('Sila pilih fail gambar');return}if(file.size>25e6){toast('Gambar terlalu besar');return}
+    setBusyPic(true);const url=URL.createObjectURL(file);const img=new Image();
+    img.onload=()=>{try{const S=256,c=document.createElement('canvas');c.width=S;c.height=S;const g=c.getContext('2d');const m=Math.min(img.naturalWidth,img.naturalHeight);
+        g.drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,S,S);const d=c.toDataURL('image/jpeg',0.82);
+        update(s=>{s.settings={...s.settings,avatar:d,u:Date.now()}});toast('Gambar profil dikemas kini')}catch(e){toast('Tidak dapat memproses gambar ini')}
+      URL.revokeObjectURL(url);setBusyPic(false)};
+    img.onerror=()=>{URL.revokeObjectURL(url);setBusyPic(false);toast('Format gambar tidak disokong. Cuba JPG atau PNG.')};img.src=url};
   const saveP=ev=>{ev.preventDefault();if(inc!==''&&money(inc,true)==null){setE('Masukkan jumlah yang sah, cth. 5200.00');return}setE('');
     update(s=>{s.settings={...s.settings,income:inc===''?'':String(money(inc,true)),name:nm.trim().slice(0,40),u:Date.now()}});toast('Profil disimpan')};
   const stamp=ymd(new Date());
@@ -583,22 +741,32 @@ function Tetapan({st,update,sync,toast,ask,setText,email,logout,retry}){
     offerFile('cipcommit-jadual-bayaran-'+stamp+'.csv',csv([['Bulan','Tarikh akhir','Komitmen','Kategori','Perlu dibayar (RM)','Dibayar (RM)','Baki (RM)','Status'],...rows]),setText,toast)};
   const xT=()=>offerFile('cipcommit-rekod-bayaran-'+stamp+'.csv',csv([['Tarikh bayaran','Bulan','Komitmen','Jumlah (RM)','Kaedah','Nota'],...live(st.txns).sort((a,b)=>a.date<b.date?-1:1).map(t=>[dmy(t.date),t.per,(st.dues[t.key]||{}).name||'',Number(t.amt).toFixed(2),t.meth,t.note||''])]),setText,toast);
   const [lb,setLb]=useState(lastBackup());
+  const xJar=()=>offerFile('cipcommit-tabung-'+stamp+'.csv',csv([['Tarikh','Tabung','Jenis','Jumlah (RM)','Nota'],...live(st.jtx||{}).sort((a,b)=>a.date<b.date?-1:1).map(x=>[dmy(x.date),((st.jars||{})[x.jid]||{}).name||'',x.amt<0?'Keluar':'Simpan',Math.abs(x.amt).toFixed(2),x.note||''])]),setText,toast);
   const xJ=()=>offerFile('cipcommit-backup-'+stamp+'.json',JSON.stringify({...st,exported:new Date().toISOString()},null,1),setText,toast,()=>{const d=todayStr();try{localStorage.setItem(LB,d)}catch(e){}setLb(d)});
   const restore=txt=>{let o;try{o=JSON.parse(txt)}catch(er){toast('Fail backup tidak sah');return}if(!validBackup(o)){toast('Ini bukan fail backup CipCommit');return}
     const n=live(o.commitments).length,t=live(o.txns).length;
     ask({title:'Pulihkan backup?',msg:'Semua data semasa akan digantikan dengan backup ini ('+n+' komitmen, '+t+' rekod bayaran).',label:'Pulihkan',danger:true,ok:()=>{update(s=>{const now=Date.now();
-      for(const f of ['commitments','dues','txns']){for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now};for(const it of Object.values(o[f]||{})){const id=f==='dues'?it.key:it.id;if(id)s[f][id]={...it,u:now+1}}}
+      for(const f of ['commitments','dues','txns','jars','jtx']){for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now};for(const it of Object.values(o[f]||{})){const id=f==='dues'?it.key:it.id;if(id)s[f][id]={...it,u:now+1}}}
       s.settings={...emptyState().settings,...(o.settings||{}),id:'settings',u:now}});setPaste('');toast('Backup dipulihkan')}})};
   const onFile=ev=>{const file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;if(file.size>20e6){toast('Fail terlalu besar');return}const rd=new FileReader();rd.onload=()=>restore(String(rd.result));rd.readAsText(file)};
-  const wipe=()=>ask({title:'Padam semua data?',msg:'Semua komitmen dan rekod bayaran dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.',label:'Padam semua',danger:true,ok:()=>{update(s=>{const now=Date.now();for(const f of ['commitments','dues','txns'])for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now}});toast('Semua data dipadam')}});
+  const wipe=()=>ask({title:'Padam semua data?',msg:'Semua komitmen, rekod bayaran dan tabung dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.',label:'Padam semua',danger:true,ok:()=>{update(s=>{const now=Date.now();for(const f of ['commitments','dues','txns','jars','jtx'])for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now}});toast('Semua data dipadam')}});
   const SY={awan:'Semua data disimpan dalam akaun anda dan boleh dibuka di peranti lain.',menyimpan:'Sedang menyimpan ke akaun…',luar:'Tiada internet. Perubahan disimpan dalam telefon dan akan dihantar ke akaun bila sambungan kembali.',ralat:'Gagal menyimpan ke akaun. Perubahan masih ada dalam telefon ini.',menyemak:'Memuatkan data akaun…'};
   return html`<div className="wrap"><${LT} title="Tetapan"/>
-   <div className="card"><h2>Profil & pendapatan</h2><form onSubmit=${saveP} noValidate>
+   <div className="card"><h2>Profil & pendapatan</h2>
+    <div style=${{display:'flex',alignItems:'center',gap:16,marginBottom:16}}><${Avatar} st=${st} xl=${true}/><div style=${{display:'grid',gap:8,flex:1}}>
+     <label className="btn" style=${{display:'grid',placeItems:'center',background:'var(--bg)'}}>${busyPic?'Memproses…':st.settings.avatar?'Tukar gambar':'Muat naik gambar'}<input type="file" accept="image/*" onChange=${onPic} style=${{display:'none'}}/></label>
+     ${st.settings.avatar?html`<button className="btn dan" style=${{background:'var(--bg)'}} onClick=${()=>ask({title:'Buang gambar profil?',msg:'Gambar akan dibuang daripada akaun anda.',label:'Buang',danger:true,ok:()=>{update(s=>{s.settings={...s.settings,avatar:'',u:Date.now()}});toast('Gambar dibuang')}})}>Buang gambar</button>`:null}
+    </div></div>
+    <form onSubmit=${saveP} noValidate>
     <label className="f"><span>Nama panggilan</span><input value=${nm} onChange=${ev=>setNm(ev.target.value)} maxLength="40"/></label>
     <label className="f"><span>Pendapatan bulanan bersih (RM, pilihan)</span><input inputMode="decimal" value=${inc} onChange=${ev=>setInc(ev.target.value)} placeholder="0.00"/>${e&&html`<em>${e}</em>`}<small>Baki = Pendapatan − Jumlah komitmen bulanan</small></label>
     <button className="btn pri full">Simpan</button></form></div>
+   <div className="card"><h2>Paparan</h2>
+    <div className="f"><span>Bahasa</span><div className="seg" style=${{marginBottom:0}}><button type="button" className=${lang==='ms'?'on':''} onClick=${()=>setPref('lang','ms')}>Bahasa Melayu</button><button type="button" className=${lang==='en'?'on':''} onClick=${()=>setPref('lang','en')}>English</button></div></div>
+    <div className="f" style=${{marginBottom:4}}><span>Tema</span><div className="seg" style=${{gridTemplateColumns:'repeat(3,minmax(0,1fr))',marginBottom:0}}>${[['auto','Auto'],['light','Cerah'],['dark','Gelap']].map(([k,l])=>html`<button type="button" key=${k} className=${theme===k?'on':''} onClick=${()=>{PREF.set('theme',k);applyTheme(k);setPref('theme',k)}}>${l}</button>`)}</div><small>Auto ikut tetapan iPhone anda.</small></div>
+   </div>
    <div className=${'note'+(sync==='ralat'||sync==='luar'?' warn':'')}>${SY[sync]||SY.menyemak}<div style=${{marginTop:6,fontWeight:600}}>Backup terakhir: ${lb?dmy(lb):'belum pernah'}</div>${sync==='ralat'?html`<button className="btn full" style=${{marginTop:10}} onClick=${retry}>Cuba simpan semula</button>`:null}</div>
-   <div className="card"><h2>Eksport CSV</h2><div style=${{display:'grid',gap:8}}><button className="btn" onClick=${xC}>Senarai komitmen</button><button className="btn" onClick=${xD}>Jadual bayaran bulanan & status</button><button className="btn" onClick=${xT}>Rekod bayaran</button></div></div>
+   <div className="card"><h2>Eksport CSV</h2><div style=${{display:'grid',gap:8}}><button className="btn" onClick=${xC}>Senarai komitmen</button><button className="btn" onClick=${xD}>Jadual bayaran bulanan & status</button><button className="btn" onClick=${xT}>Rekod bayaran</button><button className="btn" onClick=${xJar}>Rekod tabung</button></div></div>
    <div className="card"><h2>Backup & pulih</h2><p className="small mute" style=${{marginTop:0}}>Simpan fail backup JSON supaya data boleh dipulihkan jika tukar telefon.</p>
     <button className="btn pri full" onClick=${xJ}>Muat turun backup JSON</button>
     <label className="btn full" style=${{display:'grid',placeItems:'center',marginTop:8}}>Pulihkan dari fail…<input type="file" accept=".json,application/json" onChange=${onFile} style=${{display:'none'}}/></label>
@@ -610,11 +778,13 @@ function Tetapan({st,update,sync,toast,ask,setText,email,logout,retry}){
   </div>`;
 }
 
-function App({user,logout}){
+function App({user,logout,onPrefs,lang}){
   const [st,setSt]=useState(()=>{const s=loadLocal(user.id);genDues(s,perOf(todayStr()),Date.now());return s});
   const stRef=useRef(st);stRef.current=st;
+  useEffect(()=>{onPrefs&&onPrefs(st.settings.lang,st.settings.theme)},[st.settings.lang,st.settings.theme]);
   const [today,setToday]=useState(todayStr());
-  const [tab,setTab]=useState(()=>{const h=location.hash.slice(1);return ['dashboard','komitmen','kalendar','laporan','tetapan'].includes(h)?h:'dashboard'});
+  const TABS=['dashboard','komitmen','kalendar','tabung','laporan','tetapan'];const prevTab=useRef(null);
+  const [tab,setTab]=useState(()=>{const h=location.hash.slice(1);return ['dashboard','komitmen','kalendar','tabung','laporan','tetapan'].includes(h)?h:'dashboard'});
   const t0=parse(today);const [cur,setCur]=useState({y:t0.getFullYear(),m:t0.getMonth()});
   const [pay,setPay]=useState(null);const [edit,setEdit]=useState(null);const [conf,setConf]=useState(null);const [msg,setMsg]=useState('');const [text,setText]=useState(null);const [sync,setSync]=useState('menyemak');
   const tmr=useRef();const toast=m=>{setMsg(m);clearTimeout(tmr.current);tmr.current=setTimeout(()=>setMsg(''),2400)};
@@ -645,19 +815,143 @@ function App({user,logout}){
     setPay(null);toast(p.amt>=r.left-0.004?'Ditanda sebagai DIBAYAR':'Bayaran separa direkod')};
   const delTx=t=>setConf({title:'Padam rekod bayaran?',msg:RM(t.amt)+' pada '+dmy(t.date)+' akan dibuang daripada sejarah.',label:'Padam',danger:true,ok:()=>{update(s=>{s.txns[t.id]={...s.txns[t.id],del:true,u:Date.now()}});setPay(null);toast('Rekod dipadam')}});
   const genNext=()=>{const t=parse(todayStr());const np=perOf(ymd(new Date(t.getFullYear(),t.getMonth()+1,1)));update(s=>{genDues(s,np,Date.now())});setCur(fromIdx(mIdx(np)));toast('Senarai '+CC.perLabel(np)+' dijana')};
+  const [jar,setJar]=useState(null);
+  const saveJar=v=>{const isNew=jar==='new';let id;update(s=>{const now=Date.now();if(isNew){id=uid();s.jars[id]={id,...v,created:new Date().toISOString(),u:now}}});setJar(isNew?null:jar);toast(isNew?'Tabung dibuat':'Disimpan')};
+  const editJar=(j,v)=>{update(s=>{s.jars[j.id]={...s.jars[j.id],...v,u:Date.now()}});toast('Tabung dikemas kini')};
+  const moveJar=(j,m)=>{update(s=>{const id=uid();s.jtx[id]={id,jid:j.id,amt:m.amt,date:m.date,note:m.note,at:new Date().toISOString(),u:Date.now()}});setJar(null);toast(m.amt<0?'Wang dikeluarkan dari tabung':'Disimpan ke tabung')};
+  const delX=x=>setConf({title:'Padam rekod ini?',msg:RM(Math.abs(x.amt))+' pada '+dmy(x.date)+' akan dibuang.',label:'Padam',danger:true,ok:()=>{update(s=>{s.jtx[x.id]={...s.jtx[x.id],del:true,u:Date.now()}});toast('Rekod dipadam')}});
+  const delJar=j=>setConf({title:'Padam tabung "'+j.name+'"?',msg:'Tabung dan semua rekod simpanannya akan dipadam.',label:'Padam',danger:true,ok:()=>{update(s=>{const now=Date.now();s.jars[j.id]={...s.jars[j.id],del:true,u:now};for(const x of Object.values(s.jtx))if(x.jid===j.id&&!x.del)s.jtx[x.id]={...x,del:true,u:now}});setJar(null);toast('Tabung dipadam')}});
+  const jarObj=jar&&jar!=='new'?jarStats(st,today).find(j=>j.id===jar):null;
   const payRow=pay?(()=>{const {y,m}=fromIdx(mIdx(pay.per));return monthRows(st,y,m,today,ix).find(r=>r.key===pay.key)})():null;
-  const tabs=[['dashboard','Dashboard',I.home],['komitmen','Komitmen',I.list],['kalendar','Kalendar',I.cal],['laporan','Laporan',I.chart],['tetapan','Tetapan',I.gear]];
+  const tabs=[['dashboard','Dashboard',I.home],['komitmen','Komitmen',I.list],['kalendar','Kalendar',I.cal],['tabung','Tabung',I.jar],['laporan','Laporan',I.chart],['tetapan','Tetapan',I.gear]];
   const P={st,today,ix,cur,setCur,openPay:r=>setPay({key:r.key,per:r.per})};
+  const dir=prevTab.current!=null&&TABS.indexOf(tab)<TABS.indexOf(prevTab.current)?' l':'';
+  useEffect(()=>{prevTab.current=tab},[tab]);
   return html`<div className="app">
-   ${tab==='dashboard'?html`<${Dashboard} ...${P} go=${setTab} addNew=${()=>setEdit({})}/>`:tab==='komitmen'?html`<${Komitmen} ...${P} addNew=${()=>setEdit({})} openEdit=${c=>setEdit(c)} genNext=${genNext}/>`:tab==='kalendar'?html`<${Kalendar} ...${P}/>`:tab==='laporan'?html`<${Laporan} ...${P}/>`:html`<${Tetapan} st=${st} update=${update} sync=${sync} toast=${toast} ask=${setConf} setText=${setText} email=${user.email} logout=${logout} retry=${()=>schedulePush(()=>stRef.current,setSync,0)}/>`}
+   <div key=${tab} className=${'view'+dir}>${tab==='dashboard'?html`<${Dashboard} ...${P} go=${setTab} addNew=${()=>setEdit({})}/>`:tab==='tabung'?html`<${Tabung} st=${st} today=${today} openJar=${id=>setJar(id)} addJar=${()=>setJar('new')}/>`:tab==='komitmen'?html`<${Komitmen} ...${P} addNew=${()=>setEdit({})} openEdit=${c=>setEdit(c)} genNext=${genNext}/>`:tab==='kalendar'?html`<${Kalendar} ...${P}/>`:tab==='laporan'?html`<${Laporan} ...${P}/>`:html`<${Tetapan} st=${st} update=${update} sync=${sync} toast=${toast} ask=${setConf} setText=${setText} email=${user.email} logout=${logout} lang=${lang} retry=${()=>schedulePush(()=>stRef.current,setSync,0)}/>`}</div>
    <nav className="nav"><div>${tabs.map(([k,l,ic])=>html`<button key=${k} className=${tab===k?'on':''} aria-current=${tab===k?'page':null} onClick=${()=>setTab(k)}>${ic}<span>${l}</span></button>`)}</div></nav>
    ${edit?html`<${CommitForm} c=${edit.id?edit:null} st=${st} today=${today} onSave=${saveCommit} onDelete=${delCommit} onClose=${()=>setEdit(null)} Sheet=${Sheet}/>`:null}
    ${payRow?html`<${PaySheet} key=${payRow.key+payRow.tx.length} r=${payRow} today=${today} onPay=${doPay} onDelTx=${delTx} onClose=${()=>setPay(null)} Sheet=${Sheet}/>`:null}
    ${text?html`<${Sheet} title=${text.name} onClose=${()=>setText(null)}><p className="small mute" style=${{marginTop:0}}>Muat turun tidak tersedia di sini. Salin kandungan di bawah dan simpan sebagai fail ${text.name}.</p><textarea readOnly value=${text.data} style=${{width:'100%',minHeight:220,borderRadius:13,border:'1px solid var(--line)',padding:10,fontSize:13,background:'var(--card)'}}></textarea><button className="btn pri full" style=${{marginTop:10}} onClick=${async()=>{try{await navigator.clipboard.writeText(text.data);toast('Disalin')}catch(e){toast('Tidak dapat menyalin — pilih teks dan salin manual')}}}>Salin</button><//>`:null}
+   ${jar==='new'?html`<${Sheet} title="Tabung baharu" onClose=${()=>setJar(null)}><${JarForm} onSave=${saveJar}/><//>`:null}
+   ${jarObj?html`<${JarSheet} key=${jarObj.id+'|'+live(st.jtx).length} j=${jarObj} st=${st} today=${today} onMove=${moveJar} onDelX=${delX} onEdit=${editJar} onDelete=${delJar} onClose=${()=>setJar(null)} Sheet=${Sheet}/>`:null}
    ${conf?html`<${Confirm} c=${conf} close=${()=>setConf(null)}/>`:null}
    ${msg?html`<div className="toast" role="status">${msg}</div>`:null}
   </div>`;
 }
+/* ---------- Language (BM / EN) and theme ---------- */
+const I18N=(function(){
+const EN={
+'Ringkasan':'Summary','Dashboard':'Dashboard','Komitmen':'Commitments','Kalendar':'Calendar','Tabung':'Savings','Laporan':'Reports','Tetapan':'Settings',
+'Dibayar ·':'Paid ·','bayaran':'payments','daripada':'of','Seterusnya':'Next up','Tertunggak':'Overdue','Baki bulanan':'Monthly balance','Isi pendapatan ›':'Add income ›','Untuk kira baki selepas komitmen':'To work out what is left after commitments',
+'% pendapatan untuk komitmen':'% of income goes to commitments','Selesai':'Done','Belum selesai':'Pending','Mengikut kategori':'By category','tabung ›':'goals ›','Mula simpan untuk matlamat anda, contohnya dana kecemasan atau percutian.':'Start saving towards a goal, like an emergency fund or a holiday.',
+'Bebas hutang':'Debt-free','Baki hutang':'Debt balance','Anggaran':'About','Baki':'Balance','Akan datang · 14 hari':'Upcoming · 14 days','Tiada bayaran dalam 14 hari akan datang.':'No payments in the next 14 days.','Tiada bayaran tertunda':'Nothing pending','Semua beres buat masa ini.':'All caught up for now.',
+'Data belum pernah dibackup':'Your data has never been backed up','Sudah lebih 30 hari sejak backup terakhir':'More than 30 days since your last backup','Backup ›':'Back up ›','Hari ini':'Today','Esok':'Tomorrow',
+'Belum ada komitmen. Tambah pinjaman, kad kredit atau bil pertama anda untuk mula menjejak.':'No commitments yet. Add your first loan, credit card or bill to start tracking.','Tambah komitmen':'Add commitment',
+'Bayaran bulanan':'Monthly payments','Senarai komitmen':'Commitment list','Jumlah':'Total','Dibayar':'Paid','Semua':'All','Belum bayar':'Unpaid','Separa':'Partial','Separa · lewat':'Partial · late',
+'Tiada bayaran dalam penapis ini.':'No payments match this filter.','Tiada bayaran untuk bulan ini.':'No payments this month.','· unjuran':'· projected','Jana senarai':'Generate','sekarang':'list now',
+'Senarai bulan hadapan ialah unjuran. Ia disimpan secara automatik apabila bulan bermula, atau apabila anda merekod bayaran awal.':'Future months are projections. They are saved automatically when the month starts, or when you record an early payment.',
+'Belum ada komitmen. Tekan + untuk menambah.':'No commitments yet. Tap + to add one.','· Tidak aktif':'· Inactive','Tiada bayaran dijadualkan':'No payment scheduled','Dijeda':'Paused','Selesai dibayar':'Fully paid',
+'Bulanan':'Monthly','Mingguan':'Weekly','Tahunan':'Yearly','Setiap N bulan':'Every N months',
+'Kereta':'Car','Motosikal':'Motorcycle','Pinjaman Peribadi':'Personal loan','Kad Kredit':'Credit card','BNPL':'BNPL','Utiliti':'Utilities','Insurans':'Insurance','Lain-lain':'Other',
+'Perbankan Dalam Talian':'Online banking','DuitNow':'DuitNow','Tunai':'Cash','Auto Debit':'Auto debit',
+'Belum':'Unpaid','Minggu':'Week','Minggu ini:':'This week:','· belum dibayar':'· unpaid','Belum dibayar':'Unpaid','Tiada bayaran pada tarikh ini.':'No payments on this date.',
+'Isn':'Mon','Sel':'Tue','Rab':'Wed','Kha':'Thu','Jum':'Fri','Sab':'Sat','Ahd':'Sun',
+'Jumlah komitmen':'Total commitments','Bilangan bayaran':'Number of payments','selesai ·':'done ·','belum ·':'pending ·','tertunggak':'overdue','Tiada data bulan ini.':'No data this month.',
+'Perbandingan 6 bulan':'6-month comparison','Bulan':'Month','Dibayar (RM)':'Paid (RM)','Penjejakan baki hutang':'Debt balance tracking','% dibayar':'% paid','· selesai':'· done',
+'Masukkan "Baki hutang" pada komitmen untuk menjejak hutang.':'Add a "Debt balance" to a commitment to track it here.','Sejarah bayaran':'Payment history','Tiada rekod bayaran untuk bulan ini.':'No payments recorded this month.',
+'Tarikh':'Date','Kaedah':'Method','Jumlah (RM)':'Amount (RM)',
+'Komitmen baharu':'New commitment','Ubah komitmen':'Edit commitment','Nama komitmen':'Commitment name','Kategori':'Category','Bayaran (RM)':'Payment (RM)','Kekerapan':'Frequency','Setiap (bulan)':'Every (months)',
+'Hari bayaran (1–31)':'Due day (1–31)','Hari bayaran':'Due day','Setiap minggu pada hari yang sama dengan tarikh mula.':'Every week on the same weekday as the start date.','Tarikh mula':'Start date','Tarikh tamat (pilihan)':'End date (optional)',
+'Baki ansuran (pilihan)':'Instalments left (optional)','Baki hutang RM (pilihan)':'Debt balance RM (optional)',
+'Baki ansuran dikira dari tarikh mula. Baki hutang ialah jumlah tertunggak sekarang; setiap bayaran yang direkod akan menolaknya.':'Instalments are counted from the start date. Debt balance is what you owe now; every recorded payment reduces it.',
+'Nota':'Notes','Aktif':'Active','(tiada bayaran baharu dijana)':'(no new payments generated)','Simpan perubahan':'Save changes',
+'Perubahan hanya dikenakan pada bayaran bulan ini dan seterusnya yang belum dibayar. Rekod bulan lepas kekal.':'Changes apply only to unpaid payments from this month on. Past records stay as they are.',
+'Belum ada bayaran direkod.':'No payments recorded yet.','Jumlah dibayar':'Total paid','Padam komitmen':'Delete commitment',
+'Masukkan nama komitmen.':'Enter a commitment name.','Maksimum 60 aksara.':'60 characters max.','Masukkan jumlah yang sah, cth. 450.00':'Enter a valid amount, e.g. 450.00','Pilih tarikh mula.':'Choose a start date.','Hari 1 hingga 31.':'Day 1 to 31.',
+'1 hingga 60 bulan.':'1 to 60 months.','Tarikh tidak sah.':'Invalid date.','Mesti selepas tarikh mula.':'Must be after the start date.','Nombor bulat 1 hingga 1200.':'Whole number from 1 to 1200.','Masukkan jumlah yang sah.':'Enter a valid amount.',
+'Tarikh akhir':'Due date','Perlu dibayar':'Amount due','Sudah dibayar':'Already paid','Status':'Status','Jumlah dibayar (RM)':'Amount paid (RM)','Tarikh bayaran':'Payment date','Kaedah bayaran':'Payment method','Nota (pilihan)':'Note (optional)',
+'Tandakan DIBAYAR':'Mark as PAID','Rekod jumlah ini':'Record this amount','"Tandakan DIBAYAR" merekod baki penuh':'"Mark as PAID" records the full remaining','. Gunakan "Rekod jumlah ini" untuk bayaran separa.':'. Use "Record this amount" for a partial payment.',
+'Bayaran ini telah dijelaskan sepenuhnya.':'This payment is fully settled.','Rekod bayaran':'Payment records','Belum ada bayaran untuk bulan ini.':'No payments yet this month.','Padam':'Delete','Tutup':'Close','Batal':'Cancel','Ya':'Yes',
+'Pilih tarikh bayaran.':'Choose the payment date.','Tarikh bayaran tidak boleh pada masa hadapan.':'Payment date cannot be in the future.',
+'Jumlah simpanan':'Total saved','tabung':'goals','% daripada semua sasaran':'% of all targets','Tiada sasaran':'No target','Sasaran tercapai':'Target reached','Tekan untuk simpan atau keluarkan wang':'Tap to add or withdraw money',
+'Belum ada tabung. Buat tabung untuk setiap matlamat — dana kecemasan, percutian, raya atau duit pendahuluan rumah.':'No savings goals yet. Create one for each goal: an emergency fund, a holiday, Raya or a house deposit.','Buat tabung':'Create goal',
+'Tabung baharu':'New savings goal','Nama tabung':'Goal name','Sasaran RM (pilihan)':'Target RM (optional)','Tarikh sasaran (pilihan)':'Target date (optional)','Warna':'Colour','Masukkan nama tabung.':'Enter a goal name.','Masukkan jumlah yang sah, cth. 5000':'Enter a valid amount, e.g. 5000',
+'Simpanan':'Saved','Sasaran':'Target','Keluarkan':'Withdraw','Simpan ke tabung':'Add to savings','Keluarkan dari tabung':'Withdraw from savings','Sejarah':'History','Belum ada rekod.':'No records yet.','Ubah tabung':'Edit goal','Padam tabung':'Delete goal','Pilih tarikh.':'Choose a date.','Tarikh tidak boleh pada masa hadapan.':'Date cannot be in the future.',
+'Profil & pendapatan':'Profile & income','Nama panggilan':'Nickname','Pendapatan bulanan bersih (RM, pilihan)':'Net monthly income (RM, optional)','Baki = Pendapatan − Jumlah komitmen bulanan':'Balance = Income − Total monthly commitments',
+'Muat naik gambar':'Upload photo','Tukar gambar':'Change photo','Buang gambar':'Remove photo','Memproses…':'Processing…','Buang gambar profil?':'Remove profile photo?','Gambar akan dibuang daripada akaun anda.':'The photo will be removed from your account.','Buang':'Remove',
+'Semua data disimpan dalam akaun anda dan boleh dibuka di peranti lain.':'All data is saved to your account and can be opened on other devices.','Sedang menyimpan ke akaun…':'Saving to your account…',
+'Tiada internet. Perubahan disimpan dalam telefon dan akan dihantar ke akaun bila sambungan kembali.':'No internet. Changes are kept on this phone and will sync when you are back online.','Gagal menyimpan ke akaun. Perubahan masih ada dalam telefon ini.':'Could not save to your account. Changes are still on this phone.',
+'Memuatkan data akaun…':'Loading account data…','Backup terakhir:':'Last backup:','belum pernah':'never','Cuba simpan semula':'Try saving again',
+'Eksport CSV':'Export CSV','Jadual bayaran bulanan & status':'Monthly schedule & status','Rekod tabung':'Savings records','Backup & pulih':'Backup & restore','Simpan fail backup JSON supaya data boleh dipulihkan jika tukar telefon.':'Keep a JSON backup file so your data can be restored if you change phones.',
+'Muat turun backup JSON':'Download JSON backup','Pulihkan dari fail…':'Restore from file…','Atau tampal kandungan backup':'Or paste the backup contents','Pulihkan dari teks':'Restore from text','Akaun':'Account','Log masuk sebagai':'Signed in as','Log keluar':'Sign out','Log keluar?':'Sign out?',
+'Data anda kekal dalam akaun. Log masuk semula untuk melihatnya.':'Your data stays in your account. Sign in again to see it.','Zon bahaya':'Danger zone','Padam semua data':'Delete all data','Padam semua data?':'Delete all data?','Padam semua':'Delete all',
+'Semua komitmen, rekod bayaran dan tabung dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.':'All commitments, payment records and savings goals in this account will be deleted. Make a backup first if needed. This cannot be undone.',
+'CipCommit · tiada sambungan bank · semua rekod dimasukkan oleh anda':'CipCommit · no bank connection · every record is entered by you','Pulihkan backup?':'Restore backup?','Pulihkan':'Restore',
+'Paparan':'Display','Jom kawal duit anda!':'Let\'s take charge of your money!','Log masuk dan teruskan misi bebas hutang.':'Sign in and keep going on your debt-free mission.','Mula perjalanan bebas hutang':'Start your debt-free journey','Cipta akaun percuma untuk mula menjejak.':'Create a free account to start tracking.','Terlupa? Tak apa!':'Forgot? No worries!','Kami hantar pautan untuk tetapkan kata laluan baharu.':'We\'ll send you a link to set a new password.','Hampir siap!':'Almost there!','Tetapkan kata laluan baharu anda.':'Set your new password.','Jejak bayaran':'Track payments','Bahasa':'Language','Tema':'Theme','Auto':'Auto','Cerah':'Light','Gelap':'Dark','Auto ikut tetapan iPhone anda.':'Auto follows your iPhone setting.',
+'Muat turun tidak tersedia di sini. Salin kandungan di bawah dan simpan sebagai fail':'Download is not available here. Copy the contents below and save them as the file','Salin':'Copy',
+'Log masuk':'Sign in','Daftar':'Sign up','Log masuk untuk teruskan':'Sign in to continue','Cipta akaun untuk menyimpan komitmen anda':'Create an account to keep your commitments','Tetapkan semula kata laluan':'Reset password','Email':'Email','Kata laluan':'Password','Ulang kata laluan':'Repeat password',
+'Lupa kata laluan?':'Forgot password?','Kembali ke log masuk':'Back to sign in','Daftar akaun':'Create account','Hantar pautan':'Send link','Sila tunggu…':'Please wait…','Tetapkan kata laluan baharu':'Set a new password','Kata laluan baharu':'New password','Simpan kata laluan':'Save password',
+'Masukkan alamat email yang sah.':'Enter a valid email address.','Kata laluan mesti sekurang-kurangnya 8 aksara.':'Password must be at least 8 characters.','Kata laluan tidak sama.':'Passwords do not match.','Email atau kata laluan salah.':'Wrong email or password.',
+'Email belum disahkan. Buka email pengesahan dalam peti masuk anda dahulu.':'Email not confirmed yet. Open the confirmation email in your inbox first.','Email ini sudah didaftarkan. Sila log masuk.':'This email is already registered. Please sign in.','Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.':'Too many attempts. Wait a moment and try again.',
+'Tiada sambungan internet.':'No internet connection.','Kata laluan terlalu lemah. Guna sekurang-kurangnya 8 aksara.':'Password is too weak. Use at least 8 characters.','Jika email ini berdaftar, pautan untuk menetapkan kata laluan baharu telah dihantar.':'If this email is registered, a link to set a new password has been sent.',
+'Memuatkan…':'Loading…','Memuatkan CipCommit…':'Loading CipCommit…','Persediaan belum lengkap':'Setup not finished',
+'Ditanda sebagai DIBAYAR':'Marked as PAID','Bayaran separa direkod':'Partial payment recorded','Rekod dipadam':'Record deleted','Padam rekod bayaran?':'Delete payment record?','Padam rekod ini?':'Delete this record?','Komitmen ditambah':'Commitment added','Perubahan disimpan':'Changes saved','Komitmen dipadam':'Commitment deleted',
+'Bayaran yang belum dibayar akan dibuang. Rekod bayaran yang telah dibuat akan kekal dalam sejarah.':'Unpaid payments will be removed. Payments already recorded stay in the history.','Tabung dibuat':'Goal created','Disimpan':'Saved','Tabung dikemas kini':'Goal updated','Wang dikeluarkan dari tabung':'Money withdrawn',
+'Disimpan ke tabung':'Added to savings','Tabung dan semua rekod simpanannya akan dipadam.':'The goal and all its records will be deleted.','Tabung dipadam':'Goal deleted','Gambar profil dikemas kini':'Profile photo updated','Gambar dibuang':'Photo removed','Profil disimpan':'Profile saved',
+'Sila pilih fail gambar':'Please choose an image file','Gambar terlalu besar':'Image is too large','Tidak dapat memproses gambar ini':'Could not process this image','Format gambar tidak disokong. Cuba JPG atau PNG.':'Image format not supported. Try JPG or PNG.',
+'Fail backup tidak sah':'Invalid backup file','Ini bukan fail backup CipCommit':'This is not a CipCommit backup file','Backup dipulihkan':'Backup restored','Semua data dipadam':'All data deleted','Fail terlalu besar':'File is too large','Disalin':'Copied','Tidak dapat menyalin — pilih teks dan salin manual':'Could not copy. Select the text and copy it manually',
+'Data dalam telefon ini dipindahkan ke akaun anda':'Data on this phone was moved to your account','Masukkan jumlah yang sah, cth. 5200.00':'Enter a valid amount, e.g. 5200.00','Gagal menyimpan dalam peranti — buat backup sekarang':'Could not save on this device. Make a backup now',
+'Simpan':'Save','Tambah':'Add','Profil':'Profile','Gambar profil':'Profile photo','Bulan sebelum':'Previous month','Bulan seterusnya':'Next month',
+'cth. Pinjaman kereta Myvi':'e.g. Myvi car loan','cth. 36':'e.g. 36','cth. No. rujukan':'e.g. Reference no.','cth. Dana kecemasan':'e.g. Emergency fund','cth. Gaji Disember':'e.g. December salary','cth. Baiki kereta':'e.g. Car repair','Sekurang-kurangnya 8 aksara':'At least 8 characters','nama@email.com':'name@email.com'
+};
+const DAYS={Ahad:'Sunday',Isnin:'Monday',Selasa:'Tuesday',Rabu:'Wednesday',Khamis:'Thursday',Jumaat:'Friday',Sabtu:'Saturday'};
+const PAT=[
+[/^Lewat 1 hari$/,'1 day late'],[/^1 hari$/,'1 day'],[/^Lewat (\d+) hari$/,'$1 days late'],[/^(\d+) tabung( ›)?$/,(m,n,a)=>n+(n==='1'?' goal':' goals')+(a||'')],[/^(\d+) hari$/,'$1 days'],[/^Hai, (.+)$/,'Hi, $1'],
+[/^(Ahad|Isnin|Selasa|Rabu|Khamis|Jumaat|Sabtu), (\d+) (.+)$/,(m,d,n,mo)=>DAYS[d]+', '+n+' '+mo],
+[/^· sasaran (.+)$/,'· target $1'],[/^· perlu (.+) sebulan$/,'· need $1 a month'],[/^(RM.+) daripada (RM.+)$/,'$1 of $2'],
+[/^Simpan (RM.+) sebulan untuk capai sasaran pada (.+)$/,'Save $1 a month to reach the target by $2'],[/^Tarikh sasaran (.+)$/,'Target date $1'],[/^Baki (RM.+) lagi$/,'$1 to go'],
+[/^(\d+)% · baki (RM[^·]+?)(?: · (RM.+) sebulan)?$/,(m,p,b,s)=>p+'% · '+b+' to go'+(s?' · '+s+' a month':'')],
+[/^Setiap (\d+) bulan$/,'Every $1 months'],[/^Bayaran seterusnya (.+)$/,'Next payment $1'],
+[/^(Anggaran )?(\d+) bulan lagi · (\d+) bayaran · tamat (.+)$/,(m,a,mo,n,e)=>(a?'About ':'')+mo+' months left · '+n+' payments · ends '+e],
+[/^Baki hutang (RM.+) daripada (RM.+)$/,'Debt balance $1 of $2'],[/^· (\d+) bulan lagi$/,'· $1 months left'],
+[/^Melebihi baki bulan ini \((.+)\)\.$/,'More than this month\'s balance ($1).'],[/^Melebihi simpanan \((.+)\)\.$/,'More than the amount saved ($1).'],
+[/^Senarai (.+) dijana$/,'$1 list generated'],[/^Fail (.+) dimuat turun$/,'File $1 downloaded'],[/^Fail (.+) sedia$/,'File $1 ready'],
+[/^Padam tabung "(.+)"\?$/,'Delete goal "$1"?'],[/^Padam "(.+)"\?$/,'Delete "$1"?'],
+[/^(RM.+) pada (.+) akan dibuang daripada sejarah\.$/,'$1 on $2 will be removed from the history.'],[/^(RM.+) pada (.+) akan dibuang\.$/,'$1 on $2 will be removed.'],
+[/^Semua data semasa akan digantikan dengan backup ini \((\d+) komitmen, (\d+) rekod bayaran\)\.$/,'All current data will be replaced with this backup ($1 commitments, $2 payment records).'],
+[/^Akaun dicipta\. Kami telah menghantar email pengesahan ke (.+)\. Tekan pautan dalam email itu, kemudian log masuk di sini\.$/,'Account created. We sent a confirmation email to $1. Tap the link in that email, then sign in here.'],
+[/^Ralat: (.*)$/,'Error: $1'],[/^Warna (.+)$/,'Colour $1'],
+[/^(\d+)% komitmen bulan ini dibayar$/,'$1% of this month\'s commitments paid']
+];
+function tr(t){const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(t);const c=m[2];if(!c)return t;let o=Object.prototype.hasOwnProperty.call(EN,c)?EN[c]:null;
+  if(o==null)for(const [re,r] of PAT){if(re.test(c)){o=c.replace(re,r);break}}
+  return o==null?t:m[1]+o+m[3]}
+const ATTR=['placeholder','aria-label','title','alt'];
+function trEl(el){for(const a of ATTR){const v=el.getAttribute(a);if(v){const o=tr(v);if(o!==v)el.setAttribute(a,o)}}}
+function walk(n){if(n.nodeType===3){const o=tr(n.nodeValue);if(o!==n.nodeValue)n.nodeValue=o;return}if(n.nodeType!==1)return;if(n.tagName==='TEXTAREA'||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;trEl(n);for(let c=n.firstChild;c;c=c.nextSibling)walk(c)}
+let obs=null;
+const ORIG={MON:[...CC.MON],MS:[...CC.MS],STL:{...CC.STL},CATL:{...CC.CATL},CATS:CC.CATS.map(x=>x[1]),FREQ:CC.FREQ.map(x=>x[1]),FREQL:{...CC.FREQL}};
+function setData(en){
+  const MONE=['January','February','March','April','May','June','July','August','September','October','November','December'],MSE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  for(let i=0;i<12;i++){CC.MON[i]=en?MONE[i]:ORIG.MON[i];CC.MS[i]=en?MSE[i]:ORIG.MS[i]}
+  for(const k in ORIG.STL)CC.STL[k]=en?tr(ORIG.STL[k]):ORIG.STL[k];
+  for(const k in ORIG.CATL)CC.CATL[k]=en?tr(ORIG.CATL[k]):ORIG.CATL[k];
+  CC.CATS.forEach((x,i)=>{x[1]=en?tr(ORIG.CATS[i]):ORIG.CATS[i]});CC.FREQ.forEach((x,i)=>{x[1]=en?tr(ORIG.FREQ[i]):ORIG.FREQ[i]});
+  for(const k in ORIG.FREQL)CC.FREQL[k]=en?tr(ORIG.FREQL[k]):ORIG.FREQL[k];
+}
+function apply(lang){const en=lang==='en';setData(en);document.documentElement.lang=en?'en':'ms';
+  if(obs){obs.disconnect();obs=null}
+  if(en){obs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk(m.target);else if(m.type==='attributes')trEl(m.target);else m.addedNodes.forEach(walk)}});
+    obs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});walk(document.body)}}
+return {apply,tr};
+})();
+function applyTheme(t){const r=document.documentElement;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');
+  const dark=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',dark?'#000000':'#f2f2f7'))}
+const PREF={get(k,d){try{return localStorage.getItem('cipcommit.'+k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem('cipcommit.'+k,v)}catch(e){}}};
+applyTheme(PREF.get('theme','auto'));
+
 const AERR=m=>{m=String(m||'');
   if(/Invalid login credentials/i.test(m))return 'Email atau kata laluan salah.';
   if(/Email not confirmed/i.test(m))return 'Email belum disahkan. Buka email pengesahan dalam peti masuk anda dahulu.';
@@ -667,8 +961,25 @@ const AERR=m=>{m=String(m||'');
   if(/password/i.test(m)&&/least|short|weak/i.test(m))return 'Kata laluan terlalu lemah. Guna sekurang-kurangnya 8 aksara.';
   return 'Ralat: '+m.slice(0,140)};
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-function Brand({sub}){return html`<div style=${{textAlign:'center',margin:'0 0 26px'}}><svg width="76" height="76" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#007aff"/><circle cx="60" cy="60" r="33" fill="none" stroke="#4aa3ff" strokeWidth="13"/><circle cx="60" cy="60" r="33" fill="none" stroke="#fff" strokeWidth="13" strokeLinecap="round" pathLength="100" strokeDasharray="75 100" transform="rotate(-90 60 60)"/></svg><h1 style=${{fontSize:30,margin:'14px 0 4px',letterSpacing:'-.02em'}}>CipCommit</h1><div className="mute" style=${{fontSize:15}}>${sub}</div></div>`}
-function AuthScreen(){
+function AuthShell({title,sub,children,lang,setLang}){
+  const FL=[['kereta',3,70,-8,0],['kad',84,64,10,1.2],['utiliti',88,300,-6,.6],['jar',-2,318,8,1.8],['check',70,4,-10,2.4],['trend',20,6,6,3]];
+  const chip=(p,t)=>html`<span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${IP[p]}/></svg>${t}</span>`;
+  return html`<div className="auth">
+   <span className="blob" style=${{width:260,height:260,background:'#64d2ff',top:-80,left:-90}}></span>
+   <span className="blob" style=${{width:300,height:300,background:'#ff9f0a',bottom:-120,right:-110,animationDelay:'-5s'}}></span>
+   <span className="blob" style=${{width:200,height:200,background:'#bf5af2',top:'38%',left:'55%',animationDelay:'-9s'}}></span>
+   ${FL.map(([p,x,y,r,d])=>html`<span key=${p} className="fl" aria-hidden="true" style=${{left:x+'%',top:y,'--r':r+'deg',animationDelay:'-'+d+'s'}}><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d=${IP[p]}/></svg></span>`)}
+   <div className="ainner">
+    <svg className="logo" viewBox="0 0 120 120" role="img" aria-label="CipCommit"><rect width="120" height="120" rx="30" fill="#fff"/><circle cx="60" cy="60" r="33" fill="none" stroke="#e5e5ff" strokeWidth="14"/><circle className="lr" cx="60" cy="60" r="33" fill="none" stroke="url(#lg)" strokeWidth="14" strokeLinecap="round" pathLength="100" strokeDasharray="75 100" transform="rotate(-90 60 60)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0a84ff"/><stop offset="1" stopColor="#ff375f"/></linearGradient></defs></svg>
+    <div className="ahead"><h1>${title}</h1><p>${sub}</p></div>
+    <div className="fchips">${chip('check','Jejak bayaran')}${chip('jar','Tabung')}${chip('trend','Bebas hutang')}</div>
+    <div className="acard">${children}</div>
+    ${setLang?html`<div className="alang"><button className=${lang==='ms'?'on':''} onClick=${()=>setLang('ms')}>Bahasa Melayu</button><button className=${lang==='en'?'on':''} onClick=${()=>setLang('en')}>English</button></div>`:null}
+    <div style=${{textAlign:'center',fontSize:13,opacity:.85,marginTop:16}}>CipCommit</div>
+   </div>
+  </div>`;
+}
+function AuthScreen({lang,setLang}){
   const [mode,setMode]=useState('masuk');const [em,setEm]=useState('');const [pw,setPw]=useState('');const [pw2,setPw2]=useState('');
   const [err,setErr]=useState('');const [info,setInfo]=useState('');const [busy,setBusy]=useState(false);
   const go=async ev=>{ev.preventDefault();if(busy)return;setErr('');setInfo('');const e=em.trim().toLowerCase();
@@ -683,32 +994,38 @@ function AuthScreen(){
       else{const {error}=await SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(error)setErr(AERR(error.message));else setInfo('Jika email ini berdaftar, pautan untuk menetapkan kata laluan baharu telah dihantar.')}
     }catch(x){setErr(AERR(x&&x.message))}
     setBusy(false)};
-  return html`<div className="wrap" style=${{maxWidth:440,margin:'0 auto',paddingTop:'calc(48px + env(safe-area-inset-top))'}}>
-   <${Brand} sub=${mode==='daftar'?'Cipta akaun untuk menyimpan komitmen anda':mode==='lupa'?'Tetapkan semula kata laluan':'Log masuk untuk teruskan'}/>
+  const H={masuk:['Jom kawal duit anda!','Log masuk dan teruskan misi bebas hutang.'],daftar:['Mula perjalanan bebas hutang','Cipta akaun percuma untuk mula menjejak.'],lupa:['Terlupa? Tak apa!','Kami hantar pautan untuk tetapkan kata laluan baharu.']}[mode];
+  return html`<${AuthShell} title=${H[0]} sub=${H[1]} lang=${lang} setLang=${setLang}>
    ${mode!=='lupa'?html`<div className="seg" role="tablist"><button type="button" className=${mode==='masuk'?'on':''} onClick=${()=>{setMode('masuk');setErr('')}}>Log masuk</button><button type="button" className=${mode==='daftar'?'on':''} onClick=${()=>{setMode('daftar');setErr('');setInfo('')}}>Daftar</button></div>`:null}
-   ${info?html`<div className="note" style=${{color:'var(--ink)'}}>${info}</div>`:null}
+   ${info?html`<div className="note" style=${{color:'var(--ink)',background:'var(--gsoft)'}}>${info}</div>`:null}
    <form onSubmit=${go} noValidate>
     <label className="f"><span>Email</span><input type="email" autoComplete="email" autoCapitalize="none" inputMode="email" value=${em} onChange=${e=>setEm(e.target.value)} placeholder="nama@email.com"/></label>
     ${mode!=='lupa'?html`<label className="f"><span>Kata laluan</span><input type="password" autoComplete=${mode==='daftar'?'new-password':'current-password'} value=${pw} onChange=${e=>setPw(e.target.value)} placeholder="Sekurang-kurangnya 8 aksara"/></label>`:null}
     ${mode==='daftar'?html`<label className="f"><span>Ulang kata laluan</span><input type="password" autoComplete="new-password" value=${pw2} onChange=${e=>setPw2(e.target.value)}/></label>`:null}
     ${err?html`<div className="note warn" role="alert" style=${{color:'var(--red)'}}>${err}</div>`:null}
-    <button className="btn pri full" type="submit" disabled=${busy}>${busy?'Sila tunggu…':mode==='masuk'?'Log masuk':mode==='daftar'?'Daftar akaun':'Hantar pautan'}</button>
+    <button className="cta" type="submit" disabled=${busy}>${busy?'Sila tunggu…':mode==='masuk'?'Log masuk':mode==='daftar'?'Daftar akaun':'Hantar pautan'}</button>
    </form>
-   <div style=${{textAlign:'center',marginTop:14}}>${mode==='lupa'?html`<button className="btn" onClick=${()=>{setMode('masuk');setErr('');setInfo('')}}>Kembali ke log masuk</button>`:mode==='masuk'?html`<button className="btn" onClick=${()=>{setMode('lupa');setErr('');setInfo('')}}>Lupa kata laluan?</button>`:null}</div>
-  </div>`;
+   ${mode==='lupa'?html`<button className="alink" onClick=${()=>{setMode('masuk');setErr('');setInfo('')}}>Kembali ke log masuk</button>`:mode==='masuk'?html`<button className="alink" onClick=${()=>{setMode('lupa');setErr('');setInfo('')}}>Lupa kata laluan?</button>`:null}
+  <//>`;
 }
 function NewPassword({done}){
   const [pw,setPw]=useState('');const [pw2,setPw2]=useState('');const [err,setErr]=useState('');const [busy,setBusy]=useState(false);
   const go=async ev=>{ev.preventDefault();setErr('');if(pw.length<8){setErr('Kata laluan mesti sekurang-kurangnya 8 aksara.');return}if(pw!==pw2){setErr('Kata laluan tidak sama.');return}
     setBusy(true);try{const {error}=await SB.auth.updateUser({password:pw});if(error)setErr(AERR(error.message));else done()}catch(x){setErr(AERR(x&&x.message))}setBusy(false)};
-  return html`<div className="wrap" style=${{maxWidth:440,margin:'0 auto',paddingTop:'calc(48px + env(safe-area-inset-top))'}}><${Brand} sub="Tetapkan kata laluan baharu"/>
+  return html`<${AuthShell} title="Hampir siap!" sub="Tetapkan kata laluan baharu anda.">
    <form onSubmit=${go} noValidate><label className="f"><span>Kata laluan baharu</span><input type="password" autoComplete="new-password" value=${pw} onChange=${e=>setPw(e.target.value)}/></label>
    <label className="f"><span>Ulang kata laluan</span><input type="password" autoComplete="new-password" value=${pw2} onChange=${e=>setPw2(e.target.value)}/></label>
    ${err?html`<div className="note warn" role="alert" style=${{color:'var(--red)'}}>${err}</div>`:null}
-   <button className="btn pri full" disabled=${busy}>Simpan kata laluan</button></form></div>`;
+   <button className="cta" disabled=${busy}>Simpan kata laluan</button></form>
+  <//>`;
 }
+function Brand({sub}){return html`<div style=${{textAlign:'center',margin:'0 0 26px'}}><svg width="76" height="76" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#007aff"/><circle cx="60" cy="60" r="33" fill="none" stroke="#4aa3ff" strokeWidth="13"/><circle cx="60" cy="60" r="33" fill="none" stroke="#fff" strokeWidth="13" strokeLinecap="round" pathLength="100" strokeDasharray="75 100" transform="rotate(-90 60 60)"/></svg><h1 style=${{fontSize:30,margin:'14px 0 4px',letterSpacing:'-.02em'}}>CipCommit</h1><div className="mute" style=${{fontSize:15}}>${sub}</div></div>`}
 function Root(){
   const [ses,setSes]=useState(undefined);const [rec,setRec]=useState(false);
+  const [lang,setLangS]=useState(()=>{const l=PREF.get('lang','ms');I18N.apply(l);return l});
+  useEffect(()=>{applyTheme(PREF.get('theme','auto'));const mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');const f=()=>applyTheme(PREF.get('theme','auto'));mq&&mq.addEventListener&&mq.addEventListener('change',f);return()=>{mq&&mq.removeEventListener&&mq.removeEventListener('change',f)}},[]);
+  const setLang=l=>{if(l!=='en'&&l!=='ms')return;PREF.set('lang',l);if(l!==lang){I18N.apply(l);setLangS(l)}};
+  const onPrefs=(l,t)=>{if(t&&['auto','light','dark'].includes(t)&&t!==PREF.get('theme','auto')){PREF.set('theme',t);applyTheme(t)}if(l)setLang(l)};
   useEffect(()=>{if(!SB)return;let alive=true;
     SB.auth.getSession().then(({data})=>{if(alive)setSes(data&&data.session||null)}).catch(()=>alive&&setSes(null));
     const {data}=SB.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setRec(true);setSes(session||null)});
@@ -716,9 +1033,9 @@ function Root(){
   if(!SB)return html`<div className="wrap" style=${{maxWidth:480,margin:'0 auto',paddingTop:'calc(48px + env(safe-area-inset-top))'}}><${Brand} sub="Persediaan belum lengkap"/><div className="card"><p style=${{marginTop:0}}>Fail <b>config.js</b> belum diisi dengan URL dan kunci Supabase anda${window.supabase?'':' (atau pustaka Supabase gagal dimuatkan — semak internet)'}.</p><p className="mute small" style=${{marginBottom:0}}>Buka config.js dalam repo GitHub, isi supabaseUrl dan supabaseAnonKey, kemudian simpan. Vercel akan kemas kini app secara automatik.</p></div></div>`;
   if(ses===undefined)return html`<div className="splash">Memuatkan…</div>`;
   if(rec&&ses)return html`<${NewPassword} done=${()=>{setRec(false);try{history.replaceState(null,'',location.pathname)}catch(e){}}}/>`;
-  if(!ses)return html`<${AuthScreen}/>`;
+  if(!ses)return html`<div key=${lang}><${AuthScreen} lang=${lang} setLang=${setLang}/></div>`;
   const logout=async()=>{const id=ses.user.id;try{await SB.auth.signOut()}catch(e){}try{localStorage.removeItem(key(id))}catch(e){}setSes(null)};
-  return html`<${App} key=${ses.user.id} user=${ses.user} logout=${logout}/>`;
+  return html`<div key=${lang}><${App} key=${ses.user.id} user=${ses.user} logout=${logout} onPrefs=${onPrefs} lang=${lang}/></div>`;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${Root}/>`);
 }

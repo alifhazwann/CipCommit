@@ -149,6 +149,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;b
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script id="logic">
 /* ---------- Pure logic (dates, schedule, totals) ---------- */
 var CC = (function(){
@@ -505,12 +507,53 @@ const {ymd,parse,perOf,mIdx,fromIdx,r2,RM,uid,money,live,txIndex,sum,genDues,mon
 const {Dashboard,Komitmen,Kalendar,Laporan}=window.CCViews;const {CommitForm,PaySheet}=window.CCForms;
 const LS='cipcommit.v1';const todayStr=()=>ymd(new Date());
 
-function loadLocal(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);if(validBackup(o))return Object.assign(emptyState(),o)}}catch(e){}return emptyState()}
-function saveLocal(st){try{localStorage.setItem(LS,JSON.stringify(st));return true}catch(e){return false}}
+const CFG=window.CIPCOMMIT_CONFIG||{};
+const cfgOk=!!(CFG.supabaseUrl&&/^https:\/\//.test(CFG.supabaseUrl)&&CFG.supabaseAnonKey&&CFG.supabaseAnonKey.length>20&&window.supabase);
+const SB=cfgOk?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+const key=uidv=>LS+'.'+uidv;
+function loadLocal(uidv){try{const s=localStorage.getItem(key(uidv));if(s){const o=JSON.parse(s);if(validBackup(o))return Object.assign(emptyState(),o)}}catch(e){}return emptyState()}
+function saveLocal(uidv,st){try{localStorage.setItem(key(uidv),JSON.stringify(st));return true}catch(e){return false}}
+function legacyLocal(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);if(validBackup(o))return o}}catch(e){}return null}
+function docsOf(st){const out=[];const add=(id,d)=>out.push([id.replace(/[^A-Za-z0-9_-]/g,'-'),d]);
+  for(const c of Object.values(st.commitments))add('c_'+c.id,{k:'c',...c});for(const d of Object.values(st.dues))add('d_'+d.key,{k:'d',...d});for(const t of Object.values(st.txns))add('t_'+t.id,{k:'t',...t});add('s_settings',{k:'s',...st.settings});return out}
 function clone(s){return {...s,settings:{...s.settings},commitments:{...s.commitments},dues:{...s.dues},txns:{...s.txns}}}
-async function startStorage(setSync){
-  let ok=false;try{if(navigator.storage&&navigator.storage.persist)ok=await navigator.storage.persist()}catch(e){}
-  setSync(window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone?'app':'web');
+function mergeRemote(st,docs){const n=clone(st);
+  for(const raw of docs){const d={...raw},k=d.k;delete d.k;
+    if(k==='s'){if((d.u||0)>(n.settings.u||0))n.settings=d;continue}
+    const f=k==='c'?'commitments':k==='d'?'dues':k==='t'?'txns':null;if(!f)continue;const id=k==='d'?d.key:d.id;if(!id)continue;
+    const loc=n[f][id];if(!loc||(d.u||0)>(loc.u||0))n[f][id]=d}
+  return n}
+/* Cloud: one row per item in table cc_items, protected so each account sees only its own rows */
+const Cloud={uid:null,sent:{},timer:null,busy:false,again:false};
+async function fetchAll(){
+  const rows=[];for(let from=0;;from+=1000){
+    const {data,error}=await SB.from('cc_items').select('id,data,u').range(from,from+999);
+    if(error)throw error;rows.push(...data);if(data.length<1000)break}
+  return rows;
+}
+function schedulePush(getSt,setSync,delay){
+  clearTimeout(Cloud.timer);Cloud.timer=setTimeout(()=>pushNow(getSt,setSync),delay==null?800:delay);
+}
+async function pushNow(getSt,setSync){
+  if(!Cloud.uid)return;if(Cloud.busy){Cloud.again=true;return}
+  const todo=docsOf(getSt()).filter(([id,d])=>Cloud.sent[id]!==d.u);if(!todo.length){setSync('awan');return}
+  Cloud.busy=true;setSync('menyimpan');
+  try{for(let i=0;i<todo.length;i+=400){const part=todo.slice(i,i+400);
+      const {error}=await SB.from('cc_items').upsert(part.map(([id,d])=>({user_id:Cloud.uid,id,data:JSON.parse(JSON.stringify(d)),u:d.u||0})),{onConflict:'user_id,id'});
+      if(error)throw error;for(const [id,d] of part)Cloud.sent[id]=d.u}
+    setSync('awan')}
+  catch(e){setSync(navigator.onLine===false?'luar':'ralat')}
+  finally{Cloud.busy=false;if(Cloud.again){Cloud.again=false;schedulePush(getSt,setSync,300)}}
+}
+async function pullCloud(apply,setSync,first){
+  try{const rows=await fetchAll();
+    for(const r of rows)Cloud.sent[r.id]=r.u;
+    const docs=rows.map(r=>r.data).filter(Boolean);
+    let leg=null;if(first&&rows.length===0)leg=legacyLocal();
+    apply(st=>{let n=mergeRemote(st,docs);if(leg){n=mergeRemote(n,docsOf(Object.assign(emptyState(),leg)).map(x=>x[1]))}return n});
+    if(leg){try{localStorage.setItem(LS+'.dipindah',localStorage.getItem(LS));localStorage.removeItem(LS)}catch(e){}}
+    setSync('awan');return {moved:!!leg};
+  }catch(e){setSync(navigator.onLine===false?'luar':'ralat');return {}}
 }
 const LB='cipcommit.lastBackup';
 const lastBackup=()=>{try{return localStorage.getItem(LB)||''}catch(e){return ''}};
@@ -529,7 +572,7 @@ function Sheet({title,onClose,children}){
 }
 function Confirm({c,close}){return html`<div className="ov" style=${{alignItems:'center'}} onClick=${e=>{if(e.target===e.currentTarget)close()}}><div className="dlg" role="alertdialog" aria-modal="true"><h3 style=${{margin:'0 0 8px',fontSize:19}}>${c.title}</h3><p className="mute" style=${{margin:'0 0 18px'}}>${c.msg}</p><div className="two"><button className="btn" onClick=${close}>Batal</button><button className="btn pri" style=${c.danger?{background:'var(--red)',borderColor:'var(--red)'}:null} onClick=${()=>{close();c.ok()}}>${c.label||'Ya'}</button></div></div></div>`}
 
-function Tetapan({st,update,sync,toast,ask,setText}){
+function Tetapan({st,update,sync,toast,ask,setText,email,logout,retry}){
   const [inc,setInc]=useState(st.settings.income||'');const [nm,setNm]=useState(st.settings.name||'');const [e,setE]=useState('');const [paste,setPaste]=useState('');
   useEffect(()=>{setInc(st.settings.income||'');setNm(st.settings.name||'')},[st.settings.u]);
   const saveP=ev=>{ev.preventDefault();if(inc!==''&&money(inc,true)==null){setE('Masukkan jumlah yang sah, cth. 5200.00');return}setE('');
@@ -547,35 +590,44 @@ function Tetapan({st,update,sync,toast,ask,setText}){
       for(const f of ['commitments','dues','txns']){for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now};for(const it of Object.values(o[f]||{})){const id=f==='dues'?it.key:it.id;if(id)s[f][id]={...it,u:now+1}}}
       s.settings={...emptyState().settings,...(o.settings||{}),id:'settings',u:now}});setPaste('');toast('Backup dipulihkan')}})};
   const onFile=ev=>{const file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;if(file.size>20e6){toast('Fail terlalu besar');return}const rd=new FileReader();rd.onload=()=>restore(String(rd.result));rd.readAsText(file)};
-  const wipe=()=>ask({title:'Padam semua data?',msg:'Semua komitmen dan rekod bayaran akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.',label:'Padam semua',danger:true,ok:()=>{update(s=>{const now=Date.now();for(const f of ['commitments','dues','txns'])for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now}});toast('Semua data dipadam')}});
-  const SY={app:'Data disimpan dalam iPhone ini sahaja. Muat turun backup JSON sekurang-kurangnya sebulan sekali dan simpan dalam Files atau iCloud Drive.',web:'Data disimpan dalam pelayar ini. Untuk storan paling selamat di iPhone, tambah CipCommit ke Skrin Utama (Kongsi → Tambah ke Skrin Utama) dan buka dari ikon itu.',menyemak:'Menyemak storan…'};
+  const wipe=()=>ask({title:'Padam semua data?',msg:'Semua komitmen dan rekod bayaran dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.',label:'Padam semua',danger:true,ok:()=>{update(s=>{const now=Date.now();for(const f of ['commitments','dues','txns'])for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now}});toast('Semua data dipadam')}});
+  const SY={awan:'Semua data disimpan dalam akaun anda dan boleh dibuka di peranti lain.',menyimpan:'Sedang menyimpan ke akaun…',luar:'Tiada internet. Perubahan disimpan dalam telefon dan akan dihantar ke akaun bila sambungan kembali.',ralat:'Gagal menyimpan ke akaun. Perubahan masih ada dalam telefon ini.',menyemak:'Memuatkan data akaun…'};
   return html`<div className="wrap"><${LT} title="Tetapan"/>
    <div className="card"><h2>Profil & pendapatan</h2><form onSubmit=${saveP} noValidate>
     <label className="f"><span>Nama panggilan</span><input value=${nm} onChange=${ev=>setNm(ev.target.value)} maxLength="40"/></label>
     <label className="f"><span>Pendapatan bulanan bersih (RM, pilihan)</span><input inputMode="decimal" value=${inc} onChange=${ev=>setInc(ev.target.value)} placeholder="0.00"/>${e&&html`<em>${e}</em>`}<small>Baki = Pendapatan − Jumlah komitmen bulanan</small></label>
     <button className="btn pri full">Simpan</button></form></div>
-   <div className=${'note'+(sync==='web'?' warn':'')}>${SY[sync]||SY.menyemak}<div style=${{marginTop:6,fontWeight:600}}>Backup terakhir: ${lb?dmy(lb):'belum pernah'}</div></div>
+   <div className=${'note'+(sync==='ralat'||sync==='luar'?' warn':'')}>${SY[sync]||SY.menyemak}<div style=${{marginTop:6,fontWeight:600}}>Backup terakhir: ${lb?dmy(lb):'belum pernah'}</div>${sync==='ralat'?html`<button className="btn full" style=${{marginTop:10}} onClick=${retry}>Cuba simpan semula</button>`:null}</div>
    <div className="card"><h2>Eksport CSV</h2><div style=${{display:'grid',gap:8}}><button className="btn" onClick=${xC}>Senarai komitmen</button><button className="btn" onClick=${xD}>Jadual bayaran bulanan & status</button><button className="btn" onClick=${xT}>Rekod bayaran</button></div></div>
    <div className="card"><h2>Backup & pulih</h2><p className="small mute" style=${{marginTop:0}}>Simpan fail backup JSON supaya data boleh dipulihkan jika tukar telefon.</p>
     <button className="btn pri full" onClick=${xJ}>Muat turun backup JSON</button>
     <label className="btn full" style=${{display:'grid',placeItems:'center',marginTop:8}}>Pulihkan dari fail…<input type="file" accept=".json,application/json" onChange=${onFile} style=${{display:'none'}}/></label>
     <label className="f" style=${{marginTop:12}}><span>Atau tampal kandungan backup</span><textarea value=${paste} onChange=${ev=>setPaste(ev.target.value)} placeholder='{"app":"CipCommit",...}'></textarea></label>
     <button className="btn full" disabled=${!paste.trim()} onClick=${()=>restore(paste)}>Pulihkan dari teks</button></div>
+   <div className="card"><h2>Akaun</h2><div className="li" style=${{borderTop:0}}><span className="lab mute">Log masuk sebagai</span><span className="val" style=${{overflowWrap:'anywhere',whiteSpace:'normal',textAlign:'right'}}>${email}</span></div><button className="btn dan full" style=${{marginTop:8}} onClick=${()=>ask({title:'Log keluar?',msg:'Data anda kekal dalam akaun. Log masuk semula untuk melihatnya.',label:'Log keluar',ok:logout})}>Log keluar</button></div>
    <div className="card"><h2>Zon bahaya</h2><button className="btn dan full" onClick=${wipe}>Padam semua data</button></div>
    <p className="small mute" style=${{textAlign:'center'}}>CipCommit · tiada sambungan bank · semua rekod dimasukkan oleh anda</p>
   </div>`;
 }
 
-function App(){
-  const [st,setSt]=useState(()=>{const s=loadLocal();genDues(s,perOf(todayStr()),Date.now());return s});
+function App({user,logout}){
+  const [st,setSt]=useState(()=>{const s=loadLocal(user.id);genDues(s,perOf(todayStr()),Date.now());return s});
+  const stRef=useRef(st);stRef.current=st;
   const [today,setToday]=useState(todayStr());
   const [tab,setTab]=useState(()=>{const h=location.hash.slice(1);return ['dashboard','komitmen','kalendar','laporan','tetapan'].includes(h)?h:'dashboard'});
   const t0=parse(today);const [cur,setCur]=useState({y:t0.getFullYear(),m:t0.getMonth()});
   const [pay,setPay]=useState(null);const [edit,setEdit]=useState(null);const [conf,setConf]=useState(null);const [msg,setMsg]=useState('');const [text,setText]=useState(null);const [sync,setSync]=useState('menyemak');
   const tmr=useRef();const toast=m=>{setMsg(m);clearTimeout(tmr.current);tmr.current=setTimeout(()=>setMsg(''),2400)};
   const update=fn=>setSt(prev=>{const n=clone(prev);fn(n);genDues(n,perOf(todayStr()),Date.now());return n});
-  useEffect(()=>{if(!saveLocal(st))toast('Gagal menyimpan dalam peranti — buat backup sekarang')},[st]);
-  useEffect(()=>{startStorage(setSync);if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})},[]);
+  useEffect(()=>{saveLocal(user.id,st);schedulePush(()=>stRef.current,setSync)},[st]);
+  useEffect(()=>{Cloud.uid=user.id;Cloud.sent={};
+    const apply=f=>setSt(p=>{const n=f(p);genDues(n,perOf(todayStr()),Date.now());return n});
+    pullCloud(apply,setSync,true).then(r=>{if(r.moved)toast('Data dalam telefon ini dipindahkan ke akaun anda');schedulePush(()=>stRef.current,setSync,200)});
+    const vis=()=>{if(document.visibilityState==='visible')pullCloud(apply,setSync,false).then(()=>schedulePush(()=>stRef.current,setSync,200))};
+    const on=()=>schedulePush(()=>stRef.current,setSync,100);
+    document.addEventListener('visibilitychange',vis);addEventListener('online',on);
+    return()=>{document.removeEventListener('visibilitychange',vis);removeEventListener('online',on);Cloud.uid=null;clearTimeout(Cloud.timer)}},[user.id]);
+  useEffect(()=>{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})},[]);
   useEffect(()=>{const tick=()=>{const t=todayStr();setToday(p=>{if(p!==t){setSt(s=>{const n=clone(s);genDues(n,perOf(t),Date.now());return n})}return t})};const iv=setInterval(tick,60000);document.addEventListener('visibilitychange',tick);return()=>{clearInterval(iv);document.removeEventListener('visibilitychange',tick)}},[]);
   useEffect(()=>{try{history.replaceState(null,'','#'+tab)}catch(e){}scrollTo(0,0)},[tab]);
   const ix=useMemo(()=>txIndex(st),[st]);
@@ -597,7 +649,7 @@ function App(){
   const tabs=[['dashboard','Dashboard',I.home],['komitmen','Komitmen',I.list],['kalendar','Kalendar',I.cal],['laporan','Laporan',I.chart],['tetapan','Tetapan',I.gear]];
   const P={st,today,ix,cur,setCur,openPay:r=>setPay({key:r.key,per:r.per})};
   return html`<div className="app">
-   ${tab==='dashboard'?html`<${Dashboard} ...${P} go=${setTab} addNew=${()=>setEdit({})}/>`:tab==='komitmen'?html`<${Komitmen} ...${P} addNew=${()=>setEdit({})} openEdit=${c=>setEdit(c)} genNext=${genNext}/>`:tab==='kalendar'?html`<${Kalendar} ...${P}/>`:tab==='laporan'?html`<${Laporan} ...${P}/>`:html`<${Tetapan} st=${st} update=${update} sync=${sync} toast=${toast} ask=${setConf} setText=${setText}/>`}
+   ${tab==='dashboard'?html`<${Dashboard} ...${P} go=${setTab} addNew=${()=>setEdit({})}/>`:tab==='komitmen'?html`<${Komitmen} ...${P} addNew=${()=>setEdit({})} openEdit=${c=>setEdit(c)} genNext=${genNext}/>`:tab==='kalendar'?html`<${Kalendar} ...${P}/>`:tab==='laporan'?html`<${Laporan} ...${P}/>`:html`<${Tetapan} st=${st} update=${update} sync=${sync} toast=${toast} ask=${setConf} setText=${setText} email=${user.email} logout=${logout} retry=${()=>schedulePush(()=>stRef.current,setSync,0)}/>`}
    <nav className="nav"><div>${tabs.map(([k,l,ic])=>html`<button key=${k} className=${tab===k?'on':''} aria-current=${tab===k?'page':null} onClick=${()=>setTab(k)}>${ic}<span>${l}</span></button>`)}</div></nav>
    ${edit?html`<${CommitForm} c=${edit.id?edit:null} st=${st} today=${today} onSave=${saveCommit} onDelete=${delCommit} onClose=${()=>setEdit(null)} Sheet=${Sheet}/>`:null}
    ${payRow?html`<${PaySheet} key=${payRow.key+payRow.tx.length} r=${payRow} today=${today} onPay=${doPay} onDelTx=${delTx} onClose=${()=>setPay(null)} Sheet=${Sheet}/>`:null}
@@ -606,7 +658,69 @@ function App(){
    ${msg?html`<div className="toast" role="status">${msg}</div>`:null}
   </div>`;
 }
-ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+const AERR=m=>{m=String(m||'');
+  if(/Invalid login credentials/i.test(m))return 'Email atau kata laluan salah.';
+  if(/Email not confirmed/i.test(m))return 'Email belum disahkan. Buka email pengesahan dalam peti masuk anda dahulu.';
+  if(/already registered|already been registered/i.test(m))return 'Email ini sudah didaftarkan. Sila log masuk.';
+  if(/rate limit|too many/i.test(m))return 'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.';
+  if(/Failed to fetch|NetworkError|network/i.test(m))return 'Tiada sambungan internet.';
+  if(/password/i.test(m)&&/least|short|weak/i.test(m))return 'Kata laluan terlalu lemah. Guna sekurang-kurangnya 8 aksara.';
+  return 'Ralat: '+m.slice(0,140)};
+const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+function Brand({sub}){return html`<div style=${{textAlign:'center',margin:'0 0 26px'}}><svg width="76" height="76" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#007aff"/><circle cx="60" cy="60" r="33" fill="none" stroke="#4aa3ff" strokeWidth="13"/><circle cx="60" cy="60" r="33" fill="none" stroke="#fff" strokeWidth="13" strokeLinecap="round" pathLength="100" strokeDasharray="75 100" transform="rotate(-90 60 60)"/></svg><h1 style=${{fontSize:30,margin:'14px 0 4px',letterSpacing:'-.02em'}}>CipCommit</h1><div className="mute" style=${{fontSize:15}}>${sub}</div></div>`}
+function AuthScreen(){
+  const [mode,setMode]=useState('masuk');const [em,setEm]=useState('');const [pw,setPw]=useState('');const [pw2,setPw2]=useState('');
+  const [err,setErr]=useState('');const [info,setInfo]=useState('');const [busy,setBusy]=useState(false);
+  const go=async ev=>{ev.preventDefault();if(busy)return;setErr('');setInfo('');const e=em.trim().toLowerCase();
+    if(!okEmail(e)){setErr('Masukkan alamat email yang sah.');return}
+    if(mode!=='lupa'){if(pw.length<8){setErr('Kata laluan mesti sekurang-kurangnya 8 aksara.');return}}
+    if(mode==='daftar'&&pw!==pw2){setErr('Kata laluan tidak sama.');return}
+    setBusy(true);
+    try{
+      if(mode==='masuk'){const {error}=await SB.auth.signInWithPassword({email:e,password:pw});if(error)setErr(AERR(error.message))}
+      else if(mode==='daftar'){const {data,error}=await SB.auth.signUp({email:e,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
+        if(error)setErr(AERR(error.message));else if(!data.session){setInfo('Akaun dicipta. Kami telah menghantar email pengesahan ke '+e+'. Tekan pautan dalam email itu, kemudian log masuk di sini.');setMode('masuk');setPw2('')}}
+      else{const {error}=await SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(error)setErr(AERR(error.message));else setInfo('Jika email ini berdaftar, pautan untuk menetapkan kata laluan baharu telah dihantar.')}
+    }catch(x){setErr(AERR(x&&x.message))}
+    setBusy(false)};
+  return html`<div className="wrap" style=${{maxWidth:440,margin:'0 auto',paddingTop:'calc(48px + env(safe-area-inset-top))'}}>
+   <${Brand} sub=${mode==='daftar'?'Cipta akaun untuk menyimpan komitmen anda':mode==='lupa'?'Tetapkan semula kata laluan':'Log masuk untuk teruskan'}/>
+   ${mode!=='lupa'?html`<div className="seg" role="tablist"><button type="button" className=${mode==='masuk'?'on':''} onClick=${()=>{setMode('masuk');setErr('')}}>Log masuk</button><button type="button" className=${mode==='daftar'?'on':''} onClick=${()=>{setMode('daftar');setErr('');setInfo('')}}>Daftar</button></div>`:null}
+   ${info?html`<div className="note" style=${{color:'var(--ink)'}}>${info}</div>`:null}
+   <form onSubmit=${go} noValidate>
+    <label className="f"><span>Email</span><input type="email" autoComplete="email" autoCapitalize="none" inputMode="email" value=${em} onChange=${e=>setEm(e.target.value)} placeholder="nama@email.com"/></label>
+    ${mode!=='lupa'?html`<label className="f"><span>Kata laluan</span><input type="password" autoComplete=${mode==='daftar'?'new-password':'current-password'} value=${pw} onChange=${e=>setPw(e.target.value)} placeholder="Sekurang-kurangnya 8 aksara"/></label>`:null}
+    ${mode==='daftar'?html`<label className="f"><span>Ulang kata laluan</span><input type="password" autoComplete="new-password" value=${pw2} onChange=${e=>setPw2(e.target.value)}/></label>`:null}
+    ${err?html`<div className="note warn" role="alert" style=${{color:'var(--red)'}}>${err}</div>`:null}
+    <button className="btn pri full" type="submit" disabled=${busy}>${busy?'Sila tunggu…':mode==='masuk'?'Log masuk':mode==='daftar'?'Daftar akaun':'Hantar pautan'}</button>
+   </form>
+   <div style=${{textAlign:'center',marginTop:14}}>${mode==='lupa'?html`<button className="btn" onClick=${()=>{setMode('masuk');setErr('');setInfo('')}}>Kembali ke log masuk</button>`:mode==='masuk'?html`<button className="btn" onClick=${()=>{setMode('lupa');setErr('');setInfo('')}}>Lupa kata laluan?</button>`:null}</div>
+  </div>`;
+}
+function NewPassword({done}){
+  const [pw,setPw]=useState('');const [pw2,setPw2]=useState('');const [err,setErr]=useState('');const [busy,setBusy]=useState(false);
+  const go=async ev=>{ev.preventDefault();setErr('');if(pw.length<8){setErr('Kata laluan mesti sekurang-kurangnya 8 aksara.');return}if(pw!==pw2){setErr('Kata laluan tidak sama.');return}
+    setBusy(true);try{const {error}=await SB.auth.updateUser({password:pw});if(error)setErr(AERR(error.message));else done()}catch(x){setErr(AERR(x&&x.message))}setBusy(false)};
+  return html`<div className="wrap" style=${{maxWidth:440,margin:'0 auto',paddingTop:'calc(48px + env(safe-area-inset-top))'}}><${Brand} sub="Tetapkan kata laluan baharu"/>
+   <form onSubmit=${go} noValidate><label className="f"><span>Kata laluan baharu</span><input type="password" autoComplete="new-password" value=${pw} onChange=${e=>setPw(e.target.value)}/></label>
+   <label className="f"><span>Ulang kata laluan</span><input type="password" autoComplete="new-password" value=${pw2} onChange=${e=>setPw2(e.target.value)}/></label>
+   ${err?html`<div className="note warn" role="alert" style=${{color:'var(--red)'}}>${err}</div>`:null}
+   <button className="btn pri full" disabled=${busy}>Simpan kata laluan</button></form></div>`;
+}
+function Root(){
+  const [ses,setSes]=useState(undefined);const [rec,setRec]=useState(false);
+  useEffect(()=>{if(!SB)return;let alive=true;
+    SB.auth.getSession().then(({data})=>{if(alive)setSes(data&&data.session||null)}).catch(()=>alive&&setSes(null));
+    const {data}=SB.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setRec(true);setSes(session||null)});
+    return()=>{alive=false;data&&data.subscription&&data.subscription.unsubscribe()}},[]);
+  if(!SB)return html`<div className="wrap" style=${{maxWidth:480,margin:'0 auto',paddingTop:'calc(48px + env(safe-area-inset-top))'}}><${Brand} sub="Persediaan belum lengkap"/><div className="card"><p style=${{marginTop:0}}>Fail <b>config.js</b> belum diisi dengan URL dan kunci Supabase anda${window.supabase?'':' (atau pustaka Supabase gagal dimuatkan — semak internet)'}.</p><p className="mute small" style=${{marginBottom:0}}>Buka config.js dalam repo GitHub, isi supabaseUrl dan supabaseAnonKey, kemudian simpan. Vercel akan kemas kini app secara automatik.</p></div></div>`;
+  if(ses===undefined)return html`<div className="splash">Memuatkan…</div>`;
+  if(rec&&ses)return html`<${NewPassword} done=${()=>{setRec(false);try{history.replaceState(null,'',location.pathname)}catch(e){}}}/>`;
+  if(!ses)return html`<${AuthScreen}/>`;
+  const logout=async()=>{const id=ses.user.id;try{await SB.auth.signOut()}catch(e){}try{localStorage.removeItem(key(id))}catch(e){}setSes(null)};
+  return html`<${App} key=${ses.user.id} user=${ses.user} logout=${logout}/>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${Root}/>`);
 }
 }
 }

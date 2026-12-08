@@ -96,9 +96,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 <style>
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:light-dark(rgba(249,249,249,.82),rgba(22,22,24,.82));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 .nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:light-dark(#8e8e93,#8e8e93);min-height:52px;justify-content:center;cursor:pointer;border-radius:12px}
-.nav button.on{color:var(--teal)}
-.nav svg{width:24px;height:24px}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:light-dark(#8e8e93,#98989f);min-height:56px;justify-content:center;cursor:pointer;border-radius:12px}
+.nav button.on{color:inherit}
+
 .ov{position:fixed;inset:0;background:rgba(5,12,14,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
 .sheet{background:var(--bg);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease-out;overscroll-behavior:contain}
 .sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
@@ -140,7 +140,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;b
 .week button.late::after{background:var(--red)}
 .note{background:var(--card);color:var(--mute);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
 .warn{background:var(--rsoft)}
-.grid3 .stat b{font-size:clamp(15px,4.3vw,20px)}.grid3.tiles .stat b{font-size:28px}
+.grid3 .stat b{font-size:clamp(14px,3.9vw,20px)}.grid3.tiles .stat b{font-size:28px}
 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:4px}
 .tile{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);text-align:left;border:0;color:inherit;font:inherit;display:block;width:100%;margin:0}
 button.tile{cursor:pointer}.tile.w2{grid-column:span 2}.tile.h2{grid-row:span 2;display:flex;flex-direction:column}
@@ -161,9 +161,12 @@ button.tile{cursor:pointer}.tile.w2{grid-column:span 2}.tile.h2{grid-row:span 2;
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
 .ring .rfg{animation:ringin 1s cubic-bezier(.2,.8,.2,1) .15s both}@keyframes ringin{from{stroke-dasharray:0 100}}
 .track i{animation:grow .8s cubic-bezier(.2,.8,.2,1) .2s both;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}
-.nav button svg{transition:transform .25s}.nav button.on svg{animation:pop .42s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-.nav button::before{content:"";position:absolute;width:44px;height:30px;border-radius:15px;background:var(--tsoft);opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1);z-index:-1;top:9px}
-.nav button{position:relative;isolation:isolate}.nav button.on::before{opacity:1;transform:scale(1)}
+.nav button svg{transition:transform .25s}@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.nav .ni{display:block;width:32px;height:32px;filter:grayscale(.4);opacity:.72;transition:filter .3s,opacity .3s}.nav .ni svg{width:100%;height:100%;display:block}
+.nav button.on .ni{filter:none;opacity:1}.nav .nl,.nav .nbrand{display:none}
+.nav button::after{content:"";position:absolute;bottom:2px;width:6px;height:6px;border-radius:50%;background:var(--tc);opacity:0;transform:scale(0);transition:opacity .25s,transform .3s}
+.nav button.on::after{opacity:1;transform:scale(1)}
+.nav button{position:relative;isolation:isolate}
 .tile,.btn,.row,.chip,.addb,.ib,.ccard,.av{transition:transform .15s ease,opacity .15s}
 .tile:active,.btn:active,.row:active,.chip:active,.addb:active,.ib:active,.ccard:active,.av:active,.nav button:active{transform:scale(.96)}
 .sheet{animation:up .34s cubic-bezier(.2,.9,.25,1)}
@@ -196,6 +199,69 @@ button.tile.w2.dkt,.lgbtn{cursor:pointer}.lgbtn{border:0;background:none;padding
 .mtn .mink{stroke:var(--ink)}.mtn .mprog{stroke:var(--grn)}.mtn .mhead{fill:var(--card);stroke:var(--ink)}
 .mtn .climber{transform-box:fill-box;transform-origin:50% 100%;animation:climb .9s ease-in-out infinite}.mtn .cheer{transform-box:fill-box;transform-origin:50% 100%;animation:cheer .6s ease-in-out infinite}
 @keyframes climb{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(1.5px,-2.5px) rotate(-4deg)}}@keyframes cheer{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (min-width:900px){
+ .nav{top:0;bottom:0;right:auto;width:232px;border-top:0;border-right:.5px solid var(--line);padding:calc(26px + env(safe-area-inset-top)) 14px 20px;background:light-dark(rgba(249,249,249,.9),rgba(22,22,24,.9))}
+ .nav div{display:flex;flex-direction:column;gap:4px;max-width:none;margin:0}
+ .nav .nbrand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink);padding:0 10px 22px}.nav .nbrand .ni{width:34px;height:34px;filter:none;opacity:1}
+ .nav button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:50px;padding:0 12px;border-radius:14px;font-size:16px;font-weight:600;color:var(--mute)}
+ .nav .nl{display:inline}.nav button.on{background:color-mix(in srgb,var(--tc) 13%,transparent);color:var(--ink)}.nav button:not(.on):hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+ .nav button::after{bottom:auto;right:14px;top:50%;margin-top:-3px}.nav .ni{width:30px;height:30px;opacity:.75;filter:grayscale(.3)}
+ .app{max-width:none;margin:0 0 0 232px;padding-bottom:48px}
+ .wrap{max-width:1100px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 40px 0}
+ .lt h1{font-size:40px}
+ .bento{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+ .bento>.tile.tabt{grid-column:span 1}
+ .bento>.tile.w2.dkt{grid-column:span 3}
+ .toast{bottom:32px;left:calc(50% + 116px)}
+ .sheet{max-width:560px}
+}
+/* ---------- Liquid glass ---------- */
+:root{--glass:light-dark(rgba(255,255,255,.55),rgba(38,38,44,.5));--glass2:light-dark(rgba(255,255,255,.72),rgba(58,58,66,.6));--gline:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.13));--ghl:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.18));--gsh:light-dark(rgba(31,38,80,.10),rgba(0,0,0,.45));--card:var(--glass)}
+html{background:light-dark(#eef1f8,#05060a)}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;background:
+ radial-gradient(40% 35% at 12% 8%,light-dark(#bcd7ff,#163a7a) 0,transparent 70%),
+ radial-gradient(38% 32% at 92% 18%,light-dark(#ffd6e7,#5a1640) 0,transparent 70%),
+ radial-gradient(45% 40% at 80% 85%,light-dark(#c9f2e0,#0f4a3a) 0,transparent 70%),
+ radial-gradient(40% 35% at 10% 80%,light-dark(#e6dcff,#2e1f66) 0,transparent 70%),
+ light-dark(#eef1f8,#05060a)}
+.card,.tile,.stat,.chip,.ib,.addb,.btn:not(.pri):not(.dan),.seg,.dlg,.toast,.note,.week button{-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.card,.tile,.stat{background:var(--glass);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--ghl),0 10px 30px var(--gsh)}
+.tile.mtile{background:linear-gradient(180deg,light-dark(rgba(214,234,255,.7),rgba(20,50,100,.45)) 0%,var(--glass) 72%)}
+.tile.dkt{background:light-dark(rgba(22,24,32,.78),rgba(10,10,14,.6));border-color:rgba(255,255,255,.14)}
+.chip,.ib,.addb,.btn:not(.pri):not(.dan){background:var(--glass2);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--ghl),0 4px 14px var(--gsh)}
+.btn.dan{background:var(--glass2);border:1px solid var(--gline)}
+.btn.pri,.cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px color-mix(in srgb,var(--teal) 35%,transparent)}
+.chip.on{background:var(--teal);color:#fff;border-color:transparent}
+.seg{background:light-dark(rgba(120,120,140,.14),rgba(255,255,255,.08));border:1px solid var(--gline)}
+.seg button.on{background:var(--glass2);box-shadow:inset 0 1px 0 var(--ghl),0 4px 12px var(--gsh)}
+.f input,.f select,.f textarea{background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.07));border:1px solid var(--gline)}
+.acard .f input{background:light-dark(rgba(240,242,248,.9),rgba(255,255,255,.07))}
+.sheet{background:light-dark(rgba(242,244,250,.78),rgba(22,22,28,.72));-webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%);border-top:1px solid var(--gline)}
+.dlg{background:var(--glass2);border:1px solid var(--gline)}
+.ov{background:rgba(5,10,25,.28)}
+.toast{background:light-dark(rgba(20,20,26,.78),rgba(250,250,255,.85))}
+.note{background:var(--glass);border:1px solid var(--gline)}.note.warn{background:light-dark(rgba(255,233,231,.7),rgba(80,20,18,.5))}
+.week button{background:var(--glass2);border:1px solid var(--gline)}
+.track{background:light-dark(rgba(120,120,140,.16),rgba(255,255,255,.1))}
+.ic{width:22px;height:22px;background:none!important}.ic svg{width:19px;height:19px}.ic.s{width:18px;height:18px}.ic.s svg{width:16px;height:16px}
+.ic.l{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--ic) 16%,transparent)!important}.ic.l svg{width:24px;height:24px}
+.dot{width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--ic) 15%,transparent);box-shadow:inset 0 1px 0 var(--ghl)}
+.sq{background:none!important;width:26px;height:26px}.sq svg{width:22px;height:22px}
+.av{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px var(--gsh)}
+/* floating glass tab bar */
+.nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:30px;padding:6px 8px;background:var(--glass);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--ghl),0 12px 34px var(--gsh);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);max-width:560px;margin:0 auto}
+.nav button::before{content:"";position:absolute;inset:4px 6px;border-radius:22px;background:var(--glass2);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--ghl),0 4px 14px color-mix(in srgb,var(--tc) 30%,transparent);opacity:0;transform:scale(.85);transition:opacity .25s,transform .3s cubic-bezier(.3,1.4,.5,1);z-index:-1;top:4px;margin:0;width:auto;height:auto}
+.nav button.on::before{opacity:1;transform:scale(1)}
+.nav button::after{display:none}
+.app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+@media (min-width:900px){
+ .nav{left:16px;top:16px;bottom:16px;right:auto;width:220px;max-width:none;margin:0;border-radius:28px;padding:22px 12px}
+ .nav button::before{inset:0;top:0;border-radius:14px}
+ .nav button.on{background:none}
+ .app{margin-left:252px}
+}
 .splash{display:grid;place-items:center;min-height:100dvh;color:var(--mute);font-weight:600}
 @media(max-width:380px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:11px}.bars .br{grid-template-columns:minmax(0,6em) minmax(0,1fr) auto}}
 </style>
@@ -209,9 +275,9 @@ button.tile.w2.dkt,.lgbtn{cursor:pointer}.lgbtn{border:0;background:none;padding
 <script id="logic">
 /* ---------- Pure logic (dates, schedule, totals) ---------- */
 var CC = (function(){
-const CATS=[['kereta','Kereta'],['motosikal','Motosikal'],['peribadi','Pinjaman Peribadi'],['kad','Kad Kredit'],['bnpl','BNPL'],['utiliti','Utiliti'],['insurans','Insurans'],['lain','Lain-lain']];
+const CATS=[['kereta','Kereta'],['motosikal','Motosikal'],['minyak','Minyak'],['servis','Servis'],['sewa','Sewa'],['peribadi','Pinjaman Peribadi'],['kad','Kad Kredit'],['bnpl','BNPL'],['elektrik','Elektrik'],['air','Air'],['utiliti','Utiliti'],['insurans','Insurans'],['ibubapa','Ibu bapa'],['pasangan','Pasangan'],['anak','Anak'],['nafkah','Nafkah'],['sedekah','Sedekah'],['lain','Lain-lain']];
 const CATL=Object.fromEntries(CATS);
-const CATC={kereta:'#007aff',motosikal:'#30b0c7',peribadi:'#5856d6',kad:'#ff3b30',bnpl:'#ff9500',utiliti:'#34c759',insurans:'#af52de',lain:'#8e8e93'};
+const CATC={kereta:'#007aff',motosikal:'#30b0c7',peribadi:'#5856d6',kad:'#ff3b30',bnpl:'#ff9500',utiliti:'#34c759',insurans:'#af52de',lain:'#8e8e93',minyak:'#ff6a3d',servis:'#a2845e',sewa:'#0fb5a6',elektrik:'#e6a700',air:'#32ade6',ibubapa:'#c2410c',pasangan:'#ff375f',anak:'#22b8cf',nafkah:'#d63384',sedekah:'#6aa84f'};
 const FREQ=[['bulanan','Bulanan'],['mingguan','Mingguan'],['tahunan','Tahunan'],['custom','Setiap N bulan']];
 const FREQL=Object.fromEntries(FREQ);
 const METH=['Perbankan Dalam Talian','DuitNow','Tunai','Auto Debit','Lain-lain'];
@@ -346,8 +412,8 @@ const G={
  clock:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg>`,
  wal:html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 9h18"/></svg>`};
 const IP={pulse:'M3 12h4l2-5 4 10 2-5h6',check:'M5 12.5l4.5 4.5L19 7.5',wallet:'M3 6h18v13H3zM16 12.5h2M3 10h18',clock:'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 8v4.5l3 2',alert:'M12 4l9 16H3zM12 10v4M12 17h.01',pie:'M12 3v9h9M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0',trend:'M3 7l6 6 4-4 8 8M21 11v6h-6',jar:'M7 4h10M8 4v3c-2 1-3 3-3 5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6c0-2-1-4-3-5V4M10 14h4',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',
- kereta:'M3 17v-4l2.5-6h13l2.5 6v4zM3 13h18M7 15.5h.01M17 15.5h.01',motosikal:'M2 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 16l4-7h5l5 7M13 9l1-3h3',peribadi:'M2 6h20v12H2zM9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',kad:'M2 5h20v14H2zM2 10h20M6 15h4',bnpl:'M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0',utiliti:'M13 2L4 14h7l-1 8 9-12h-7z',insurans:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',lain:'M5 12h.01M12 12h.01M19 12h.01'};
-const Ic=({c,p,z})=>html`<span className=${'ic'+(z?' '+z:'')} style=${{background:c}}><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${IP[p]||p}/></svg></span>`;
+ kereta:'M3 17v-4l2.5-6h13l2.5 6v4zM3 13h18M7 15.5h.01M17 15.5h.01',motosikal:'M2 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 16l4-7h5l5 7M13 9l1-3h3',peribadi:'M2 6h20v12H2zM9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',kad:'M2 5h20v14H2zM2 10h20M6 15h4',bnpl:'M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0',utiliti:'M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0M12 19h.01M2 9.5a14.5 14.5 0 0 1 20 0',elektrik:'M13 2L4 14h7l-1 8 9-12h-7z',sewa:'M3 11l9-7 9 7v9H3zM10 20v-5h4v5',minyak:'M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M7 7h5M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3',nafkah:'M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z',servis:'M15 4a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l6.4-6.4A5 5 0 0 0 20 9l-3 3-3-1-1-3z',air:'M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z',ibubapa:'M4 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M14 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M2 20c.5-3.5 2.5-5.5 5-5.5s4.5 2 5 5.5M12 20c.5-3.5 2.5-5.5 5-5.5s4.5 2 5 5.5',anak:'M9 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M7 21v-3a5 5 0 0 1 10 0v3',pasangan:'M2.5 14a5 5 0 1 0 10 0a5 5 0 1 0-10 0M11.5 14a5 5 0 1 0 10 0a5 5 0 1 0-10 0M7.5 6l1.5-2.5h3L13.5 6',sedekah:'M12 9s-3-2.4-3-4.4a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1C15 6.6 12 9 12 9zM3 13h3l4 2h4a1.5 1.5 0 0 1 0 3H9M3 13v8M14 17l5-3a1.6 1.6 0 0 1 2 2.4L15 21H6',insurans:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',lain:'M5 12h.01M12 12h.01M19 12h.01'};
+const Ic=({c,p,z})=>html`<span className=${'ic'+(z?' '+z:'')} style=${{color:c,'--ic':c}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${IP[p]||p}/></svg></span>`;
 const JARC=['#34c759','#007aff','#ff9500','#af52de','#ff2d55','#30b0c7'];
 I.jar=html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4h10M8 4v3c-2 1-3 3-3 5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6c0-2-1-4-3-5V4M10 14h4"/></svg>`;
 function jarStats(st,today){const by={};for(const x of live(st.jtx||{})){by[x.jid]=r2((by[x.jid]||0)+Number(x.amt||0))}
@@ -383,8 +449,10 @@ function Mountain({pct}){
    </g>
   </svg>`;
 }
+const LOGO='<svg viewBox="0 0 120 120"><rect width="120" height="120" rx="30" fill="#0a84ff"/><circle cx="60" cy="60" r="33" fill="none" stroke="#5aa9ff" stroke-width="14"/><circle cx="60" cy="60" r="33" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 60 60)"/></svg>';
+const NAV3D={"dashboard": "<svg viewBox=\"-4 -4 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"gnvdashboard\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#78bbff\"/><stop offset=\"1\" stop-color=\"#0a84ff\"/><\/linearGradient><\/defs><ellipse cx=\"25\" cy=\"47\" rx=\"17\" ry=\"3\" fill=\"#000\" opacity=\".12\"/><g transform=\"translate(2.4000000000000004 3)\"><path d=\"M24 5.5 L43 21.5 a2.5 2.5 0 0 1 -1.6 4.4 H39 V40 a3 3 0 0 1 -3 3 H12 a3 3 0 0 1 -3 -3 V25.9 H6.6 A2.5 2.5 0 0 1 5 21.5 Z\" fill=\"#075fb8\"/><rect x=\"31\" y=\"8\" width=\"5\" height=\"10\" rx=\"1.5\" fill=\"#06498c\"/><\/g><g transform=\"translate(1.6 2)\"><path d=\"M24 5.5 L43 21.5 a2.5 2.5 0 0 1 -1.6 4.4 H39 V40 a3 3 0 0 1 -3 3 H12 a3 3 0 0 1 -3 -3 V25.9 H6.6 A2.5 2.5 0 0 1 5 21.5 Z\" fill=\"#075fb8\"/><rect x=\"31\" y=\"8\" width=\"5\" height=\"10\" rx=\"1.5\" fill=\"#06498c\"/><\/g><g transform=\"translate(0.8 1)\"><path d=\"M24 5.5 L43 21.5 a2.5 2.5 0 0 1 -1.6 4.4 H39 V40 a3 3 0 0 1 -3 3 H12 a3 3 0 0 1 -3 -3 V25.9 H6.6 A2.5 2.5 0 0 1 5 21.5 Z\" fill=\"#075fb8\"/><rect x=\"31\" y=\"8\" width=\"5\" height=\"10\" rx=\"1.5\" fill=\"#06498c\"/><\/g><path d=\"M24 5.5 L43 21.5 a2.5 2.5 0 0 1 -1.6 4.4 H39 V40 a3 3 0 0 1 -3 3 H12 a3 3 0 0 1 -3 -3 V25.9 H6.6 A2.5 2.5 0 0 1 5 21.5 Z\" fill=\"url(#gnvdashboard)\"/><rect x=\"31\" y=\"8\" width=\"5\" height=\"10\" rx=\"1.5\" fill=\"#075fb8\"/><path d=\"M19.5 43 V32 a4.5 4.5 0 0 1 9 0 V43 Z\" fill=\"#ffffff\"/><\/svg>", "komitmen": "<svg viewBox=\"-4 -4 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"gnvkomitmen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffc573\"/><stop offset=\"1\" stop-color=\"#ff9500\"/><\/linearGradient><\/defs><ellipse cx=\"25\" cy=\"47\" rx=\"17\" ry=\"3\" fill=\"#000\" opacity=\".12\"/><g transform=\"translate(2.4000000000000004 3)\"><path d=\"M13 5h22a4 4 0 0 1 4 4v34l-5-3-5 3-5-3-5 3-5-3-5 3V9a4 4 0 0 1 4-4z\" fill=\"#b86b00\"/><\/g><g transform=\"translate(1.6 2)\"><path d=\"M13 5h22a4 4 0 0 1 4 4v34l-5-3-5 3-5-3-5 3-5-3-5 3V9a4 4 0 0 1 4-4z\" fill=\"#b86b00\"/><\/g><g transform=\"translate(0.8 1)\"><path d=\"M13 5h22a4 4 0 0 1 4 4v34l-5-3-5 3-5-3-5 3-5-3-5 3V9a4 4 0 0 1 4-4z\" fill=\"#b86b00\"/><\/g><path d=\"M13 5h22a4 4 0 0 1 4 4v34l-5-3-5 3-5-3-5 3-5-3-5 3V9a4 4 0 0 1 4-4z\" fill=\"url(#gnvkomitmen)\"/><rect x=\"16\" y=\"13\" width=\"16\" height=\"3.5\" rx=\"1.75\" fill=\"#ffffff\"/><rect x=\"16\" y=\"20.5\" width=\"16\" height=\"3.5\" rx=\"1.75\" fill=\"#ffffff\"/><rect x=\"16\" y=\"28\" width=\"9\" height=\"3.5\" rx=\"1.75\" fill=\"#ffffff\"/><\/svg>", "kalendar": "<svg viewBox=\"-4 -4 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"gnvkalendar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff938d\"/><stop offset=\"1\" stop-color=\"#ff3b30\"/><\/linearGradient><\/defs><ellipse cx=\"25\" cy=\"47\" rx=\"17\" ry=\"3\" fill=\"#000\" opacity=\".12\"/><g transform=\"translate(2.4000000000000004 3)\"><rect x=\"6\" y=\"10\" width=\"36\" height=\"32\" rx=\"8\" fill=\"#b82a23\"/><path d=\"M6 18a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v2H6z\" fill=\"#8c201a\"/><\/g><g transform=\"translate(1.6 2)\"><rect x=\"6\" y=\"10\" width=\"36\" height=\"32\" rx=\"8\" fill=\"#b82a23\"/><path d=\"M6 18a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v2H6z\" fill=\"#8c201a\"/><\/g><g transform=\"translate(0.8 1)\"><rect x=\"6\" y=\"10\" width=\"36\" height=\"32\" rx=\"8\" fill=\"#b82a23\"/><path d=\"M6 18a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v2H6z\" fill=\"#8c201a\"/><\/g><rect x=\"6\" y=\"10\" width=\"36\" height=\"32\" rx=\"8\" fill=\"url(#gnvkalendar)\"/><path d=\"M6 18a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v2H6z\" fill=\"#b82a23\"/><rect x=\"14\" y=\"5\" width=\"5\" height=\"10\" rx=\"2.5\" fill=\"#ffffff\"/><rect x=\"29\" y=\"5\" width=\"5\" height=\"10\" rx=\"2.5\" fill=\"#ffffff\"/><path d=\"M16 30.5l5.5 5.5 10-10\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>", "tabung": "<svg viewBox=\"-4 -4 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"gnvtabung\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8fe0a4\"/><stop offset=\"1\" stop-color=\"#34c759\"/><\/linearGradient><\/defs><ellipse cx=\"25\" cy=\"47\" rx=\"17\" ry=\"3\" fill=\"#000\" opacity=\".12\"/><g transform=\"translate(2.4000000000000004 3)\"><path d=\"M17.5 4.5h13l-3.5 8h-6z\" fill=\"#258f40\"/><path d=\"M21 15h6c8.5 4 14.5 11 14.5 18.5 0 6-5 10-11 10h-13c-6 0-11-4-11-10C6.5 26 12.5 19 21 15z\" fill=\"#258f40\"/><rect x=\"16.5\" y=\"11.5\" width=\"15\" height=\"5\" rx=\"2.5\" fill=\"#1d6d31\"/><\/g><g transform=\"translate(1.6 2)\"><path d=\"M17.5 4.5h13l-3.5 8h-6z\" fill=\"#258f40\"/><path d=\"M21 15h6c8.5 4 14.5 11 14.5 18.5 0 6-5 10-11 10h-13c-6 0-11-4-11-10C6.5 26 12.5 19 21 15z\" fill=\"#258f40\"/><rect x=\"16.5\" y=\"11.5\" width=\"15\" height=\"5\" rx=\"2.5\" fill=\"#1d6d31\"/><\/g><g transform=\"translate(0.8 1)\"><path d=\"M17.5 4.5h13l-3.5 8h-6z\" fill=\"#258f40\"/><path d=\"M21 15h6c8.5 4 14.5 11 14.5 18.5 0 6-5 10-11 10h-13c-6 0-11-4-11-10C6.5 26 12.5 19 21 15z\" fill=\"#258f40\"/><rect x=\"16.5\" y=\"11.5\" width=\"15\" height=\"5\" rx=\"2.5\" fill=\"#1d6d31\"/><\/g><path d=\"M17.5 4.5h13l-3.5 8h-6z\" fill=\"url(#gnvtabung)\"/><path d=\"M21 15h6c8.5 4 14.5 11 14.5 18.5 0 6-5 10-11 10h-13c-6 0-11-4-11-10C6.5 26 12.5 19 21 15z\" fill=\"url(#gnvtabung)\"/><rect x=\"16.5\" y=\"11.5\" width=\"15\" height=\"5\" rx=\"2.5\" fill=\"#258f40\"/><text x=\"24\" y=\"36.5\" text-anchor=\"middle\" font-family=\"-apple-system,Inter,Arial,sans-serif\" font-size=\"10.5\" font-weight=\"800\" fill=\"#ffffff\">RM<\/text><\/svg>", "laporan": "<svg viewBox=\"-4 -4 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"gnvlaporan\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d3a0ed\"/><stop offset=\"1\" stop-color=\"#af52de\"/><\/linearGradient><\/defs><ellipse cx=\"25\" cy=\"47\" rx=\"17\" ry=\"3\" fill=\"#000\" opacity=\".12\"/><g transform=\"translate(2.4000000000000004 3)\"><rect x=\"7\" y=\"27\" width=\"9\" height=\"15\" rx=\"3.5\" fill=\"#7e3ba0\"/><rect x=\"19.5\" y=\"19\" width=\"9\" height=\"23\" rx=\"3.5\" fill=\"#7e3ba0\"/><rect x=\"32\" y=\"10\" width=\"9\" height=\"32\" rx=\"3.5\" fill=\"#7e3ba0\"/><path d=\"M12 6l1.6 3.4L17 11l-3.4 1.6L12 16l-1.6-3.4L7 11l3.4-1.6z\" fill=\"#c79600\"/><\/g><g transform=\"translate(1.6 2)\"><rect x=\"7\" y=\"27\" width=\"9\" height=\"15\" rx=\"3.5\" fill=\"#7e3ba0\"/><rect x=\"19.5\" y=\"19\" width=\"9\" height=\"23\" rx=\"3.5\" fill=\"#7e3ba0\"/><rect x=\"32\" y=\"10\" width=\"9\" height=\"32\" rx=\"3.5\" fill=\"#7e3ba0\"/><path d=\"M12 6l1.6 3.4L17 11l-3.4 1.6L12 16l-1.6-3.4L7 11l3.4-1.6z\" fill=\"#c79600\"/><\/g><g transform=\"translate(0.8 1)\"><rect x=\"7\" y=\"27\" width=\"9\" height=\"15\" rx=\"3.5\" fill=\"#7e3ba0\"/><rect x=\"19.5\" y=\"19\" width=\"9\" height=\"23\" rx=\"3.5\" fill=\"#7e3ba0\"/><rect x=\"32\" y=\"10\" width=\"9\" height=\"32\" rx=\"3.5\" fill=\"#7e3ba0\"/><path d=\"M12 6l1.6 3.4L17 11l-3.4 1.6L12 16l-1.6-3.4L7 11l3.4-1.6z\" fill=\"#c79600\"/><\/g><rect x=\"7\" y=\"27\" width=\"9\" height=\"15\" rx=\"3.5\" fill=\"url(#gnvlaporan)\"/><rect x=\"19.5\" y=\"19\" width=\"9\" height=\"23\" rx=\"3.5\" fill=\"url(#gnvlaporan)\"/><rect x=\"32\" y=\"10\" width=\"9\" height=\"32\" rx=\"3.5\" fill=\"url(#gnvlaporan)\"/><path d=\"M12 6l1.6 3.4L17 11l-3.4 1.6L12 16l-1.6-3.4L7 11l3.4-1.6z\" fill=\"#ffcc00\"/><\/svg>", "tetapan": "<svg viewBox=\"-4 -4 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"gnvtetapan\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff8ca2\"/><stop offset=\"1\" stop-color=\"#ff2d55\"/><\/linearGradient><\/defs><ellipse cx=\"25\" cy=\"47\" rx=\"17\" ry=\"3\" fill=\"#000\" opacity=\".12\"/><g transform=\"translate(2.4000000000000004 3)\"><path d=\"M40.8 21.3 L40.8 26.7 L36.6 27.0 L35.1 30.8 L37.8 34.0 L34.0 37.8 L30.8 35.1 L27.0 36.6 L26.7 40.8 L21.3 40.8 L21.0 36.6 L17.2 35.1 L14.0 37.8 L10.2 34.0 L12.9 30.8 L11.4 27.0 L7.2 26.7 L7.2 21.3 L11.4 21.0 L12.9 17.2 L10.2 14.0 L14.0 10.2 L17.2 12.9 L21.0 11.4 L21.3 7.2 L26.7 7.2 L27.0 11.4 L30.8 12.9 L34.0 10.2 L37.8 14.0 L35.1 17.2 L36.6 21.0Z\" fill=\"#b8203d\"/><\/g><g transform=\"translate(1.6 2)\"><path d=\"M40.8 21.3 L40.8 26.7 L36.6 27.0 L35.1 30.8 L37.8 34.0 L34.0 37.8 L30.8 35.1 L27.0 36.6 L26.7 40.8 L21.3 40.8 L21.0 36.6 L17.2 35.1 L14.0 37.8 L10.2 34.0 L12.9 30.8 L11.4 27.0 L7.2 26.7 L7.2 21.3 L11.4 21.0 L12.9 17.2 L10.2 14.0 L14.0 10.2 L17.2 12.9 L21.0 11.4 L21.3 7.2 L26.7 7.2 L27.0 11.4 L30.8 12.9 L34.0 10.2 L37.8 14.0 L35.1 17.2 L36.6 21.0Z\" fill=\"#b8203d\"/><\/g><g transform=\"translate(0.8 1)\"><path d=\"M40.8 21.3 L40.8 26.7 L36.6 27.0 L35.1 30.8 L37.8 34.0 L34.0 37.8 L30.8 35.1 L27.0 36.6 L26.7 40.8 L21.3 40.8 L21.0 36.6 L17.2 35.1 L14.0 37.8 L10.2 34.0 L12.9 30.8 L11.4 27.0 L7.2 26.7 L7.2 21.3 L11.4 21.0 L12.9 17.2 L10.2 14.0 L14.0 10.2 L17.2 12.9 L21.0 11.4 L21.3 7.2 L26.7 7.2 L27.0 11.4 L30.8 12.9 L34.0 10.2 L37.8 14.0 L35.1 17.2 L36.6 21.0Z\" fill=\"#b8203d\"/><\/g><path d=\"M40.8 21.3 L40.8 26.7 L36.6 27.0 L35.1 30.8 L37.8 34.0 L34.0 37.8 L30.8 35.1 L27.0 36.6 L26.7 40.8 L21.3 40.8 L21.0 36.6 L17.2 35.1 L14.0 37.8 L10.2 34.0 L12.9 30.8 L11.4 27.0 L7.2 26.7 L7.2 21.3 L11.4 21.0 L12.9 17.2 L10.2 14.0 L14.0 10.2 L17.2 12.9 L21.0 11.4 L21.3 7.2 L26.7 7.2 L27.0 11.4 L30.8 12.9 L34.0 10.2 L37.8 14.0 L35.1 17.2 L36.6 21.0Z\" fill=\"url(#gnvtetapan)\"/><circle cx=\"24\" cy=\"24\" r=\"6.5\" fill=\"#ffffff\"/><\/svg>"};
 const Pill=({s})=>html`<span className=${'pill s-'+s}>${STL[s]}</span>`;
-const Dot=({cat})=>html`<span className="dot" style=${{background:CATC[cat]||'#8e8e93'}} aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d=${IP[cat]||IP.lain}/></svg></span>`;
+const Dot=({cat})=>html`<span className="dot" style=${{color:CATC[cat]||'#8e8e93','--ic':CATC[cat]||'#8e8e93'}} aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d=${IP[cat]||IP.lain}/></svg></span>`;
 function MonthNav({cur,setCur}){
   const mv=d=>{const i=cur.y*12+cur.m+d;setCur(fromIdx(i))};
   return html`<div className="mnav"><button className="ib" aria-label="Bulan sebelum" onClick=${()=>mv(-1)}>${I.l}</button><strong>${MON[cur.m]} ${cur.y}</strong><button className="ib" aria-label="Bulan seterusnya" onClick=${()=>mv(1)}>${I.r}</button></div>`;
@@ -428,7 +496,7 @@ function Dashboard({st,today,ix,openPay,go,addNew,openJar,goK}){
   return html`<div className="wrap">
    <${LT} sub=${DAYS[t0.getDay()]+', '+t0.getDate()+' '+MON[t0.getMonth()]} title=${st.settings.name?'Hai, '+st.settings.name:'Ringkasan'} onAdd=${addNew} right=${html`<${Avatar} st=${st} onClick=${()=>go('tetapan')}/>`}/>
    ${cs.length===0?html`<div className="card empty"><p style=${{margin:'0 0 12px'}}>Belum ada komitmen. Tambah pinjaman, kad kredit atau bil pertama anda untuk mula menjejak.</p><button className="btn pri" onClick=${addNew}>Tambah komitmen</button></div>`:null}
-   ${needBk?html`<button className="card li" style=${{padding:'12px 16px',cursor:'pointer',marginBottom:12}} onClick=${()=>go('tetapan')}><span className="sq" style=${{background:'#ff9500'}}>${G.clock}</span><span className="lab" style=${{fontSize:15}}>${lbk?'Sudah lebih 30 hari sejak backup terakhir':'Data belum pernah dibackup'}</span><span style=${{color:'var(--teal)',fontSize:15,whiteSpace:'nowrap'}}>Backup ›</span></button>`:null}
+   ${needBk?html`<button className="card li" style=${{padding:'12px 16px',cursor:'pointer',marginBottom:12}} onClick=${()=>go('tetapan')}><span className="sq" style=${{color:'#ff9500',"--ic":'#ff9500'}}>${G.clock}</span><span className="lab" style=${{fontSize:15}}>${lbk?'Sudah lebih 30 hari sejak backup terakhir':'Data belum pernah dibackup'}</span><span style=${{color:'var(--teal)',fontSize:15,whiteSpace:'nowrap'}}>Backup ›</span></button>`:null}
    <div className="bento">
     <button className="tile h2 mtile" onClick=${()=>goK({f:'semua'})}>
      <div className="th"><${Ic} c="var(--grn)" p="check"/>Dibayar · ${CC.MS[t0.getMonth()]}</div>
@@ -449,7 +517,7 @@ function Dashboard({st,today,ix,openPay,go,addNew,openJar,goK}){
     ${cats.length?html`<div className="tile w2"><div className="top"><span className="th"><${Ic} c="#5856d6" p="pie"/>Mengikut kategori</span><span className="fig small">${RM(T.due).replace('.00','')}</span></div>
      <div className="segbar">${cats.map(([k,v])=>html`<i key=${k} style=${{width:(v/T.due*100)+'%',background:CATC[k]}}></i>`)}</div>
      <div className="legend2">${cats.map(([k,v])=>html`<button key=${k} className="lgbtn" onClick=${()=>goK({cat:k})}><span><${Ic} c=${CATC[k]} p=${k} z="s"/><span style=${{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',display:'block'}}>${CATL[k]}</span></span><b className="fig" style=${{fontWeight:500}}>${RM(v).replace('.00','')} ›</b></button>`)}</div></div>`:null}
-    <button className="tile w2" onClick=${()=>go('tabung')}>
+    <button className="tile w2 tabt" onClick=${()=>go('tabung')}>
      <div className="top"><span className="th"><${Ic} c="#ff9500" p="jar"/>Tabung</span><span className="small mute">${jars.length+' tabung ›'}</span></div>
      ${jars.length?html`<div><div className="tv">${RM(jt)}</div>${topJar&&topJar.t?html`<div style=${{marginTop:8}}><div className="top small"><span style=${{fontWeight:600}}>${topJar.name}</span><span className="mute">${topJar.pct}%</span></div><div className="track" style=${{marginTop:5,height:8}}><i style=${{width:topJar.pct+'%',background:topJar.color||'#34c759'}}></i></div></div>`:null}</div>`:html`<div style=${{fontSize:15,marginTop:8}} className="mute">Mula simpan untuk matlamat anda, contohnya dana kecemasan atau percutian.</div>`}
     </button>
@@ -874,7 +942,8 @@ function App({user,logout,onPrefs,lang}){
   const delJar=j=>setConf({title:'Padam tabung "'+j.name+'"?',msg:'Tabung dan semua rekod simpanannya akan dipadam.',label:'Padam',danger:true,ok:()=>{update(s=>{const now=Date.now();s.jars[j.id]={...s.jars[j.id],del:true,u:now};for(const x of Object.values(s.jtx))if(x.jid===j.id&&!x.del)s.jtx[x.id]={...x,del:true,u:now}});setJar(null);toast('Tabung dipadam')}});
   const jarObj=jar&&jar!=='new'?jarStats(st,today).find(j=>j.id===jar):null;
   const payRow=pay?(()=>{const {y,m}=fromIdx(mIdx(pay.per));return monthRows(st,y,m,today,ix).find(r=>r.key===pay.key)})():null;
-  const tabs=[['dashboard','Dashboard',I.home],['komitmen','Komitmen',I.list],['kalendar','Kalendar',I.cal],['tabung','Tabung',I.jar],['laporan','Laporan',I.chart],['tetapan','Tetapan',I.gear]];
+  const NC={dashboard:'#0a84ff',komitmen:'#ff9500',kalendar:'#ff3b30',tabung:'#34c759',laporan:'#af52de',tetapan:'#ff2d55'};
+  const tabs=[['dashboard','Dashboard'],['komitmen','Komitmen'],['kalendar','Kalendar'],['tabung','Tabung'],['laporan','Laporan'],['tetapan','Tetapan']].map(([k,l])=>[k,l,html`<span className="ni" dangerouslySetInnerHTML=${{__html:NAV3D[k]}}></span>`]);
   const P={st,today,ix,cur,setCur,openPay:r=>setPay({key:r.key,per:r.per})};
   const goTab=k=>{setKf(null);setTab(k)};
   const goK=o=>{const t=parse(todayStr());setCur(o&&o.per?fromIdx(mIdx(o.per)):{y:t.getFullYear(),m:t.getMonth()});setKf(o||null);setTab('komitmen')};
@@ -886,7 +955,7 @@ function App({user,logout,onPrefs,lang}){
   useEffect(()=>{prevTab.current=tab},[tab]);
   return html`<div className="app" onTouchStart=${onTS} onTouchEnd=${onTE}>
    <div key=${tab} className=${'view'+dir}>${tab==='dashboard'?html`<${Dashboard} ...${P} go=${goTab} goK=${goK} addNew=${()=>setEdit({})}/>`:tab==='tabung'?html`<${Tabung} st=${st} today=${today} openJar=${id=>setJar(id)} addJar=${()=>setJar('new')}/>`:tab==='komitmen'?html`<${Komitmen} ...${P} kf=${kf} addNew=${()=>setEdit({})} openEdit=${c=>setEdit(c)} genNext=${genNext}/>`:tab==='kalendar'?html`<${Kalendar} ...${P}/>`:tab==='laporan'?html`<${Laporan} ...${P}/>`:html`<${Tetapan} st=${st} update=${update} sync=${sync} toast=${toast} ask=${setConf} setText=${setText} email=${user.email} logout=${logout} lang=${lang} retry=${()=>schedulePush(()=>stRef.current,setSync,0)}/>`}</div>
-   <nav className="nav"><div>${tabs.map(([k,l,ic])=>html`<button key=${k} className=${tab===k?'on':''} aria-current=${tab===k?'page':null} onClick=${()=>goTab(k)}>${ic}<span>${l}</span></button>`)}</div></nav>
+   <nav className="nav"><span className="nbrand"><span className="ni" dangerouslySetInnerHTML=${{__html:LOGO}}></span>CipCommit</span><div>${tabs.map(([k,l,ic])=>html`<button key=${k} className=${tab===k?'on':''} style=${{'--tc':NC[k]}} aria-label=${l} title=${l} aria-current=${tab===k?'page':null} onClick=${()=>goTab(k)}>${ic}<span className="nl">${l}</span></button>`)}</div></nav>
    ${edit?html`<${CommitForm} c=${edit.id?edit:null} st=${st} today=${today} onSave=${saveCommit} onDelete=${delCommit} onClose=${()=>setEdit(null)} Sheet=${Sheet}/>`:null}
    ${payRow?html`<${PaySheet} key=${payRow.key+payRow.tx.length} r=${payRow} today=${today} onPay=${doPay} onDelTx=${delTx} onClose=${()=>setPay(null)} Sheet=${Sheet}/>`:null}
    ${text?html`<${Sheet} title=${text.name} onClose=${()=>setText(null)}><p className="small mute" style=${{marginTop:0}}>Muat turun tidak tersedia di sini. Salin kandungan di bawah dan simpan sebagai fail ${text.name}.</p><textarea readOnly value=${text.data} style=${{width:'100%',minHeight:220,borderRadius:13,border:'1px solid var(--line)',padding:10,fontSize:13,background:'var(--card)'}}></textarea><button className="btn pri full" style=${{marginTop:10}} onClick=${async()=>{try{await navigator.clipboard.writeText(text.data);toast('Disalin')}catch(e){toast('Tidak dapat menyalin — pilih teks dan salin manual')}}}>Salin</button><//>`:null}
@@ -910,7 +979,7 @@ const EN={
 'Senarai bulan hadapan ialah unjuran. Ia disimpan secara automatik apabila bulan bermula, atau apabila anda merekod bayaran awal.':'Future months are projections. They are saved automatically when the month starts, or when you record an early payment.',
 'Belum ada komitmen. Tekan + untuk menambah.':'No commitments yet. Tap + to add one.','· Tidak aktif':'· Inactive','Tiada bayaran dijadualkan':'No payment scheduled','Dijeda':'Paused','Selesai dibayar':'Fully paid',
 'Bulanan':'Monthly','Mingguan':'Weekly','Tahunan':'Yearly','Setiap N bulan':'Every N months',
-'Kereta':'Car','Motosikal':'Motorcycle','Pinjaman Peribadi':'Personal loan','Kad Kredit':'Credit card','BNPL':'BNPL','Utiliti':'Utilities','Insurans':'Insurance','Lain-lain':'Other',
+'Kereta':'Car','Motosikal':'Motorcycle','Pinjaman Peribadi':'Personal loan','Kad Kredit':'Credit card','BNPL':'BNPL','Utiliti':'Utilities','Insurans':'Insurance','Lain-lain':'Other','Minyak':'Fuel','Servis':'Services','Sewa':'Rental','Elektrik':'Electricity','Air':'Water','Ibu bapa':'Parents','Pasangan':'Spouse','Anak':'Child','Nafkah':'Nafkah','Sedekah':'Charity',
 'Perbankan Dalam Talian':'Online banking','DuitNow':'DuitNow','Tunai':'Cash','Auto Debit':'Auto debit',
 'Belum':'Unpaid','Minggu':'Week','Minggu ini:':'This week:','· belum dibayar':'· unpaid','Belum dibayar':'Unpaid','Tiada bayaran pada tarikh ini.':'No payments on this date.',
 'Isn':'Mon','Sel':'Tue','Rab':'Wed','Kha':'Thu','Jum':'Fri','Sab':'Sat','Ahd':'Sun',

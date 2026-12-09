@@ -30,6 +30,39 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .fig{font-family:var(--fig);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .mute{color:var(--mute)}.small{font-size:13px}.nowrap{white-space:nowrap}
+
+/* kenderaan */
+.vback{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--teal);font-weight:600;font-size:16px;min-height:40px;padding:0;cursor:pointer;margin-top:4px}
+.vhero{border-radius:28px;padding:16px;margin-bottom:12px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(140deg,#2f80ff 0%,#5a5cf0 60%,#8a4dff 100%);box-shadow:0 16px 34px rgba(70,80,240,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.vhero.moto{background:linear-gradient(140deg,#ff7a3d 0%,#ff2d55 60%,#b44dff 100%);box-shadow:0 16px 34px rgba(255,60,90,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.vhero .vb1,.vhero .vb2{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.vhero .vb1{right:-30px;top:-40px;width:170px;height:170px}.vhero .vb2{right:30px;bottom:-60px;width:120px;height:120px;background:rgba(255,255,255,.08)}
+.vname{display:flex;align-items:center;gap:6px;background:none;border:0;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:4px 0;cursor:pointer;min-height:36px}
+.vplate{font-size:12px;font-weight:800;letter-spacing:.06em;background:#111;color:#fff;padding:4px 9px;border-radius:6px;border:1.5px solid rgba(255,255,255,.5);white-space:nowrap}
+.vodo{display:block;background:none;border:0;color:#fff;text-align:left;padding:0;margin-top:6px;cursor:pointer;position:relative;font:inherit}
+.vkm{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}.vkm small{font-size:15px;font-weight:600;opacity:.85}
+.vpic{position:absolute;right:16px;top:60px;pointer-events:none}
+.vbtns{display:flex;gap:8px;margin-top:12px;position:relative}.vbtns button{flex:1;min-height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.2);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.vbtns button.w{background:#fff;color:#4a55f0;border-color:#fff}.vhero.moto .vbtns button.w{color:#ff2d55}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.tile.vtile{position:relative;border-radius:24px;padding:14px 12px 12px}
+.vpill{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;white-space:nowrap}.vitem .vpill{position:static;display:inline-block}
+.vring{position:relative;flex:none}.vtrk{stroke:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.12))}
+.vcore{position:absolute;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,light-dark(#fff,rgba(255,255,255,.14)),color-mix(in srgb,var(--c1) 18%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 8px color-mix(in srgb,var(--c2) 22%,transparent)}
+.vlab{font-size:13px;font-weight:600;color:var(--mute);margin-top:10px}
+.vval{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsub{font-size:11px;color:var(--mute)}
+.tile.vtyre{display:flex;align-items:center;gap:12px;border-radius:22px}
+.vchip{display:inline-flex;align-items:center;gap:6px}.vdot{width:7px;height:7px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 3px #ff3b3033}
+.vtypes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.vtype{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border-radius:99px;border:1px solid var(--gline);background:var(--glass2);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.vtype.on{background:var(--teal);border-color:transparent;color:#fff}
+.vtog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-bottom:14px;cursor:pointer;position:relative}
+.vtog input{position:absolute;opacity:0;width:1px;height:1px}.vtog i{width:51px;height:31px;border-radius:99px;background:light-dark(#e3e3e8,#3a3a3c);position:relative;transition:background .2s;flex:none}
+.vtog i:after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.vtog input:checked+i{background:#34c759}.vtog input:checked+i:after{transform:translateX(20px)}.vtog input:focus-visible+i{outline:2px solid var(--teal);outline-offset:2px}
+.vkv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:.5px solid var(--line);font-size:15px}.vkv:first-of-type{border-top:0}.vkv span{color:var(--mute)}.vkv b{text-align:right;font-weight:600}
+@media(min-width:900px){.vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -419,7 +452,7 @@ function countdown(st,c,today){
 function perLabel(p,short){const a=p.split('-').map(Number);return (short?MS:MON)[a[1]-1]+' '+a[0]}
 function csvCell(v){v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function csv(rows){return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
-function emptyState(){return {app:'CipCommit',v:1,settings:{id:'settings',name:'',income:'',u:0},commitments:{},dues:{},txns:{},jars:{},jtx:{}}}
+function emptyState(){return {app:'CipCommit',v:1,settings:{id:'settings',name:'',income:'',u:0},commitments:{},dues:{},txns:{},jars:{},jtx:{},veh:{},vrec:{}}}
 function validBackup(o){return o&&o.app==='CipCommit'&&typeof o.commitments==='object'&&typeof o.dues==='object'&&typeof o.txns==='object'}
 return {CATS,CATL,CATC,FREQ,FREQL,METH,MON,MS,STL,pad,ymd,parse,validDate,dmy,per,perOf,dim,mIdx,fromIdx,r2,RM,uid,money,live,occ,txIndex,sum,status,genDues,monthRows,totals,paidForCommit,balanceOf,nextDue,countdown,perLabel,csv,emptyState,validBackup};
 })();
@@ -589,6 +622,7 @@ function Dashboard({st,today,ix,openPay,go,addNew,openJar,goK,dismissTip,resetTi
      <div className="top"><span className="th"><${Ic} c="#ff9500" p="jar"/>Tabung</span><span className="small mute">${jars.length+' tabung ›'}</span></div>
      ${jars.length?html`<div><div className="tv">${RM(jt)}</div>${topJar&&topJar.t?html`<div style=${{marginTop:8}}><div className="top small"><span style=${{fontWeight:600}}>${topJar.name}</span><span className="mute">${topJar.pct}%</span></div><div className="track" style=${{marginTop:5,height:8}}><i style=${{width:topJar.pct+'%',background:topJar.color||'#34c759'}}></i></div></div>`:null}</div>`:html`<div style=${{fontSize:15,marginTop:8}} className="mute">Mula simpan untuk matlamat anda, contohnya dana kecemasan atau percutian.</div>`}
     </button>
+    ${window.CCVeh?html`<${window.CCVeh.VehTile} st=${st} today=${today} go=${go}/>`:null}
     ${cs.length?(()=>{const H=health;return html`<div className="tile w2 dkt">
      <div className="top"><span className="th"><${Ic} c=${H.col} p="pulse"/>Kesihatan kewangan</span><span className="tag" style=${{background:H.col,color:'#fff'}}>${H.lab}</span></div>
      <div style=${{display:'flex',alignItems:'baseline',gap:6,marginTop:6}}><span style=${{fontSize:34,fontWeight:700,letterSpacing:'-.02em',lineHeight:1,color:H.col}}>${H.score}</span><span style=${{fontSize:15,color:'#a1a1a6'}}>/100</span></div>
@@ -704,6 +738,7 @@ function Laporan({st,today,ix,cur,setCur}){
   const pd=T.due>0?Math.round(T.paid/T.due*100):0;
   return html`<div className="wrap"><${LT} title="Laporan"/>
    <${MonthNav} cur=${cur} setCur=${setCur}/>
+   ${window.CCVeh?html`<${window.CCVeh.VehCost} st=${st} cur=${cur}/>`:null}
    <div className="card"><h2>Ringkasan ${MON[cur.m]} ${cur.y}</h2>
     <div className="grid2"><div><div className="small mute">Jumlah komitmen</div><div className="fig" style=${{fontSize:22}}>${RM(T.due)}</div></div><div><div className="small mute">Bilangan bayaran</div><div className="fig" style=${{fontSize:22}}>${T.n}</div></div></div>
     <div style=${{display:'flex',height:16,borderRadius:9,overflow:'hidden',margin:'14px 0 8px',background:'color-mix(in srgb,var(--mute) 14%,transparent)'}}><i style=${{width:pd+'%',background:'var(--teal)'}}></i><i style=${{width:(100-pd)+'%',background:'color-mix(in srgb,var(--red) 55%,transparent)',display:T.unpaid>0?'block':'none'}}></i></div>
@@ -867,6 +902,204 @@ function JarSheet({j,st,today,onMove,onDelX,onEdit,onDelete,onClose,Sheet}){
 }
 window.CCForms={CommitForm,PaySheet,JarForm,JarSheet};
 }
+{
+/* ---------- Kenderaan (pengingat servis, roadtax, insurans) ---------- */
+const {useState}=React;const html=htm.bind(React.createElement);
+const {ymd,parse,validDate,dmy,RM,uid,money,live}=CC;
+const L=(m,e)=>document.documentElement.lang==='en'?e:m;
+const VK=['servis','minyak','roadtax','insurans','tayar'];
+const RT=['servis','minyak','tayar','bateri','roadtax','insurans','pembaikan','lain'];
+const VKL=k=>({servis:L('Servis','Service'),minyak:L('Minyak hitam','Engine oil'),roadtax:L('Roadtax','Road tax'),insurans:L('Insurans','Insurance'),tayar:L('Tayar','Tyres'),bateri:L('Bateri','Battery'),pembaikan:L('Pembaikan','Repair'),lain:L('Lain-lain','Other')})[k]||k;
+const VIP={servis:'M15 4a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l6.4-6.4A5 5 0 0 0 20 9l-3 3-3-1-1-3z',minyak:'M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z',roadtax:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h4',insurans:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',tayar:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 3v5M12 16v5M3 12h5M16 12h5',bateri:'M3 8h16v10H3zM19 11h2v4h-2M7 13h4M9 11v4',pembaikan:'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',lain:'M5 12h.01M12 12h.01M19 12h.01',car:'M3 17v-4l2.5-6h13l2.5 6v4zM3 13h18M7 15.5h.01M17 15.5h.01',moto:'M2 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 16l4-7h5l5 7M13 9l1-3h3',edit:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',back:'M15 5l-7 7 7 7'};
+const DEF={car:{servis:{km:10000,mo:6},minyak:{km:5000,mo:6},tayar:{km:40000,mo:48}},moto:{servis:{km:4000,mo:4},minyak:{km:3000,mo:4},tayar:{km:20000,mo:36}}};
+const LV={ok:['#5ee08a','#22b45a'],hampir:['#ffc84a','#ff8a00'],segera:['#ff8a7a','#ff2d2d'],lewat:['#ff8a7a','#ff2d2d'],none:['#d1d1d6','#8e8e93']};
+const LVL=l=>({ok:L('Selamat','Good'),hampir:L('Hampir','Soon'),segera:L('Segera','Urgent'),lewat:L('Lewat','Overdue'),none:L('Tiada data','No data')})[l];
+const SEV={lewat:4,segera:3,hampir:2,ok:1,none:0};
+const km=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+const days=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const addMo=(d,m)=>{const x=parse(d),y=new Date(x.getFullYear(),x.getMonth()+m,x.getDate());if(y.getDate()!==x.getDate())y.setDate(0);return ymd(y)};
+const addYr=d=>addMo(d,12);
+const vint=(v,k)=>{const d=DEF[v.type==='moto'?'moto':'car'][k],s=(v.int||{})[k]||{};return {km:s.km!=null?s.km:d.km,mo:s.mo!=null?s.mo:d.mo}};
+const recsOf=(st,vid,k)=>live(st.vrec||{}).filter(r=>r.vid===vid&&(!k||r.type===k)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(Number(b.odo)||0)-(Number(a.odo)||0));
+function vstat(st,v,k,today){
+  if(k==='roadtax'||k==='insurans'){const exp=(v.exp||{})[k];if(!exp||!validDate(exp))return {k,lvl:'none',pct:0,val:'—',sub:L('Tetapkan tarikh tamat','Set expiry date')};
+    const d=days(today,exp),pct=Math.min(1,Math.max(0,1-d/365)),lvl=d<0?'lewat':d<=30?'segera':d<=60?'hampir':'ok';
+    return {k,lvl,pct:d<0?1:pct,exp,dl:d,val:d<0?L('Tamat','Expired'):d===0?L('Hari ini','Today'):d+L(' hari',' days'),sub:(d<0?L('tamat ','expired '):L('tamat ','expires '))+dmy(exp)}}
+  const I=vint(v,k),r=recsOf(st,v.id,k)[0];
+  if(!r)return {k,lvl:'none',pct:0,I,val:'—',sub:L('Tambah rekod pertama','Add first record')};
+  const odo=Number(v.odo)||0,hasO=r.odo!==''&&r.odo!=null&&I.km>0;
+  const dueKm=hasO?Number(r.odo)+Number(I.km):null,kl=hasO?dueKm-odo:null;
+  const dueDate=I.mo>0?addMo(r.date,Number(I.mo)):null,dl=dueDate?days(today,dueDate):null;
+  const fk=kl!=null?1-kl/I.km:-1,fd=dl!=null?1-dl/(I.mo*30.44):-1,pct=Math.min(1,Math.max(0,fk,fd));
+  const lvl=(kl!=null&&kl<0)||(dl!=null&&dl<0)?'lewat':pct>=.9||(dl!=null&&dl<=14)?'segera':pct>=.7||(dl!=null&&dl<=45)?'hampir':'ok';
+  let val,sub;
+  if(kl!=null&&fk>=fd){val=kl<0?L('Lewat ','Over ')+km(-kl)+' km':km(kl)+' km';sub=dueDate?L('atau ','or ')+dmy(dueDate):L('pada ','at ')+km(dueKm)+' km'}
+  else if(dl!=null){val=dl<0?L('Lewat ','Over ')+(-dl)+L(' hari',' days'):dl+L(' hari',' days');sub=dueKm!=null?L('atau ','or ')+km(dueKm)+' km':L('pada ','on ')+dmy(dueDate)}
+  else{val='—';sub=L('Tiada jadual','No schedule')}
+  return {k,lvl:pct===0&&lvl==='ok'?'ok':lvl,pct:lvl==='lewat'?1:pct,I,last:r,dueKm,dueDate,kl,dl,val,sub};
+}
+function vehAlerts(st,today){const out=[];for(const v of live(st.veh||{}))for(const k of VK){const s=vstat(st,v,k,today);if(SEV[s.lvl]>=2)out.push({v,s})}
+  return out.sort((a,b)=>SEV[b.s.lvl]-SEV[a.s.lvl]||b.s.pct-a.s.pct)}
+const Svg=({p,c,z=20,w=2.3})=>html`<svg width=${z} height=${z} viewBox="0 0 24 24" fill="none" stroke=${c||'currentColor'} strokeWidth=${w} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${VIP[p]||p}/></svg>`;
+function Ring({s,size=74,id}){const [c1,c2]=LV[s.lvl],h=size/2,r=h-6,C=2*Math.PI*r,d=s.lvl==='none'?0:C*Math.max(.04,s.pct);
+  return html`<div className="vring" style=${{width:size,height:size}}><svg width=${size} height=${size} viewBox=${'0 0 '+size+' '+size} aria-hidden="true"><defs><linearGradient id=${id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor=${c1}/><stop offset="1" stopColor=${c2}/></linearGradient></defs><circle cx=${h} cy=${h} r=${r} fill="none" className="vtrk" strokeWidth="8"/>${d>0?html`<circle cx=${h} cy=${h} r=${r} fill="none" stroke=${'url(#'+id+')'} strokeWidth="8" strokeLinecap="round" strokeDasharray=${d.toFixed(1)+' '+C.toFixed(1)} transform=${'rotate(-90 '+h+' '+h+')'}/>`:null}</svg><div className="vcore" style=${{inset:size*.19,'--c1':c1,'--c2':c2}}>${Svg({p:s.k,c:c2,z:Math.round(size*.28)})}</div></div>`}
+let SheetRef=null;function PS(props){return ReactDOM.createPortal(html`<${SheetRef} ...${props}/>`,document.body)}
+const Pill=({l})=>html`<span className="vpill" style=${{background:LV[l][1]+'22',color:LV[l][1]}}>${LVL(l)}</span>`;
+
+/* dashboard tile */
+function VehTile({st,today,go}){const vs=live(st.veh||{}),al=vehAlerts(st,today),a=al[0];
+  return html`<button className="tile w2 veht" onClick=${()=>go('kenderaan')}>
+   <div className="top"><span className="th"><span className="ic" style=${{color:'#5a5cf0','--ic':'#5a5cf0'}}>${Svg({p:'car'})}</span>${L('Kenderaan','Vehicles')}</span><span className="small mute">${vs.length?vs.length+L(' kenderaan ›',' vehicles ›'):'›'}</span></div>
+   ${!vs.length?html`<div style=${{fontSize:15,marginTop:8}} className="mute">${L('Tambah kereta atau motosikal untuk pengingat servis, minyak hitam, tayar, roadtax dan insurans.','Add a car or motorcycle for service, oil, tyre, road tax and insurance reminders.')}</div>`
+   :a?html`<div style=${{display:'flex',alignItems:'center',gap:12,marginTop:10}}><${Ring} s=${a.s} size=${48} id="vg-dash"/><div className="grow"><div style=${{fontWeight:700}}>${VKL(a.s.k)} · ${a.v.name}</div><div className="small mute">${a.s.sub}${al.length>1?L(' · +'+(al.length-1)+' lagi',' · +'+(al.length-1)+' more'):''}</div></div><div style=${{fontSize:19,fontWeight:800,color:LV[a.s.lvl][1],whiteSpace:'nowrap'}}>${a.s.val}</div></div>`
+   :html`<div style=${{display:'flex',alignItems:'center',gap:8,marginTop:10,fontWeight:600,color:'var(--grn)'}}>${Svg({p:'M5 12.5l4.5 4.5L19 7.5',z:18})}${L('Semua kenderaan dalam keadaan baik','All vehicles are in good shape')}</div>`}
+  </button>`}
+
+/* forms */
+function VehForm({v,onSave,onDelete,onCancel}){
+  const [f,setF]=useState({type:v?v.type||'car':'car',name:v?v.name:'',plate:v?v.plate||'':'',odo:v&&v.odo!=null?String(v.odo):'',roadtax:v&&v.exp?v.exp.roadtax||'':'',insurans:v&&v.exp?v.exp.insurans||'':''});
+  const [err,setErr]=useState({});const set=k=>e=>setF({...f,[k]:e.target.value});
+  const save=e=>{e.preventDefault();const E={};const name=f.name.trim();if(!name)E.name=L('Masukkan nama kenderaan.','Enter a vehicle name.');
+    const o=f.odo.trim()===''?0:Number(f.odo.replace(/[,\s]/g,''));if(!(o>=0)||!isFinite(o))E.odo=L('Masukkan bacaan km yang sah.','Enter a valid km reading.');
+    for(const k of ['roadtax','insurans'])if(f[k]&&!validDate(f[k]))E[k]=L('Tarikh tidak sah.','Invalid date.');
+    setErr(E);if(Object.keys(E).length)return;
+    onSave({type:f.type,name:name.slice(0,40),plate:f.plate.trim().toUpperCase().slice(0,14),odo:Math.round(o),exp:{...((v&&v.exp)||{}),roadtax:f.roadtax||'',insurans:f.insurans||''}})};
+  return html`<form onSubmit=${save} noValidate>
+   <div className="seg" role="tablist"><button type="button" className=${f.type==='car'?'on':''} onClick=${()=>setF({...f,type:'car'})}>${L('Kereta','Car')}</button><button type="button" className=${f.type==='moto'?'on':''} onClick=${()=>setF({...f,type:'moto'})}>${L('Motosikal','Motorcycle')}</button></div>
+   <div className="two"><label className="f"><span>${L('Nama','Name')}</span><input value=${f.name} onChange=${set('name')} placeholder=${f.type==='moto'?'cth. Honda EX5':'cth. Perodua Myvi'} maxLength="40"/>${err.name&&html`<em>${err.name}</em>`}</label>
+    <label className="f"><span>${L('No. plat','Plate no.')}</span><input value=${f.plate} onChange=${set('plate')} placeholder="cth. QAA 1234" maxLength="14" autoCapitalize="characters"/></label></div>
+   <label className="f"><span>${L('Odometer semasa (km)','Current odometer (km)')}</span><input inputMode="numeric" value=${f.odo} onChange=${set('odo')} placeholder="0"/>${err.odo&&html`<em>${err.odo}</em>`}</label>
+   <div className="two"><label className="f"><span>${L('Roadtax tamat','Road tax expiry')}</span><input type="date" value=${f.roadtax} onChange=${set('roadtax')}/>${err.roadtax&&html`<em>${err.roadtax}</em>`}</label>
+    <label className="f"><span>${L('Insurans tamat','Insurance expiry')}</span><input type="date" value=${f.insurans} onChange=${set('insurans')}/>${err.insurans&&html`<em>${err.insurans}</em>`}</label></div>
+   <button className="btn pri full" type="submit">${v?L('Simpan perubahan','Save changes'):L('Tambah kenderaan','Add vehicle')}</button>
+   ${onCancel?html`<button type="button" className="btn full" style=${{marginTop:8}} onClick=${onCancel}>${L('Batal','Cancel')}</button>`:null}
+   ${v&&onDelete?html`<button type="button" className="btn dan full" style=${{marginTop:8}} onClick=${()=>onDelete(v)}>${L('Padam kenderaan','Delete vehicle')}</button>`:null}
+  </form>`}
+
+function RecForm({v,r,type,today,onSave,onDelete}){
+  const t0=r?r.type:type||'servis';
+  const [f,setF]=useState({type:t0,date:r?r.date:today,odo:r?(r.odo!=null?String(r.odo):''):(v.odo?String(v.odo):''),cost:r&&r.cost?String(r.cost):'',shop:r?r.shop||'':'',note:r?r.note||'':'',exp:r?r.exp||'':((t0==='roadtax'||t0==='insurans')?addYr(today):''),lap:r?r.lap!==false:true});
+  const [err,setErr]=useState({});const set=k=>e=>setF({...f,[k]:e.target.value});
+  const isExp=f.type==='roadtax'||f.type==='insurans';
+  const pick=t=>setF({...f,type:t,exp:(t==='roadtax'||t==='insurans')?(f.exp||addYr(f.date||today)):f.exp});
+  const save=e=>{e.preventDefault();const E={};
+    if(!validDate(f.date))E.date=L('Pilih tarikh.','Pick a date.');
+    let o='';if(f.odo.trim()!==''){o=Number(f.odo.replace(/[,\s]/g,''));if(!(o>=0)||!isFinite(o))E.odo=L('Bacaan km tidak sah.','Invalid km reading.');else o=Math.round(o)}
+    let c='';if(f.cost.trim()!==''){c=money(f.cost);if(c==null)E.cost=L('Jumlah tidak sah.','Invalid amount.')}
+    if(isExp&&f.exp&&!validDate(f.exp))E.exp=L('Tarikh tidak sah.','Invalid date.');
+    setErr(E);if(Object.keys(E).length)return;
+    onSave({type:f.type,date:f.date,odo:o,cost:c,shop:f.shop.trim().slice(0,60),note:f.note.trim().slice(0,200),exp:isExp?f.exp:'',lap:f.lap})};
+  return html`<form onSubmit=${save} noValidate>
+   <div className="f"><span>${L('Jenis','Type')}</span><div className="vtypes">${RT.map(t=>html`<button type="button" key=${t} className=${'vtype'+(f.type===t?' on':'')} onClick=${()=>pick(t)}>${Svg({p:t,z:16})}${VKL(t)}</button>`)}</div></div>
+   <div className="two"><label className="f"><span>${L('Tarikh','Date')}</span><input type="date" value=${f.date} onChange=${set('date')}/>${err.date&&html`<em>${err.date}</em>`}</label>
+    <label className="f"><span>Odometer (km)</span><input inputMode="numeric" value=${f.odo} onChange=${set('odo')} placeholder=${L('pilihan','optional')}/>${err.odo&&html`<em>${err.odo}</em>`}</label></div>
+   ${isExp?html`<label className="f"><span>${L('Tarikh tamat baharu','New expiry date')}</span><input type="date" value=${f.exp} onChange=${set('exp')}/>${err.exp&&html`<em>${err.exp}</em>`}</label>`:null}
+   <div className="two"><label className="f"><span>${L('Kos (RM)','Cost (RM)')}</span><input inputMode="decimal" value=${f.cost} onChange=${set('cost')} placeholder="0.00"/>${err.cost&&html`<em>${err.cost}</em>`}</label>
+    <label className="f"><span>${isExp?L('Syarikat / kaunter','Provider'):L('Bengkel / kedai','Workshop')}</span><input value=${f.shop} onChange=${set('shop')} maxLength="60" placeholder=${L('pilihan','optional')}/></label></div>
+   <label className="f"><span>${L('Nota (pilihan)','Note (optional)')}</span><input value=${f.note} onChange=${set('note')} maxLength="200" placeholder=${L('cth. tukar penapis minyak','e.g. changed oil filter')}/></label>
+   <label className="vtog"><span>${L('Masukkan kos ke Laporan','Include cost in Reports')}</span><input type="checkbox" checked=${f.lap} onChange=${e=>setF({...f,lap:e.target.checked})}/><i></i></label>
+   <button className="btn pri full" type="submit">${r?L('Simpan perubahan','Save changes'):L('Simpan rekod','Save record')}</button>
+   ${r&&onDelete?html`<button type="button" className="btn dan full" style=${{marginTop:8}} onClick=${()=>onDelete(r)}>${L('Padam rekod','Delete record')}</button>`:null}
+  </form>`}
+
+function RecRow({r,onOpen}){return html`<button className="row" onClick=${()=>onOpen(r)}><span className="ic s" style=${{color:'#5a5cf0','--ic':'#5a5cf0'}}>${Svg({p:r.type,z:16})}</span><div className="grow"><div className="name">${VKL(r.type)}${r.shop?html`<span className="mute" style=${{fontWeight:400}}>${' · '+r.shop}</span>`:null}</div><div className="small mute">${dmy(r.date)}${r.odo!==''&&r.odo!=null?' · '+km(r.odo)+' km':''}${r.exp?L(' · tamat ',' · expires ')+dmy(r.exp):''}${r.note?' · '+r.note:''}</div></div>${r.cost?html`<span className="fig small">${RM(r.cost)}</span>`:null}<span className="mute">›</span></button>`}
+
+function ItemSheet({st,v,k,today,Sheet,onClose,onRec,onEditRec,onSetInt,onSetExp}){
+  const s=vstat(st,v,k,today),rs=recsOf(st,v.id,k),isExp=k==='roadtax'||k==='insurans',I=vint(v,k);
+  const [ik,setIk]=useState(String(I.km||''));const [im,setIm]=useState(String(I.mo||''));const [ex,setEx]=useState((v.exp||{})[k]||'');const [err,setErr]=useState('');
+  const saveInt=e=>{e.preventDefault();const a=ik.trim()===''?0:Number(ik.replace(/[,\s]/g,'')),b=im.trim()===''?0:Number(im);
+    if(!(a>=0)||!(b>=0)||!isFinite(a)||!isFinite(b)){setErr(L('Masukkan nombor yang sah.','Enter valid numbers.'));return}
+    if(!a&&!b){setErr(L('Isi sekurang-kurangnya km atau bulan.','Fill in km or months.'));return}setErr('');onSetInt(k,{km:Math.round(a),mo:Math.round(b)})};
+  const saveExp=e=>{e.preventDefault();if(ex&&!validDate(ex)){setErr(L('Tarikh tidak sah.','Invalid date.'));return}setErr('');onSetExp(k,ex)};
+  const tot=rs.reduce((a,r)=>a+(Number(r.cost)||0),0);
+  return html`<${Sheet} title=${VKL(k)+' · '+v.name} onClose=${onClose}>
+   <div className="tile vitem" style=${{display:'flex',gap:14,alignItems:'center',marginBottom:12}}><${Ring} s=${s} size=${92} id=${'vg-it-'+k}/>
+    <div className="grow"><${Pill} l=${s.lvl}/><div style=${{fontSize:28,fontWeight:800,letterSpacing:'-.02em',marginTop:6,lineHeight:1.1}}>${s.val}</div><div className="small mute">${s.sub}</div></div></div>
+   ${!isExp?html`<div><div className="card"><h2>${L('Status','Status')}</h2>
+     <div className="vkv"><span>${L('Rekod terakhir','Last record')}</span><b>${s.last?dmy(s.last.date)+(s.last.odo!==''&&s.last.odo!=null?' · '+km(s.last.odo)+' km':''):'—'}</b></div>
+     <div className="vkv"><span>${L('Odometer semasa','Current odometer')}</span><b>${km(v.odo)} km</b></div>
+     <div className="vkv"><span>${L('Seterusnya','Next due')}</span><b>${s.last?[s.dueKm!=null?km(s.dueKm)+' km':null,s.dueDate?dmy(s.dueDate):null].filter(Boolean).join(L(' atau ',' or '))||'—':'—'}</b></div></div>
+    <form className="card" onSubmit=${saveInt} noValidate><h2>${L('Ulang setiap','Repeat every')}</h2>
+     <div className="two"><label className="f"><span>km</span><input inputMode="numeric" value=${ik} onChange=${e=>setIk(e.target.value)} placeholder="10000"/></label><label className="f"><span>${L('bulan','months')}</span><input inputMode="numeric" value=${im} onChange=${e=>setIm(e.target.value)} placeholder="6"/></label></div>
+     <div className="small mute" style=${{margin:'-4px 0 10px'}}>${L('Peringatan ikut mana yang sampai dulu.','Reminds you at whichever comes first.')}</div>${err?html`<div className="small" style=${{color:'var(--red)',marginBottom:8}}>${err}</div>`:null}
+     <button className="btn full" type="submit">${L('Simpan jadual','Save schedule')}</button></form></div>`
+   :html`<form className="card" onSubmit=${saveExp} noValidate><h2>${L('Tarikh tamat','Expiry date')}</h2>
+     <label className="f"><input type="date" value=${ex} onChange=${e=>setEx(e.target.value)}/></label>${err?html`<div className="small" style=${{color:'var(--red)',marginBottom:8}}>${err}</div>`:null}
+     <div className="small mute" style=${{margin:'-4px 0 10px'}}>${L('Amaran keluar 30 hari sebelum tamat.','You get a warning 30 days before expiry.')}</div>
+     <button className="btn full" type="submit">${L('Simpan tarikh','Save date')}</button></form>`}
+   <button className="btn pri full" style=${{marginBottom:12}} onClick=${()=>onRec(k)}>${isExp?L('+ Perbaharui '+VKL(k),'+ Renew '+VKL(k)):L('+ Rekod '+VKL(k).toLowerCase(),'+ Log '+VKL(k).toLowerCase())}</button>
+   <div className="card"><div className="top"><h2 style=${{margin:0}}>${L('Sejarah','History')}</h2>${tot?html`<span className="fig small mute">${RM(tot)}</span>`:null}</div>
+    ${rs.length?rs.map(r=>html`<${RecRow} key=${r.id} r=${r} onOpen=${onEditRec}/>`):html`<div className="empty small">${L('Belum ada rekod.','No records yet.')}</div>`}</div>
+  <//>`}
+
+function OdoSheet({v,today,Sheet,onClose,onSave}){const [o,setO]=useState(String(v.odo||''));const [err,setErr]=useState('');
+  const go=e=>{e.preventDefault();const n=Number(o.replace(/[,\s]/g,''));if(o.trim()===''||!(n>=0)||!isFinite(n)){setErr(L('Masukkan bacaan km yang sah.','Enter a valid km reading.'));return}onSave(Math.round(n))};
+  return html`<${Sheet} title=${L('Kemas kini odometer','Update odometer')} onClose=${onClose}><form onSubmit=${go} noValidate>
+   <div className="small mute" style=${{marginBottom:10}}>${v.name}${L(' · bacaan terakhir ',' · last reading ')}${km(v.odo)} km${v.odoAt?' ('+dmy(v.odoAt)+')':''}</div>
+   <label className="f"><span>${L('Bacaan baharu (km)','New reading (km)')}</span><input inputMode="numeric" value=${o} onChange=${e=>setO(e.target.value)} autoFocus/>${err&&html`<em>${err}</em>`}</label>
+   ${Number(o.replace(/[,\s]/g,''))<(Number(v.odo)||0)?html`<div className="small" style=${{color:'var(--amb)',margin:'-6px 0 10px'}}>${L('Lebih rendah daripada bacaan terakhir.','Lower than the last reading.')}</div>`:null}
+   <button className="btn pri full" type="submit">${L('Simpan','Save')}</button></form><//>`}
+
+/* main page */
+function VehPage({st,today,update,ask,toast,Sheet,back}){
+  SheetRef=Sheet;
+  const vs=live(st.veh||{}).sort((a,b)=>(a.created||'')<(b.created||'')?-1:1);
+  const [sel,setSel]=useState(null);const [sh,setSh]=useState(null);const [all,setAll]=useState(false);
+  const v=vs.find(x=>x.id===sel)||vs[0]||null;
+  const now=()=>Date.now();
+  const putV=(id,p)=>update(s=>{s.veh[id]={...s.veh[id],...p,u:now()}});
+  const saveVeh=val=>{if(sh.v){putV(sh.v.id,val);toast(L('Kenderaan dikemas kini','Vehicle updated'))}else{const id=uid();update(s=>{s.veh[id]={id,...val,odoAt:today,created:new Date().toISOString(),u:now()}});setSel(id);toast(L('Kenderaan ditambah','Vehicle added'))}setSh(null)};
+  const delVeh=x=>ask({title:L('Padam "'+x.name+'"?','Delete "'+x.name+'"?'),msg:L('Kenderaan ini dan semua rekod servisnya akan dipadam.','This vehicle and all its service records will be deleted.'),label:L('Padam','Delete'),danger:true,ok:()=>{update(s=>{const t=now();s.veh[x.id]={...s.veh[x.id],del:true,u:t};for(const r of Object.values(s.vrec))if(r.vid===x.id&&!r.del)s.vrec[r.id]={...r,del:true,u:t}});setSh(null);setSel(null);toast(L('Kenderaan dipadam','Vehicle deleted'))}});
+  const saveRec=(val,old)=>{update(s=>{const t=now();const id=old?old.id:uid();s.vrec[id]={...(old||{}),id,vid:v.id,...val,u:t};
+    const cur=s.veh[v.id];const p={};if(val.odo!==''&&val.odo>(Number(cur.odo)||0)){p.odo=val.odo;p.odoAt=val.date>today?today:val.date}
+    if((val.type==='roadtax'||val.type==='insurans')&&val.exp){const e=(cur.exp||{})[val.type]||'';if(!e||val.exp>=e)p.exp={...(cur.exp||{}),[val.type]:val.exp}}
+    if(Object.keys(p).length)s.veh[v.id]={...cur,...p,u:t+1}});
+    setSh(sh&&sh.from?{t:'item',k:sh.from}:null);toast(old?L('Rekod dikemas kini','Record updated'):L('Rekod disimpan','Record saved'))};
+  const delRec=r=>ask({title:L('Padam rekod ini?','Delete this record?'),msg:VKL(r.type)+' · '+dmy(r.date),label:L('Padam','Delete'),danger:true,ok:()=>{update(s=>{s.vrec[r.id]={...s.vrec[r.id],del:true,u:now()}});setSh(sh&&sh.from?{t:'item',k:sh.from}:null);toast(L('Rekod dipadam','Record deleted'))}});
+  const ST=v?Object.fromEntries(VK.map(k=>[k,vstat(st,v,k,today)])):{};
+  const hot=x=>VK.some(k=>SEV[vstat(st,x,k,today).lvl]>=3);
+  const rs=v?recsOf(st,v.id):[];const yr=today.slice(0,4),ycost=rs.filter(r=>r.date.slice(0,4)===yr).reduce((a,r)=>a+(Number(r.cost)||0),0);
+  const ago=v&&v.odoAt?days(v.odoAt,today):null;
+  const Tile=k=>{const s=ST[k];return html`<button key=${k} className="tile vtile" onClick=${()=>setSh({t:'item',k})}><${Pill} l=${s.lvl}/><${Ring} s=${s} id=${'vg-'+k}/><div className="vlab">${VKL(k)}</div><div className="vval" style=${s.lvl==='none'?{color:'var(--mute)'}:null}>${s.val}</div><div className="vsub">${s.sub}</div></button>`};
+  return html`<div className="wrap" data-noswipe="1">
+   <button className="vback" onClick=${back}>${Svg({p:'back',z:18,w:2.6})}Dashboard</button>
+   <div className="lt"><div className="top"><h1>${L('Kenderaan','Vehicles')}</h1><button className="addb" aria-label=${L('Tambah kenderaan','Add vehicle')} onClick=${()=>setSh({t:'veh'})}>+</button></div></div>
+   ${!v?html`<div className="card" style=${{textAlign:'center',padding:'28px 18px'}}><div style=${{display:'flex',justifyContent:'center',gap:10,color:'#5a5cf0',marginBottom:10}}>${Svg({p:'car',z:40,w:1.8})}${Svg({p:'moto',z:40,w:1.8})}</div>
+     <div style=${{fontWeight:700,fontSize:17}}>${L('Belum ada kenderaan','No vehicles yet')}</div><p className="small mute" style=${{margin:'6px 0 14px'}}>${L('Tambah kereta atau motosikal untuk pengingat servis, minyak hitam, tayar, roadtax dan insurans.','Add a car or motorcycle for service, oil, tyre, road tax and insurance reminders.')}</p>
+     <button className="btn pri" onClick=${()=>setSh({t:'veh'})}>${L('+ Tambah kenderaan','+ Add vehicle')}</button></div>`
+   :html`<div>
+    ${vs.length>1?html`<div className="chips">${vs.map(x=>html`<button key=${x.id} className=${'chip vchip'+(x.id===v.id?' on':'')} onClick=${()=>setSel(x.id)}>${Svg({p:x.type==='moto'?'moto':'car',z:16})}${x.name}${hot(x)?html`<span className="vdot"></span>`:null}</button>`)}</div>`:null}
+    <div className=${'vhero'+(v.type==='moto'?' moto':'')}>
+     <i className="vb1"></i><i className="vb2"></i>
+     <div className="top" style=${{position:'relative'}}><button className="vname" onClick=${()=>setSh({t:'veh',v})}>${v.name}${Svg({p:'edit',z:15,w:2.2})}</button>${v.plate?html`<span className="vplate">${v.plate}</span>`:null}</div>
+     <button className="vodo" onClick=${()=>setSh({t:'odo'})}><div style=${{fontSize:12,opacity:.8}}>Odometer</div><div className="vkm">${km(v.odo)}<small> km</small></div><div style=${{fontSize:11,opacity:.75,marginTop:4}}>${ago==null?'':ago<=0?L('Dikemas kini hari ini','Updated today'):L('Dikemas kini '+ago+' hari lepas','Updated '+ago+' days ago')}</div></button>
+     <div className="vpic" aria-hidden="true">${v.type==='moto'?html`<svg width="92" height="56" viewBox="0 0 92 56"><circle cx="18" cy="40" r="12" fill="#1c1c1e"/><circle cx="18" cy="40" r="5" fill="#c7c7cc"/><circle cx="74" cy="40" r="12" fill="#1c1c1e"/><circle cx="74" cy="40" r="5" fill="#c7c7cc"/><path d="M18 40l14-18h22l20 18M44 22l4-10h10" fill="none" stroke="rgba(255,255,255,.95)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/><rect x="30" y="16" width="22" height="8" rx="4" fill="#fff"/></svg>`
+       :html`<svg width="96" height="56" viewBox="0 0 96 56"><path d="M8 40v-9c0-3 2-5 5-6l10-3 9-10c2-2 4-3 7-3h22c3 0 5 1 7 3l9 10 6 2c3 1 5 4 5 7v9z" fill="rgba(255,255,255,.92)"/><path d="M34 21l6-8h12v8zM56 21v-8h6c2 0 3 1 4 2l5 6z" fill="#7b6cf6"/><circle cx="26" cy="42" r="8" fill="#1c1c1e"/><circle cx="26" cy="42" r="3.5" fill="#c7c7cc"/><circle cx="72" cy="42" r="8" fill="#1c1c1e"/><circle cx="72" cy="42" r="3.5" fill="#c7c7cc"/><rect x="82" y="29" width="5" height="3" rx="1.5" fill="#ffd60a"/></svg>`}</div>
+     <div className="vbtns"><button onClick=${()=>setSh({t:'odo'})}>${L('Kemas kini km','Update km')}</button><button className="w" onClick=${()=>setSh({t:'rec'})}>${L('+ Tambah rekod','+ Add record')}</button></div>
+    </div>
+    <div className="vgrid">${['servis','minyak','roadtax','insurans'].map(Tile)}</div>
+    <button className="tile vtyre" onClick=${()=>setSh({t:'item',k:'tayar'})}><${Ring} s=${ST.tayar} size=${52} id="vg-tyre"/><div className="grow"><div style=${{fontSize:15,fontWeight:700}}>${VKL('tayar')}</div><div className="small mute">${ST.tayar.sub}</div></div><div className="rt"><div style=${{fontSize:17,fontWeight:800,color:ST.tayar.lvl==='none'?'var(--mute)':LV[ST.tayar.lvl][1]}}>${ST.tayar.val}</div>${ST.tayar.lvl!=='none'?html`<div className="small mute">${LVL(ST.tayar.lvl)}</div>`:null}</div></button>
+    <div className="card" style=${{marginTop:12}}><div className="top"><h2 style=${{margin:0}}>${L('Rekod terkini','Recent records')}</h2>${ycost?html`<span className="small mute">${L('Kos '+yr+': ','Cost '+yr+': ')}<b className="fig">${RM(ycost)}</b></span>`:null}</div>
+     ${rs.length?(all?rs:rs.slice(0,5)).map(r=>html`<${RecRow} key=${r.id} r=${r} onOpen=${r=>setSh({t:'rec',r})}/>`):html`<div className="empty small">${L('Belum ada rekod. Tekan "+ Tambah rekod" selepas servis atau perbaharui roadtax.','No records yet. Tap "+ Add record" after a service or road tax renewal.')}</div>`}
+     ${rs.length>5?html`<button className="alink" onClick=${()=>setAll(!all)}>${all?L('Tunjuk kurang','Show less'):L('Lihat semua ('+rs.length+')','See all ('+rs.length+')')}</button>`:null}</div>
+   </div>`}
+   ${sh&&sh.t==='veh'?html`<${PS} title=${sh.v?L('Ubah kenderaan','Edit vehicle'):L('Kenderaan baharu','New vehicle')} onClose=${()=>setSh(null)}><${VehForm} v=${sh.v} onSave=${saveVeh} onDelete=${delVeh}/><//>`:null}
+   ${sh&&sh.t==='odo'&&v?html`<${OdoSheet} v=${v} today=${today} Sheet=${PS} onClose=${()=>setSh(null)} onSave=${n=>{putV(v.id,{odo:n,odoAt:today});setSh(null);toast(L('Odometer dikemas kini','Odometer updated'))}}/>`:null}
+   ${sh&&sh.t==='rec'&&v?html`<${PS} title=${sh.r?L('Ubah rekod','Edit record'):L('Rekod baharu','New record')} onClose=${()=>setSh(sh.from?{t:'item',k:sh.from}:null)}><${RecForm} key=${sh.r?sh.r.id:'n'+(sh.type||'')} v=${v} r=${sh.r} type=${sh.type} today=${today} onSave=${val=>saveRec(val,sh.r)} onDelete=${delRec}/><//>`:null}
+   ${sh&&sh.t==='item'&&v?html`<${ItemSheet} key=${sh.k+v.id} st=${st} v=${v} k=${sh.k} today=${today} Sheet=${PS} onClose=${()=>setSh(null)} onRec=${k=>setSh({t:'rec',type:k,from:k})} onEditRec=${r=>setSh({t:'rec',r,from:sh.k})}
+      onSetInt=${(k,I)=>{putV(v.id,{int:{...(v.int||{}),[k]:I}});toast(L('Jadual disimpan','Schedule saved'))}} onSetExp=${(k,e)=>{putV(v.id,{exp:{...(v.exp||{}),[k]:e}});toast(L('Tarikh disimpan','Date saved'))}}/>`:null}
+  </div>`}
+
+/* Laporan card */
+function VehCost({st,cur}){const p=cur.y+'-'+String(cur.m+1).padStart(2,'0');const vm={};for(const v of Object.values(st.veh||{}))vm[v.id]=v;
+  const rs=live(st.vrec||{}).filter(r=>r.lap!==false&&Number(r.cost)>0&&r.date.slice(0,7)===p&&vm[r.vid]&&!vm[r.vid].del).sort((a,b)=>a.date<b.date?-1:1);
+  if(!rs.length)return null;const t=rs.reduce((a,r)=>a+Number(r.cost),0);
+  return html`<div className="card"><div className="top"><h2 style=${{margin:0}}>${L('Kos kenderaan','Vehicle costs')}</h2><b className="fig">${RM(t)}</b></div>
+   ${rs.map(r=>html`<div key=${r.id} className="row" style=${{cursor:'default'}}><span className="ic s" style=${{color:'#5a5cf0','--ic':'#5a5cf0'}}>${Svg({p:r.type,z:16})}</span><div className="grow"><div className="name">${VKL(r.type)} · ${vm[r.vid].name}</div><div className="small mute">${dmy(r.date)}${r.shop?' · '+r.shop:''}</div></div><span className="fig small">${RM(r.cost)}</span></div>`)}</div>`}
+
+window.CCVeh={VehPage,VehTile,VehCost,vehAlerts,vstat,VKL};
+}
+
 
 {
 const {useState,useEffect,useMemo,useRef}=React;const html=htm.bind(React.createElement);
@@ -882,12 +1115,12 @@ function loadLocal(uidv){try{const s=localStorage.getItem(key(uidv));if(s){const
 function saveLocal(uidv,st){try{localStorage.setItem(key(uidv),JSON.stringify(st));return true}catch(e){return false}}
 function legacyLocal(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);if(validBackup(o))return o}}catch(e){}return null}
 function docsOf(st){const out=[];const add=(id,d)=>out.push([id.replace(/[^A-Za-z0-9_-]/g,'-'),d]);
-  for(const c of Object.values(st.commitments))add('c_'+c.id,{k:'c',...c});for(const d of Object.values(st.dues))add('d_'+d.key,{k:'d',...d});for(const t of Object.values(st.txns))add('t_'+t.id,{k:'t',...t});for(const j of Object.values(st.jars||{}))add('j_'+j.id,{k:'j',...j});for(const x of Object.values(st.jtx||{}))add('x_'+x.id,{k:'x',...x});add('s_settings',{k:'s',...st.settings});return out}
-function clone(s){return {...s,settings:{...s.settings},commitments:{...s.commitments},dues:{...s.dues},txns:{...s.txns},jars:{...(s.jars||{})},jtx:{...(s.jtx||{})}}}
+  for(const c of Object.values(st.commitments))add('c_'+c.id,{k:'c',...c});for(const d of Object.values(st.dues))add('d_'+d.key,{k:'d',...d});for(const t of Object.values(st.txns))add('t_'+t.id,{k:'t',...t});for(const j of Object.values(st.jars||{}))add('j_'+j.id,{k:'j',...j});for(const x of Object.values(st.jtx||{}))add('x_'+x.id,{k:'x',...x});for(const v of Object.values(st.veh||{}))add('v_'+v.id,{k:'v',...v});for(const r of Object.values(st.vrec||{}))add('r_'+r.id,{k:'r',...r});add('s_settings',{k:'s',...st.settings});return out}
+function clone(s){return {...s,settings:{...s.settings},commitments:{...s.commitments},dues:{...s.dues},txns:{...s.txns},jars:{...(s.jars||{})},jtx:{...(s.jtx||{})},veh:{...(s.veh||{})},vrec:{...(s.vrec||{})}}}
 function mergeRemote(st,docs){const n=clone(st);
   for(const raw of docs){const d={...raw},k=d.k;delete d.k;
     if(k==='s'){if((d.u||0)>(n.settings.u||0))n.settings=d;continue}
-    const f=k==='c'?'commitments':k==='d'?'dues':k==='t'?'txns':k==='j'?'jars':k==='x'?'jtx':null;if(!f)continue;const id=k==='d'?d.key:d.id;if(!id)continue;
+    const f=k==='c'?'commitments':k==='d'?'dues':k==='t'?'txns':k==='j'?'jars':k==='x'?'jtx':k==='v'?'veh':k==='r'?'vrec':null;if(!f)continue;const id=k==='d'?d.key:d.id;if(!id)continue;
     const loc=n[f][id];if(!loc||(d.u||0)>(loc.u||0))n[f][id]=d}
   return n}
 /* Cloud: one row per item in table cc_items, protected so each account sees only its own rows */
@@ -1063,10 +1296,10 @@ function Tetapan({st,update,sync,toast,ask,setText,email,logout,retry,lang}){
   const restore=txt=>{let o;try{o=JSON.parse(txt)}catch(er){toast('Fail backup tidak sah');return}if(!validBackup(o)){toast('Ini bukan fail backup CipCommit');return}
     const n=live(o.commitments).length,t=live(o.txns).length;
     ask({title:'Pulihkan backup?',msg:'Semua data semasa akan digantikan dengan backup ini ('+n+' komitmen, '+t+' rekod bayaran).',label:'Pulihkan',danger:true,ok:()=>{update(s=>{const now=Date.now();
-      for(const f of ['commitments','dues','txns','jars','jtx']){for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now};for(const it of Object.values(o[f]||{})){const id=f==='dues'?it.key:it.id;if(id)s[f][id]={...it,u:now+1}}}
+      for(const f of ['commitments','dues','txns','jars','jtx','veh','vrec']){s[f]=s[f]||{};for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now};for(const it of Object.values(o[f]||{})){const id=f==='dues'?it.key:it.id;if(id)s[f][id]={...it,u:now+1}}}
       s.settings={...emptyState().settings,...(o.settings||{}),id:'settings',u:now}});setPaste('');toast('Backup dipulihkan')}})};
   const onFile=ev=>{const file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;if(file.size>20e6){toast('Fail terlalu besar');return}const rd=new FileReader();rd.onload=()=>restore(String(rd.result));rd.readAsText(file)};
-  const wipe=()=>ask({title:'Padam semua data?',msg:'Semua komitmen, rekod bayaran dan tabung dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.',label:'Padam semua',danger:true,ok:()=>{update(s=>{const now=Date.now();for(const f of ['commitments','dues','txns','jars','jtx'])for(const id in s[f])s[f][id]={...s[f][id],del:true,u:now}});toast('Semua data dipadam')}});
+  const wipe=()=>ask({title:'Padam semua data?',msg:'Semua komitmen, rekod bayaran, tabung dan kenderaan dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.',label:'Padam semua',danger:true,ok:()=>{update(s=>{const now=Date.now();for(const f of ['commitments','dues','txns','jars','jtx','veh','vrec'])for(const id in (s[f]||{}))s[f][id]={...s[f][id],del:true,u:now}});toast('Semua data dipadam')}});
   const SY={awan:'Semua data disimpan dalam akaun anda dan boleh dibuka di peranti lain.',menyimpan:'Sedang menyimpan ke akaun…',luar:'Tiada internet. Perubahan disimpan dalam telefon dan akan dihantar ke akaun bila sambungan kembali.',ralat:'Gagal menyimpan ke akaun. Perubahan masih ada dalam telefon ini.',menyemak:'Memuatkan data akaun…'};
   return html`<div className="wrap"><${LT} title="Tetapan"/>
    <div className="card"><h2>Profil & pendapatan</h2>
@@ -1104,7 +1337,7 @@ function App({user,logout,onPrefs,lang}){
   useEffect(()=>{onPrefs&&onPrefs(st.settings.lang,st.settings.theme,st.settings.bg)},[st.settings.lang,st.settings.theme,st.settings.bg]);
   const [today,setToday]=useState(todayStr());
   const TABS=['dashboard','komitmen','kalendar','tabung','laporan','tetapan'];const prevTab=useRef(null);
-  const [tab,setTab]=useState(()=>{const h=location.hash.slice(1);return ['dashboard','komitmen','kalendar','tabung','laporan','tetapan'].includes(h)?h:'dashboard'});
+  const [tab,setTab]=useState(()=>{const h=location.hash.slice(1);return ['dashboard','komitmen','kalendar','tabung','laporan','tetapan','kenderaan'].includes(h)?h:'dashboard'});
   const t0=parse(today);const [cur,setCur]=useState({y:t0.getFullYear(),m:t0.getMonth()});
   const [kf,setKf]=useState(null);
   const [pay,setPay]=useState(null);const [edit,setEdit]=useState(null);const [conf,setConf]=useState(null);const [msg,setMsg]=useState('');const [text,setText]=useState(null);const [sync,setSync]=useState('menyemak');
@@ -1152,11 +1385,11 @@ function App({user,logout,onPrefs,lang}){
   const sw=useRef(null);
   const onTS=e=>{if(pay||edit||jar||conf||text||chat||e.touches.length!==1){sw.current=null;return}const t=e.target;if(t.closest&&t.closest('.chips,.scroll,input,textarea,select,[data-noswipe]')){sw.current=null;return}const p=e.touches[0];sw.current={x:p.clientX,y:p.clientY,t:Date.now()}};
   const onTE=e=>{const s0=sw.current;sw.current=null;if(!s0)return;const p=e.changedTouches[0];const dx=p.clientX-s0.x,dy=p.clientY-s0.y;
-    if(Date.now()-s0.t>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const i=TABS.indexOf(tab)+(dx<0?1:-1);if(i>=0&&i<TABS.length)goTab(TABS[i])};
+    if(tab==='kenderaan'||Date.now()-s0.t>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const i=TABS.indexOf(tab)+(dx<0?1:-1);if(i>=0&&i<TABS.length)goTab(TABS[i])};
   const dir=prevTab.current!=null&&TABS.indexOf(tab)<TABS.indexOf(prevTab.current)?' l':'';
   useEffect(()=>{prevTab.current=tab},[tab]);
   return html`<div className="app" onTouchStart=${onTS} onTouchEnd=${onTE}>
-   <div key=${tab} className=${'view'+dir}>${tab==='dashboard'?html`<${Dashboard} ...${P} go=${goTab} goK=${goK} addNew=${()=>setEdit({})} dismissTip=${id=>{update(s=>{s.settings={...s.settings,tipsOff:{...(s.settings.tipsOff||{}),[id]:todayStr()},u:Date.now()}});toast('Tip ditutup')}} resetTips=${()=>update(s=>{s.settings={...s.settings,tipsOff:{},u:Date.now()}})}/>`:tab==='tabung'?html`<${Tabung} st=${st} today=${today} openJar=${id=>setJar(id)} addJar=${()=>setJar('new')}/>`:tab==='komitmen'?html`<${Komitmen} ...${P} kf=${kf} addNew=${()=>setEdit({})} openEdit=${c=>setEdit(c)} genNext=${genNext}/>`:tab==='kalendar'?html`<${Kalendar} ...${P}/>`:tab==='laporan'?html`<${Laporan} ...${P}/>`:html`<${Tetapan} st=${st} update=${update} sync=${sync} toast=${toast} ask=${setConf} setText=${setText} email=${user.email} logout=${logout} lang=${lang} retry=${()=>schedulePush(()=>stRef.current,setSync,0)}/>`}</div>
+   <div key=${tab} className=${'view'+dir}>${tab==='kenderaan'?html`<${window.CCVeh.VehPage} st=${st} today=${today} update=${update} ask=${setConf} toast=${toast} Sheet=${Sheet} back=${()=>goTab('dashboard')}/>`:tab==='dashboard'?html`<${Dashboard} ...${P} go=${goTab} goK=${goK} addNew=${()=>setEdit({})} dismissTip=${id=>{update(s=>{s.settings={...s.settings,tipsOff:{...(s.settings.tipsOff||{}),[id]:todayStr()},u:Date.now()}});toast('Tip ditutup')}} resetTips=${()=>update(s=>{s.settings={...s.settings,tipsOff:{},u:Date.now()}})}/>`:tab==='tabung'?html`<${Tabung} st=${st} today=${today} openJar=${id=>setJar(id)} addJar=${()=>setJar('new')}/>`:tab==='komitmen'?html`<${Komitmen} ...${P} kf=${kf} addNew=${()=>setEdit({})} openEdit=${c=>setEdit(c)} genNext=${genNext}/>`:tab==='kalendar'?html`<${Kalendar} ...${P}/>`:tab==='laporan'?html`<${Laporan} ...${P}/>`:html`<${Tetapan} st=${st} update=${update} sync=${sync} toast=${toast} ask=${setConf} setText=${setText} email=${user.email} logout=${logout} lang=${lang} retry=${()=>schedulePush(()=>stRef.current,setSync,0)}/>`}</div>
    <nav className="nav"><span className="nbrand"><span className="ni" dangerouslySetInnerHTML=${{__html:LOGO}}></span>CipCommit</span><div>${tabs.map(([k,l,ic])=>html`<button key=${k} className=${tab===k?'on':''} style=${{'--tc':NC[k]}} aria-label=${l} title=${l} aria-current=${tab===k?'page':null} onClick=${()=>goTab(k)}>${ic}<span className="nl">${l}</span></button>`)}</div></nav>
    ${edit?html`<${CommitForm} c=${edit.id?edit:null} st=${st} today=${today} onSave=${saveCommit} onDelete=${delCommit} onClose=${()=>setEdit(null)} Sheet=${Sheet}/>`:null}
    ${payRow?html`<${PaySheet} key=${payRow.key+payRow.tx.length} r=${payRow} c=${st.commitments[payRow.cid]} today=${today} onPay=${doPay} onDelTx=${delTx} onClose=${()=>setPay(null)} Sheet=${Sheet}/>`:null}
@@ -1216,7 +1449,7 @@ const EN={
 'Eksport CSV':'Export CSV','Jadual bayaran bulanan & status':'Monthly schedule & status','Rekod tabung':'Savings records','Backup & pulih':'Backup & restore','Simpan fail backup JSON supaya data boleh dipulihkan jika tukar telefon.':'Keep a JSON backup file so your data can be restored if you change phones.',
 'Muat turun backup JSON':'Download JSON backup','Pulihkan dari fail…':'Restore from file…','Atau tampal kandungan backup':'Or paste the backup contents','Pulihkan dari teks':'Restore from text','Akaun':'Account','Log masuk sebagai':'Signed in as','Log keluar':'Sign out','Log keluar?':'Sign out?',
 'Data anda kekal dalam akaun. Log masuk semula untuk melihatnya.':'Your data stays in your account. Sign in again to see it.','Zon bahaya':'Danger zone','Padam semua data':'Delete all data','Padam semua data?':'Delete all data?','Padam semua':'Delete all',
-'Semua komitmen, rekod bayaran dan tabung dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.':'All commitments, payment records and savings goals in this account will be deleted. Make a backup first if needed. This cannot be undone.',
+'Semua komitmen, rekod bayaran, tabung dan kenderaan dalam akaun ini akan dipadam. Buat backup dahulu jika perlu. Tindakan ini tidak boleh dibatalkan.':'All commitments, payment records, savings goals and vehicles in this account will be deleted. Make a backup first if needed. This cannot be undone.',
 'CipCommit · tiada sambungan bank · semua rekod dimasukkan oleh anda':'CipCommit · no bank connection · every record is entered by you','Pulihkan backup?':'Restore backup?','Pulihkan':'Restore',
 'Paparan':'Display','Bank / e-dompet':'Bank / e-wallet','— Tiada —':'— None —','Butang Bayar akan buka laman atau app pilihan anda.':'The Pay button opens the site or app you choose.','No. akaun penerima':'Recipient account no.','Nama penerima':'Recipient name','Kod QR DuitNow':'DuitNow QR code','Muat naik gambar QR':'Upload QR image','Gambar atau tangkapan skrin kod QR DuitNow penerima.':"A photo or screenshot of the recipient's DuitNow QR code.",'Pautan sendiri (pilihan)':'Custom link (optional)','Guna pautan ini menggantikan laman bank, contohnya laman bil syarikat.':"Used instead of the bank's site, e.g. a company's bill page.",'Simpan gambar QR':'Save QR image','Tukar':'Change','No. akaun':'Account no.','Lain-lain (pautan sendiri)':'Other (custom link)','No. akaun telah disalin.':'The account number has been copied.','Dalam app bank anda, pilih':'In your bank app, choose','kemudian pilih gambar QR ini.':'then pick this QR image.','Galeri':'Gallery','Scan / Imbas':'Scan','Bayar terus (pilihan)':'Pay directly (optional)','Pautan bayaran':'Payment link','Laman bank, e-dompet atau syarikat. Di iPhone, pautan rasmi biasanya terus buka app mereka.':'A bank, e-wallet or company page. On iPhone, official links usually open their app directly.','No. akaun / rujukan':'Account / reference no.','Kod biller JomPAY':'JomPAY biller code','Salin':'Copy','Disalin ✓':'Copied ✓','No. rujukan':'Reference no.','JomPAY biller':'JomPAY biller','Dah selesai bayar? Tekan':'Done paying? Tap','di bawah untuk rekod.':'below to record it.','No. rujukan telah disalin.':'Your reference number has been copied.','Bayar':'Pay','sekarang':'now','Pautan tidak sah, cth. https://www.maybank2u.com.my':'Invalid link, e.g. https://www.maybank2u.com.my','Pembantu':'Helper','Wallpaper':'Wallpaper','Warna lembut':'Soft colours','Tasik':'Lake','Angkasa':'Space','Marikh':'Mars','Bulan':'Moon','Pluto':'Pluto','Saturnus':'Saturn','Sawah':'Rice fields','Hutan kabus':'Misty forest','Gelombang':'Waves','Bandar':'City','Pulau':'Island','Galaksi':'Galaxy','Bokeh':'Bokeh','Latar belakang':'Background','Lautan':'Ocean','Hutan':'Forest','Senja':'Sunset','Pasir':'Sand','Tip ditutup':'Tip dismissed','Tutup tip':'Dismiss tip','Sampai puncak!':'Reached the top!','Jom mula mendaki!':'Let\'s start climbing!','Kesihatan kewangan':'Financial health','Sangat baik':'Excellent','Baik':'Good','Sederhana':'Fair','Perlu perhatian':'Needs attention','Nisbah komitmen':'Commitment ratio','Dana simpanan':'Savings buffer','Anggaran berdasarkan data anda':'An estimate based on your data','Isi pendapatan untuk skor lebih tepat':'Add your income for a more accurate score','Jom kawal duit anda!':'Let\'s take charge of your money!','Log masuk dan teruskan misi bebas hutang.':'Sign in and keep going on your debt-free mission.','Mula perjalanan bebas hutang':'Start your debt-free journey','Cipta akaun percuma untuk mula menjejak.':'Create a free account to start tracking.','Terlupa? Tak apa!':'Forgot? No worries!','Kami hantar pautan untuk tetapkan kata laluan baharu.':'We\'ll send you a link to set a new password.','Hampir siap!':'Almost there!','Tetapkan kata laluan baharu anda.':'Set your new password.','Jejak bayaran':'Track payments','Bahasa':'Language','Tema':'Theme','Auto':'Auto','Cerah':'Light','Gelap':'Dark','Auto ikut tetapan iPhone anda.':'Auto follows your iPhone setting.',
 'Muat turun tidak tersedia di sini. Salin kandungan di bawah dan simpan sebagai fail':'Download is not available here. Copy the contents below and save them as the file','Salin':'Copy',
